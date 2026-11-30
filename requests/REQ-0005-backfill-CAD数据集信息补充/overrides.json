@@ -1,0 +1,2281 @@
+{
+ "0ndrec/cad-metalworking-qa-v1": {
+  "数据模态": "文本-问答对",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 2,164 条由 Unsloth Recipe Studio 生成的 CAD 金属加工问答记录，字段包括 instruction、input 和 output，主要用于问答任务。",
+  "构造方式": "合成生成"
+ },
+ "0x3/Zero-To-CAD-1m": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含100万条由AI智能体生成的CAD构建序列数据，旨在用于CAD生成与代码建模任务的训练与评估。",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "12sogn12/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含电子原理图原始文件及渲染图像、结构化元数据和配套PCB文件，用于原理图与PCB布局理解、生成及电路设计辅助等任务。",
+  "构造方式": "合成生成"
+ },
+ "3dcodeverse/3dcodeverse-2m": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约202.8万条以ShareGPT形式组织的3D代码生成训练行（程序×说明类型），覆盖Blender Python、CadQuery、GLSL、Three.js、OpenSCAD和URDF，并配有渲染视图、说明文本、网格与验证记录，主要用于文本到3D、图像到3D和代码生成训练。",
+  "构造方式": "合成生成"
+ },
+ "ADSKAILab/Zero-To-CAD-100k": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含10万条几何多样性CAD构建序列的合成数据集，主要包含CadQuery Python代码、渲染图像及3D模型文件，用于CAD生成模型的快速原型设计、评估与训练。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "ADSKAILab/Zero-To-CAD-1m": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "一个包含100万个可执行、可解释的CAD构建序列数据集，主要通过LLM代理合成，用于CAD程序生成、图像到CAD重建及CAD程序理解等任务。",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "AI4Manufacturing/benchcad_TB3E1_D14": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是 BenchCAD 基准测试的一部分，包含三维 CAD 模型数据及其相关的检索标注信息，用于评估三维 CAD 模型检索系统的性能。"
+ },
+ "AI4Manufacturing/esb": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集（ESB）是一个用于英语自动语音识别（ASR）的统一基准测试集，整合了LibriSpeech、Common Voice、TED-LIUM等多个公开数据集，旨在评估语音模型的性能。"
+ },
+ "AICAD/Text2CAD-Bench": {
+  "数据模态": "文本-普通文本",
+  "技术方向": "媒体生成与编辑",
+  "是否benchmark": "是",
+  "dataset_summary": "Text2CAD-Bench 是一个用于评估文本生成 CAD 模型性能的基准数据集，包含 600 个涵盖不同几何复杂度和应用场景的人工标注提示词示例。",
+  "构造方式": "多源整理"
+ },
+ "AbijahKaj/kicad-netlist-sft-dataset": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约10万条电子电路设计数据，用于训练大模型将自然语言描述转换为KiCad网表（SKiDL Python代码或结构化JSON格式）。",
+  "是否有测试集": "否"
+ },
+ "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings": {
+  "数据模态": "图片",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否"
+ },
+ "Ailiance-fr/kicad9plus-copyleft": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含 209 个 KiCad 9+ 原理图（.kicad_sch）及其元数据的指令微调数据集，用于训练模型生成或理解电子硬件原理图。",
+  "构造方式": "多源整理"
+ },
+ "Ailiance-fr/kicad9plus-permissive": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含98个KiCad 9+电路原理图文件（S-expression格式），用于EDA原理图生成模型的训练与微调。",
+  "构造方式": "多源整理"
+ },
+ "Ailiance-fr/mascarade-freecad-dataset": {
+  "数据模态": "文本-问答对",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约4000条关于参数化CAD（FreeCAD、OpenSCAD、CadQuery）的英法双语问答数据，主要用于微调小型语言模型以提升其在机械工程和3D建模领域的专业能力。"
+ },
+ "Ailiance-fr/mascarade-kicad-dataset": {
+  "数据模态": "文本-问答对",
+  "技术方向": "搜索问答",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "构造方式": "模型生成"
+ },
+ "Andreasvdb5/FloorPlanCAD": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个用于建筑平面图识别、符号检测、实例分割和语义分割的大规模计算机视觉数据集，包含处理后的CAD图纸图像及对应的标注信息。",
+  "是否有测试集": "是"
+ },
+ "Arwenxu/dataset_cadquery": {
+  "数据模态": "文本-问答对",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含针对 CadQuery 官方文档的阅读理解问答对，旨在提升模型对技术文档的理解与知识问答能力。",
+  "是否有测试集": "否"
+ },
+ "Arwenxu/tmcparts": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含汽车零部件的相关结构化属性信息，主要用于汽车零部件的分类、检索或相关行业知识分析任务。",
+  "构造方式": "合成生成"
+ },
+ "Axiao1999/georep-benchmark": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "这是一个用于评估大语言模型地理表征能力的基准数据集，包含地理相关的知识问答问题。"
+ },
+ "Ayt1da/tube-cad-synthetic": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含22,800个合成CAD管件，分为圆管、方管、矩形管和非管四类，提供STEP几何与NPZ点云及标签CSV，主要用于三维CAD管件形状分类。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "BDivyesh/boomi-stage-a-text-spec": {
+  "数据模态": "文本-普通文本",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 Boomi 集成平台相关的技术规范文本，主要用于技术文档分析、信息检索或相关领域的模型训练任务。",
+  "是否有测试集": "是"
+ },
+ "BeaRes/Openscad_Train": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "多语言",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含意大利语的OpenSCAD 3D建模代码生成指令及对应的代码实现，主要用于训练代码生成模型。"
+ },
+ "BenchCAD/BenchCAD": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "BenchCAD 是一个用于评估大型多模态模型在计算机辅助设计（CAD）领域指令遵循能力的综合基准数据集。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "BenchCAD/benchcad-2.0-core": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解｜媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "BenchCAD 2.0 Core 是 BenchCAD 2.0 的私有评测集，包含六大任务的 100 个带参考的案例，用于模型评测。"
+ },
+ "BenchCAD/benchcad-2.0-public": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "BenchCAD 2.0 公开集包含跨六个任务的100个开放CAD案例及其输入与参考，用于试用和运行BenchCAD评测工具。"
+ },
+ "Biabai/op-cad": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "是否benchmark": "否",
+  "dataset_summary": "一个用于开放词汇三维CAD模型理解的数据集，包含三维几何模型及其对应的文本描述，主要用于三维形状理解及跨模态对齐任务。",
+  "论文URL": "https://proceedings.mlr.press/v306/bai26a.html"
+ },
+ "BoneHub/visible-human-3d-models": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含来自 NLM Visible Human 项目的男女全身 CT 分割标签、STL 网格以及 IGES/STEP NURBS CAD 骨骼表面模型，涵盖 142/143 块独立标注骨骼，主要用于骨骼 CT 分割、生物力学建模、植入物设计及解剖学教育等任务。"
+ },
+ "Bravo666126/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否"
+ },
+ "Bteles63/Electrical-engineering": {
+  "数据模态": "文本-问答对",
+  "技术方向": "编程与软件工程｜搜索问答",
+  "语种": "英文",
+  "是否benchmark": "否"
+ },
+ "CAD-bench/cad-bench-ed-2026-anonymous": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "CAD-Bench (Ed 2026) 是一个用于评估 CAD 生成模型性能的 benchmark 数据集，包含 CAD 设计任务的文本提示及对应的几何参考数据。"
+ },
+ "CAD-bench/cad-bench-ed-2026-anonymous-full": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "CAD-bench-ed-2026是一个用于评估大语言模型在计算机辅助设计（CAD）领域能力的评测数据集，包含与CAD操作、命令、设计原则及软件使用相关的问答和题目。"
+ },
+ "CAD-bench/cad-bench-ed-2026-anonymous-tasks": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是 CAD-bench 评测体系的一部分，包含针对计算机辅助设计（CAD）任务的匿名化测试数据，主要用于评估模型在 CAD 领域的理解、生成与推理能力。"
+ },
+ "CADCODER/GenCAD-Code": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 CADQuery 代码及其对应的生成指令，主要用于 CAD 代码生成模型的有监督微调。",
+  "是否有测试集": "是"
+ },
+ "CLARKBENHAM/nist-gdt-pmi-vlm-benchmark": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是 NIST 开发的一款用于评估视觉语言模型 (VLM) 在多模态任务中表现的基准测试集，包含图像数据及对应的评估指令与标准答案。",
+  "是否有测试集": "是",
+  "构造方式": "多源整理"
+ },
+ "Chen8566/UniCAD-Synthetic-Views": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 CAD 模型生成的合成视图图像及其元数据，主要用于 3D 视觉与 CAD 模型理解任务的研究。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "Chunjiang-Intelligence/OpenSCAD_3D_SFT": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含指令与OpenSCAD代码对的数据集，用于微调大语言模型以实现从自然语言描述生成3D CAD代码。"
+ },
+ "Colt45en/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含大量电子电路原理图的图像文件及其对应的描述信息，主要用于训练电子电路领域的图像识别和分析模型。"
+ },
+ "Conditiondark/astra-cadfem-failures": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集收录了 GPT-6 Astra 在 51 个 CADFEM-Bench v1.9 任务中每次计数尝试均失败的案例，保留任务、模型代码与输出及判定证据，用于 CAD/FEM 场景的 LLM 评测与失败分析。"
+ },
+ "Conditiondark/cadfem-bench": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "CADFEM-Bench v1.9 是一个包含 217 个活跃任务的工程分析基准，用于评测模型从 CAD 构建或读取几何、网格划分、有限元求解并输出结果与工作流产物的能力。"
+ },
+ "Conditiondark/engsvg-dataset-v2": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑｜感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "疑似是",
+  "dataset_summary": "该数据集包含约14万个基于1万个程序生成的2D工程设计任务，涵盖SVG编辑、文本到SVG、约束编辑、工程分析等，所有设计均经求解器验证，用于工程绘图生成与理解相关任务。",
+  "是否有测试集": "否",
+  "构造方式": "合成生成"
+ },
+ "Conditiondark/svg-cadfem-data": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含用于SVG/CVPR 2027 CAD+FEM研究的CADFEM-Bench发布包、挑战与数据集包、网络采集的CAD与FEM来源、求解器输出、智能体运行回放及模型适配器等大文件。",
+  "构造方式": "真实采集"
+ },
+ "DFL6666/CADExpert_fixed": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "混杂",
+  "是否benchmark": "疑似是",
+  "dataset_summary": "CADExpert_fixed 包含 14,935 个 CAD 问题及原始三视图图像、文本指令、专家回答和参考 CADQuery 代码等数据，主要用于图像到文本的 CAD 程序生成与严格几何评测。",
+  "是否有测试集": "是"
+ },
+ "Daisy-1227/TempFit": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "TempFit 数据集包含以线段表示的工业 CAD 场景，并提供语义类别、基元模板、平移、旋转、缩放和镜像等实例标注，用于基于模板的 CAD 场景理解与重建研究。"
+ },
+ "Dataclusterlabspvtltd/cad_design_dataset": {
+  "数据模态": "文档",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含来自 Datacluster Labs 的 CAD 文件样本，覆盖机械、制造、建筑、工程和技术设计等领域，主要用于 AI、计算机视觉、多模态 AI、CAD 理解与工程设计自动化等研究开发。"
+ },
+ "DeCoDELab/ARCADE": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约354万条CadQuery程序及其对应的STEP、网格和点云几何数据，主要用于网格到CAD的代码生成研究。",
+  "是否有测试集": "否"
+ },
+ "DeCoDELab/CADBench": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "DeCoDELab/CADBench 是一个用于计算机辅助设计（CAD）领域的基准测试数据集，包含多种3D模型文件（如STL、OBJ、GLB）及其单视角、多视角和PBR图像，主要用于CAD模型生成、重建与评估任务。",
+  "是否有测试集": "是",
+  "构造方式": "多源整理"
+ },
+ "DeCoDELab/MiDShip": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "MiDShip 是一个多模态合成数据集，包含 12,753 个船舶货舱结构设计，将 120 维参数向量与 CAD 几何、工程图纸、标注、结构构件表、结构属性及 ABS 规则约束关联，用于机器学习、工程设计与优化。",
+  "是否有测试集": "是",
+  "构造方式": "多源整理"
+ },
+ "Edvvurd/Text2CADQuery": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "是否benchmark": "否"
+ },
+ "EricSpencer00/cad-bench-results": {
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 CAD-Bench 基准测试的评估结果，记录了不同模型在计算机辅助设计（CAD）相关任务上的性能表现数据。"
+ },
+ "FVLorem/cad-1000-hours": {
+  "数据模态": "视频",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "CAD 1000 Hours 是一个计算机使用数据集，包含 1,021.64 小时的屏幕录制工作，覆盖 597 个工作流和 10 个 CAD、BIM、结构分析与可视化软件，并提供同步交互数据、任务说明、评分标准及输入输出文件。",
+  "构造方式": "真实采集"
+ },
+ "FanQY/GeomCAD": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "FlandreScarlet123/BlendNet": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "构造方式": "人工标注"
+ },
+ "FreaxRuby/cad-sample": {
+  "语种": "英文",
+  "是否benchmark": "疑似是",
+  "dataset_summary": "该数据集包含10个CAD/BIM基准候选任务，提供真实任务指令、原生输入、环境声明、私有评估器与参考解决方案等，用于CAD/BIM相关评测。"
+ },
+ "FreedomIntelligence/BlendNet": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个用于计算机辅助设计（CAD）领域的大模型指令微调数据集，包含用户指令与对应的Blender Python脚本代码。",
+  "构造方式": "人工标注"
+ },
+ "FreedomIntelligence/CADBench": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "CADBench 是一个旨在评估大模型生成 CAD 脚本能力的综合基准数据集，包含 500 条模拟数据和 200 条来自在线论坛的真实数据。",
+  "构造方式": "真实采集"
+ },
+ "Fsoft-AIC/knitcad": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "KnitCAD 包含 156,654 对带接触面和文本提示的装配式 B-rep CAD 零件，用于根据一个零件和文本提示生成与之配合的另一个零件。",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "GGGDDD1111/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否"
+ },
+ "GeorgeWJJ/PointNext": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含MCB机械组件基准资产的约5万个唯一工业零部件对象，以九种配对采样的3D点云表示（每种对象在2048/4096/8192点下采用面积随机、FPS和泊松盘采样）及可选的OBJ网格文件，主要用于整体工业零部件的3D点云分类研究。",
+  "是否有测试集": "是"
+ },
+ "GeorgeWJJ/cad-function-atlas": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "混杂",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含 7,715 个工业 CAD 模型及其网格、多视图渲染证据、请求与任务记录和冻结的评估基准，用于工业 CAD 模型的功能分类与评测。"
+ },
+ "GianniBot/Zero-To-CAD-1m": {
+  "数据模态": "文本-代码",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含100万条可执行且可解释的CAD构造序列数据集，由AI代理在反馈驱动环境中合成，主要用于训练CAD生成模型、图像到CAD重建及CAD程序理解等任务。",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "Hgodwarrior/Huhb3D-Fastener-Topology": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含紧固件（Fastener）的3D模型数据，主要用于3D几何分析、拓扑结构研究或工业工程相关的机器学习任务。",
+  "构造方式": "合成生成"
+ },
+ "Hgodwarrior/Huhb3D-Flange-Topology": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含三维法兰（Flange）模型及其拓扑优化后的形状，主要用于结构优化和几何深度学习任务。",
+  "构造方式": "合成生成"
+ },
+ "Hgodwarrior/Huhb3D-Gear-Topology": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含齿轮的3D拓扑结构及相关几何数据，主要用于机械工程领域的拓扑优化研究与几何建模分析。",
+  "构造方式": "合成生成"
+ },
+ "Hgodwarrior/Huhb3D-Industrial-Topology": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含用于 3D 工业拓扑优化研究的工业零件三维模型及相关数据。",
+  "构造方式": "合成生成"
+ },
+ "Hgodwarrior/Huhb3D-Topology-Preview": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集为 Huhb3D 拓扑预览数据集，主要包含用于三维几何结构与拓扑学习的三维模型预览样本。"
+ },
+ "Hgodwarrior/huhb-viewer-new-version-2026-06-01": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "构造方式": "合成生成"
+ },
+ "HuggingAI4Engineering/cadgenbench-data": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是一个用于评估CAD生成模型性能的基准测试集，包含自然语言指令和对应的CAD代码样本。",
+  "是否有测试集": "是"
+ },
+ "HuggingAI4Engineering/cadgenbench-submissions": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含 CADGenBench 挑战赛的参赛作品压缩包及其评测结果记录，用于 CAD 模型生成任务的排行榜评测。"
+ },
+ "Hula0401/cad-corpus-clean": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含经过清洗的计算机辅助设计（CAD）指令与对应的描述文本，主要用于训练能够理解和生成CAD代码的模型。",
+  "是否有测试集": "否"
+ },
+ "Hula0401/cad-corpus-cleaned": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含经过清洗的 OpenSCAD 代码语料，主要用于 3D CAD 模型生成与建模任务的训练与研究。"
+ },
+ "Hula0401/cad-sft": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含用于CAD代码生成模型监督微调的数据，涵盖CadQuery代码及其对应的渲染图以及重构的Text2CAD语料。",
+  "是否有测试集": "否"
+ },
+ "Hula0401/test_bench": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "构造方式": "合成生成"
+ },
+ "InfoBayAI/3d-cad-models-dataset": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集主要包含多种格式的3D CAD模型文件，旨在支持3D建模、计算机辅助设计分析及相关图形学领域的算法研究。",
+  "构造方式": "合成生成"
+ },
+ "InfoBayAI/AutoCAD_3D_Image_Dataset": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含AutoCAD生成的3D模型图像，主要用于计算机视觉领域的图像识别与分类任务。"
+ },
+ "InfoBayAI/figma_image_dataset_samples": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 Figma 设计图片及其对应的自然语言描述文本，主要用于多模态视觉理解与文本生成任务。"
+ },
+ "ItzNoobster/fabforge-training-data": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含用于微调FabForge模型的合成指令数据，主要涉及制造、工程和3D打印领域的对话问答内容。"
+ },
+ "JackSotnyk/local-ai-agent-autodesk-fusion-tasks": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "混杂",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含 362 个用于 Autodesk Fusion 的 CAD 智能体任务，提供英俄语请求、参考脚本、参考零件以及体积/尺寸/答案，用于按几何结果评测智能体构建和编辑实体零件的能力。"
+ },
+ "JasoHuangTaiwan/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含电子电路原理图符号的图像及其对应的分类标签，主要用于电子元器件符号的图像识别与分类任务。"
+ },
+ "JasonHaul000/CADFS": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "CADFS 数据集包含用于参数化 CAD 模型生成的 FeatureScript 程序、STEP/STL 几何文件、文本标注和多视图图像，主要用于文本到 CAD 与图像到 CAD 的多模态大模型训练和评测。",
+  "是否有测试集": "是"
+ },
+ "JasonShiii/STEP-LLM-dataset": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 ABC 数据集中 CAD 模型的渲染多视图图像，用于通过 GPT-4o 生成自然语言描述，从而为 CAD 模型生成任务提供训练数据。"
+ },
+ "Johojun/pyeongtaek-semiconductor-campus-open-model": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否"
+ },
+ "Joseferrera24/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含电子原理图及其视觉图像、组件清单和元数据的开源数据集，主要用于训练AI模型进行电路设计、组件识别和硬件工程相关任务。"
+ },
+ "Ju-C/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否"
+ },
+ "KAIST-SmartDesignLab/DeepJEB": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集是一个用于评估视觉-语言模型联合嵌入中偏见问题的基准测试集，包含图像及其对应的职业与刻板印象描述，用于衡量模型在多模态对齐中的公平性。",
+  "构造方式": "合成生成"
+ },
+ "KAIST-SmartDesignLab/DeepWheel": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "DeepWheel 是一个用于各种驾驶场景中方向盘检测的大规模数据集，主要用于计算机视觉中的目标检测任务。",
+  "构造方式": "合成生成"
+ },
+ "Ldiggity667/cad0-models": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含MeterCube平台的STEP、STL、DXF格式CAD模型及CadQuery参数化脚本，主要用于AI文本到CAD生成、CNC加工和3D打印等工程制造场景。",
+  "构造方式": "多源整理"
+ },
+ "LianeMarilin/CAD-40-Parametric-Models": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含40个可编辑的真实世界参数化CAD模型，覆盖四个复杂度级别，提供FreeCAD源文件、AP214 STEP导出、固定比例多视图渲染及相关文档与QA证据，用于CAD建模、参数化设计与工程应用场景。",
+  "是否有测试集": "否",
+  "构造方式": "多源整理"
+ },
+ "LianeMarilin/CADBench-Extended-Multimodal-Dataset": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑｜感知与多模态理解",
+  "语种": "混杂",
+  "是否benchmark": "疑似是",
+  "dataset_summary": "该数据集包含100个CAD样本，提供干净与扰动网格、STEP/STL/OBJ/GLB表示、单视图与四视图渲染、PBR图像、中英双语描述、提示词、QA、几何元数据及人工复核的视觉语义，主要用于图像到文本、文本到图像以及图像/网格到CAD重建研究。",
+  "是否有测试集": "否"
+ },
+ "LoYoT/mechbench-36": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "这是一个用于评估大语言模型在机械推理和物理问题解决方面能力的基准测试数据集。",
+  "是否有测试集": "是"
+ },
+ "LucasQAQ/P3D-dataset": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "这是一个包含3万条多方多轮对话的大规模高质量数据集，旨在用于建模复杂的人际沟通互动。",
+  "构造方式": "多源整理"
+ },
+ "Luel-ai/luel-cad-samples": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含CAD模型样本，主要用于三维设计、工程建模及相关AI研究任务。"
+ },
+ "Lumos-Jiateng/LMBuild": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "LMBuild 数据集包含约 2549 个真实物体的三维装配数据（含任务规格、实拍图片、带关节的参考装配、零件池及部件/属性/子系统/运动学标注），用于评估智能体根据物体名称和照片通过工具环境构建可工作实物装配的能力。"
+ },
+ "MRiabov/IntersectionQA-15K": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "IntersectionQA-15K 是一个包含 15,000 个交集推理问题的数据集，主要用于评估大语言模型在多跳逻辑推理和知识检索方面的能力。",
+  "是否有测试集": "是"
+ },
+ "MRiabov/IntersectionQA-90K": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "IntersectionQA-90K 是一个用于 CAD 空间推理的编码基准数据集，包含 90,000 个 CAD 几何对象构建函数、转换参数及其相关的几何关系问答对，旨在评估代码模型对 CAD 程序空间后果（如干扰、接触、包容等）的逻辑推理能力。",
+  "是否有测试集": "是"
+ },
+ "MRiabov/cadevolve-parquet": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程｜语言理解与内容生成",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约 1800 万条从 Git 仓库中提取的代码演进数据，包含文件路径、提交哈希、修改前代码、当前代码及提交信息，主要用于代码生成、补全或提交信息生成模型的训练与评估。",
+  "构造方式": "合成生成"
+ },
+ "MRiabov/cadqa-rl-2000": {
+  "数据模态": "文本-问答对",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含2000个与计算机辅助设计（CAD）相关的问答样本，主要用于训练多模态模型以执行CAD领域的知识问答任务。",
+  "是否有测试集": "否",
+  "构造方式": "多源整理"
+ },
+ "MechIntelligence/manufacturing-digital-gene-dataset": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含制造业数字基因相关的结构化数据，主要用于制造业过程分析与数字基因特征提取任务。"
+ },
+ "Mkz-Prog/gost-ru-technical-ocr-dataset": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "多语言",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含GOST标准技术文档的图像及其对应的文本，主要用于技术文档的光学字符识别（OCR）任务。",
+  "构造方式": "合成生成"
+ },
+ "Naitlerand/cad-1000-hours": {
+  "数据模态": "视频",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含1000小时的CAD教程视频数据，主要用于视频理解及多模态模型预训练。",
+  "构造方式": "真实采集"
+ },
+ "NicoloLocatelli/EulerCAD-ABC-Preprocessed": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否"
+ },
+ "Ohmatic/human-verified-schematics-v1": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "一个包含人工验证的电子电路原理图及其文本标注的数据集，主要用于视觉-语言大模型训练、电路图识别及自动化分析任务。"
+ },
+ "OmarK211/tabular-test": {
+  "数据模态": "其他",
+  "技术方向": "信息分类",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含CAD模型的几何与功能参数表格数据，主要用于基于6个输入特征预测base_sketch_shape（2D轮廓形状）的分类任务，并包含原始与合成增强样本。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "OmniEDA/OmniCAD": {
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "OmniCAD 是面向机器人装配中 3D 空间推理的基准，包含组件库、位姿、配合关系与视觉证据，主要用于组件识别和 3D 位姿推理任务。"
+ },
+ "OmniEDA/OmniMech": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程｜媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "OmniMech 是一个面向工程图纸三维重建的多模态机械基准，任务涵盖参数化 CAD 程序合成、图纸到 3D 以及基于标注的推理。"
+ },
+ "OrlaLabs/OrlaMechCAD-Nano": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含14个机械CAD组件，提供带尺寸标注的工程图纸、STEP三维实体、PDF图纸、渲染视图及结构化尺寸与几何记录，主要用于图纸到实体的检索、工程图纸理解与2D到3D重建等实验。",
+  "是否有测试集": "否"
+ },
+ "OrlaLabs/PhyCAD-Bench": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含50个可运行的机械CAD编辑任务及配套的CadQuery脚本、STEP实体和物理仿真评测文件，用于评估模型通过机械CAD编辑进行物理推理的能力。"
+ },
+ "PNEngineeringDatasets/PNEngineeringDatasets": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含用于人工智能、OCR及建筑信息模型（BIM）自动化的建筑工程图纸图像，适用于计算机视觉与工程领域相关任务。"
+ },
+ "PNEngineeringDatasets/RC_Beams_Dataset_V1": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "一个用于土木工程领域钢筋混凝土（RC）梁性能研究的结构化数据集。"
+ },
+ "PNEngineeringDatasets/RC_Columns_Dataset_V1": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否"
+ },
+ "PNEngineeringDatasets/RC_Foundations_Dataset_V1": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否"
+ },
+ "PNEngineeringDatasets/RC_PrecastColumns_Dataset_V1": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含钢筋混凝土预制柱的工程图纸（PDF和PNG格式），主要用于训练OCR和计算机视觉模型，以进行构件识别、符号检测及工程数据分析。"
+ },
+ "PNEngineeringDatasets/RC_Walls_Dataset_V1": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否"
+ },
+ "PNEngineeringDatasets/RC_Walls_Dataset_V2": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含钢筋混凝土墙体工程图纸的数据集，主要用于土木工程领域的视觉模型训练、OCR识别及CAD-to-AI自动化研究。"
+ },
+ "POISONX/Ye": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否"
+ },
+ "Parergon/pie2f-cad": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "PIE2F-CAD 是一个用于评估大语言模型 2D 到 3D CAD 模型重建能力的基准数据集，包含 2D 草图、描述以及相应的 OpenSCAD 代码。"
+ },
+ "Pathenright/pathenright": {
+  "数据模态": "图片",
+  "技术方向": "推理",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含网格环境中的寻路问题与推理过程，主要用于训练和评估大模型在路径规划与空间逻辑推理场景下的能力。"
+ },
+ "QBA123/Zero-To-CAD-1m": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含100万个CAD草图样本，主要用于CAD草图理解、建模与生成等任务研究。",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "QLU-LLM/AI4EDA": {
+  "数据模态": "多模",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 KiCad GUI 观测与操作记录、原理图文件及视觉技能冒烟测试子集，主要用于 EDA 场景下的 GUI 智能体与多模态原理图相关任务。"
+ },
+ "QMlink001/cad-1000-hours": {
+  "数据模态": "视频",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集是一个包含1000小时规模的CAD三维模型数据集合，主要用于三维生成式模型训练或三维形状分析任务。",
+  "构造方式": "真实采集"
+ },
+ "QianzhiJing/Req2CAD": {
+  "数据模态": "文本-代码",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含自然语言需求与对应的 CAD 模型脚本，主要用于训练模型根据设计要求自动生成 CAD 模型。",
+  "构造方式": "合成生成"
+ },
+ "Qiao123rvvr/eccv2026-cad-challenge-data": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集主要包含用于 ECCV 2026 CAD 挑战赛的 3D CAD 模型及相关数据，旨在支持三维几何建模与相关计算机视觉任务的研究与评测。",
+  "是否有测试集": "是"
+ },
+ "Quixty/cadgenbench-submissions": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含 CADGenBench 排行榜的提交文件与评测结果记录，主要用于 CAD 生成任务的基准评测与排行榜展示。"
+ },
+ "Rhinej/cad-1000-hours": {
+  "数据模态": "视频",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含1000小时的CAD（计算机辅助设计）草图拉伸序列数据，主要用于训练3D生成模型。",
+  "构造方式": "真实采集"
+ },
+ "Rk1516/cad-1000-hours": {
+  "数据模态": "视频",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "疑似是",
+  "dataset_summary": "CAD 1000 Hours 是一个包含 1,021.64 小时、597 个工作流、覆盖 10 个 CAD、BIM、结构分析与可视化软件的计算机使用数据集，提供屏幕录制、同步鼠标键盘事件、任务说明、评分细则以及输入输出文件，主要用于记录和评估相关软件工作流程的操作过程。",
+  "构造方式": "真实采集"
+ },
+ "SBMLaserHelp/free-dxf-files-catalog": {
+  "是否有测试集": "否"
+ },
+ "STEM-AI-mtl/Electrical-engineering": {
+  "数据模态": "文本-问答对",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含1000条电气工程领域的问答对，主要用于学科知识问答场景。"
+ },
+ "SadilKhan/CADCap-1M": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "CADCap-1M 是一个包含 100 万条 CAD 模型及其对应文本描述的数据集，主要用于多模态 CAD 生成任务的训练。"
+ },
+ "SadilKhan/PartABC": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 300K+ 带文本描述和元数据的 CAD 模型，主要用于训练文本到 CAD 生成模型。"
+ },
+ "SadilKhan/Text2CAD": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含自然语言描述与对应的 CAD 几何模型数据，用于训练模型根据文本生成 CAD 设计方案。"
+ },
+ "Sai150/roof-top-dataset": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "构造方式": "多源整理"
+ },
+ "Sandflow/sand3d-articraft": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 9,209 个以 sand3d Python 程序表示并导出 OpenUSD 文件的 3D 对象及对应渲染图，涵盖日常物品、铰接机构和机械 CAD 零件，可用于文本/图像到 3D 及程序化 3D 重建等任务。",
+  "是否有测试集": "否"
+ },
+ "Sandflow/sand3d-automate": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程｜媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 3,169 个以 sand3d Python 程序表示的 3D 对象，每个对象配有 OpenUSD 文件和渲染图，涵盖日常物品、关节机构与机械 CAD 零件，可用于 text-to-3D、image-to-3D 和程序合成等任务。",
+  "是否有测试集": "否"
+ },
+ "Sandflow/sand3d-cad": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含24,495个以 sand3d Python 程序表示并导出为 OpenUSD 文件的3D对象及其渲染图，覆盖日常物体、机械 CAD 零件等，主要用于文本到3D、图像到3D等任务。",
+  "是否有测试集": "否"
+ },
+ "Sandflow/sand3d-objaverse": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程｜媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含66,887个以sand3d Python程序表示的3D对象，并配有OpenUSD文件和渲染图，涵盖日常物品、铰接机构和机械CAD零件，可用于文本到3D、图像到3D及程序合成等任务。",
+  "是否有测试集": "否"
+ },
+ "Sandflow/sand3d-simready": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "数据集包含2,334个以sand3d Python程序表示的3D对象、导出的OpenUSD文件及渲染图，主要用于文本/图像到3D生成等任务。",
+  "是否有测试集": "否"
+ },
+ "Seldon-Technologies/CADBench-Hard": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "CADBench-Hard 是一个用于评估大语言模型在生成和推理三维 CAD 设计任务中能力的基准数据集，包含文本提示与对应的 CAD 几何设计样本。"
+ },
+ "SpatiaOS/P3D-Bench": {
+  "数据模态": "其他",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是一个用于评估 3D 视觉语言模型能力的综合基准，包含 3D 资产及其相关的文本指令与问答，旨在全面测试模型的三维场景理解与推理能力。"
+ },
+ "SueMintony/frontierbench-cad-authoring-seeds": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含用于编写参数化重建基准任务的设计复杂度实测画像、clean-room CAD 生成器代码，以及少量上游第三方 CAD 文件。",
+  "构造方式": "合成生成"
+ },
+ "SunnydayTech/marb-m3-crete": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "一个用于评估多模态大模型在克里特岛相关场景下的多维度知识检索与推理能力的基准数据集。"
+ },
+ "SunnydayTech/marb-m3-crete-answer-key": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含阿拉伯语阅读基准测试（MARB）中M3（中学）级别的试题答案，主要用于教育领域的考试评估与基准测试。"
+ },
+ "SwagMessiah100/cad-1000-hours": {
+  "数据模态": "视频",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "构造方式": "真实采集"
+ },
+ "T342/R3PM-Net": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含Sioux-Cranfield和Sioux-Scans两部分，旨在弥合合成数据与真实工业数据之间的差距，用于训练和评估3D点云配准及特征提取模型。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "TozAI/mihenk-3d": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "混杂",
+  "是否benchmark": "是",
+  "dataset_summary": "Mihenk-3D 是一个英土双语基准数据集，包含 43 个任务规格（英文/土耳其文各一份），要求大模型根据文字说明生成 OpenSCAD 或 three.js 代码并自动评测生成的三维实体。"
+ },
+ "TraceHaus/drs-endplate": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含一个真实 DRS 端板的原始 STEP 主几何、通过 NVIDIA SimReady Robotics-Prop 4.0.0 的 OpenUSD 资产，以及记录数值来源、实测质量和 AI 重建偏差评分的 ground truth 数据，用于机器人仿真资产与 CAD 重建评估。"
+ },
+ "TraceHaus/ground-truth-bench": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "是"
+ },
+ "VladPyatov/CADFS": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "是否有测试集": "是"
+ },
+ "Voxel51/DeepPatent": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "DeepPatent 是一个包含美国外观设计专利技术图纸的大规模数据集，主要用于专利图纸识别、图像检索和技术文档理解研究。"
+ },
+ "Voxel51/FloorPlanCAD": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含超过15,000张经过标注的建筑CAD图纸及其转换后的图像数据，主要用于建筑平面图中的全景符号识别、实例分割和语义分割等计算机视觉任务。",
+  "是否有测试集": "是"
+ },
+ "WSKL/techmb": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "混杂",
+  "是否benchmark": "是",
+  "dataset_summary": "TechMB 是一个面向视觉语言模型的工程图纸视觉问答基准数据集，包含 947 对基于 180 张技术图纸的问答，用于评估模型对制造工艺和工程图纸的解读能力。",
+  "是否有测试集": "是"
+ },
+ "Wiley2210/Electrical-engineering": {
+  "数据模态": "文本-问答对",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含电气工程领域的选择题（MCQ）及答案，主要用于教育培训、学科知识评估及问答任务。"
+ },
+ "XUXU666/MechAtlas": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "MechAtlas 包含 49,687 对来自真实工业生产的 2D 机械工程图纸（PDF）与对应 3D CAD 模型（STEP），用于工程图纸理解、图纸到 CAD 重建等研究。"
+ },
+ "XXZ13871076823/Zero-To-CAD-100k": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "XiaofengAlg/MechVQA": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含5000条机械工程领域问答对的数据集，旨在评估大语言模型在机械工程专业知识上的表现。",
+  "是否有测试集": "否",
+  "构造方式": "多源整理"
+ },
+ "Yas1n/FreeCAD_Sketches": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 3,000 个定义参数化 FreeCAD 草图的 Python 脚本，主要用于训练或微调大语言模型以进行 CAD 代码生成和参数化几何设计任务。"
+ },
+ "Yas1n/FreeCAD_Sketches_Pics": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约1,000个FreeCAD草图的Python代码文件及其对应的PNG图像，主要用于训练和微调能够理解并生成CAD参数化几何代码的模型。"
+ },
+ "YasiiKB/R3PM-Net": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含Sioux-Cranfield和Sioux-Scans两部分点云数据，主要用于3D点云注册（Registration）任务的模型训练与评估，旨在弥合合成数据集与真实工业数据之间的差距。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "Ysjtu/CAD-GPT": {
+  "技术方向": "感知与多模态理解｜媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否"
+ },
+ "YuXingyao/HoLa-BRep": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "是否有测试集": "是"
+ },
+ "Zihan1004/CADWORLD": {
+  "数据模态": "多模",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "CADWorld 包含 200 个在真实 FreeCAD 虚拟机桌面中执行的长时程计算机辅助设计（CAD）任务，智能体通过截图和鼠标键盘操作完成任务，生成的 .FCStd 文档按 FreeCAD 对象类型、标签和数值属性的结构规则评分，主要用于 CAD 计算机使用智能体基准评测。",
+  "是否有测试集": "是"
+ },
+ "aashay96/scientific-posttrain-cadflow-eval": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含用于评估科学及计算机辅助设计 (CAD) 领域模型性能的测试样本，主要用于大模型的基准评测。",
+  "构造方式": "多源整理"
+ },
+ "acd23/cad-test-images": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含小于 1K 张、采用 imagefolder 格式的 CAD 测试图像。"
+ },
+ "adrlau/openscad-vision": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 OpenSCAD 三维建模代码、对应的用户指令及生成效果图像，主要用于训练多模态模型以实现通过文本指令生成三维 CAD 模型。",
+  "是否有测试集": "是"
+ },
+ "ahmed225005/Enterprise-CAD-1M-Engineering-AI-Showcase": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集主要包含机械、航空航天、建筑结构与BIM等工程领域的CAD零件目录、结构化预览及建筑模型规格数据，面向工程AI与生成式3D建模相关的模型训练与应用。",
+  "构造方式": "合成生成"
+ },
+ "ai4ce/SPARE3D": {
+  "是否benchmark": "否"
+ },
+ "ajinkya95/benchcad-augmented": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是一个用于 CAD（计算机辅助设计）领域的多模态基准测试数据集，包含 CAD 图像与相关的文本问答，旨在评估视觉语言模型对 CAD 工程设计的理解与分析能力。",
+  "是否有测试集": "否"
+ },
+ "ajinkya95/benchcad-mistakes": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "是否benchmark": "疑似是",
+  "dataset_summary": "该数据集包含含有错误的 CAD 图纸图像及相关问题，主要用于评估大模型在 CAD 图纸错误识别方面的任务表现。"
+ },
+ "alex-novineer/blueprint2cad": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "BlueCAD-30K 基于 29,925 个 Zero-to-CAD STEP 模型生成六视角阴影渲染图以及干净和带尺寸的隐藏线工程图，用于工程图与 CAD 渲染对应关系的基准评测。"
+ },
+ "allen-datumwell/PCB": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集为 Datumwell 公开发布的 PCB（印刷电路板）相关资产样本，包含可编辑的 KiCad 原理图与 PCB 布局及电路背景文档，标签涉及 KiCad、电子、电路设计与 EDA，可用于电子电路设计相关场景。"
+ },
+ "amzyst1/cad-steps": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否"
+ },
+ "anon-neurips-2026/IndoorCAD": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含4400+家具模型和4500+室内场景模型，提供CAD模型、多视角图片、自动生成的文本描述及对齐标注，主要用于3D场景理解与多模态生成任务。"
+ },
+ "anon-submission-2465453/CADTestBench": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是一个Text-to-CAD评测基准，包含200个CAD程序及配套的可执行Python验证代码，用于评估生成式模型在满足几何设计要求方面的表现。",
+  "构造方式": "多源整理"
+ },
+ "anonymous-cadbench-2026/CADBench_mini": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "是否benchmark": "疑似是",
+  "是否有测试集": "是"
+ },
+ "autodesk/neuralCAD-Edit": {
+  "数据模态": "其他",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 3D CAD 建模操作指令序列，旨在用于支持 3D 几何建模生成与 CAD 编辑任务的研究。"
+ },
+ "azazelovesH100/copperhead": {
+  "数据模态": "文本-普通文本",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集以单页清单形式列出 Copperhead 在不同电路板设计类别（如 MCU 控制板、传感器节点、稳压器、电池管理系统等）中的适用程度与关键布局考量，涉及 PCB 与 KiCad 电子设计。"
+ },
+ "azizzjr/qwen3-32b-fusion360-98k-v2": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "是否有测试集": "否"
+ },
+ "benchmarkanon/EngIntervene": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "EngIntervene 是一个包含 3,229 个工业工程视觉问答条目和 2,275 个输入图像资产的多模态基准，用于评估工业视觉理解、关系建模、问题诊断和设计变更推理。",
+  "是否有测试集": "是"
+ },
+ "bshada/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含电子电路图的JSON格式数据、网表及组件信息，主要用于训练和评估电路设计与分析模型。",
+  "构造方式": "合成生成"
+ },
+ "cad-bench-neurips-2026/cad-bench-neurips-2026-anonymous-dataset": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含17个CAD任务的指令、任务配置文件及Python参考代码，用于CAD-bench基准测试以评估大语言模型CAD智能体的设计与代码生成能力。",
+  "构造方式": "合成生成"
+ },
+ "cadena45564/cadena-bench": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是用于 CAD 逆向工程/图像到文本评测的基准，包含来自 MCB、TMCAD 和 CADNET 的 3396 个真实机械零件，去除平凡和重复几何后划分为六个零件族，并提供网格、八视图拼接图像和推理用聊天提示。",
+  "是否有测试集": "否"
+ },
+ "cadsy/cad-technical-drawings": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含65个STEP CAD模型及其生成的130张ASME/ISO风格技术图纸和结构化边界框标注，主要用于机械CAD与技术图纸理解相关模型的训练和评估。",
+  "是否有测试集": "否",
+  "构造方式": "合成生成"
+ },
+ "cfahlgren1/OpenSCAD-Code-to-GLB": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含自然语言提示、对应的 OpenSCAD 参数化代码以及渲染生成的 GLB 三维模型文件，主要用于文本到三维（text-to-3D）生成任务。",
+  "是否有测试集": "否"
+ },
+ "covaga/eplan-qa-dataset": {
+  "数据模态": "文本-问答对",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含关于 EPLAN 电气设计软件的问答对，旨在为 EPLAN 用户提供技术支持和知识问答服务。"
+ },
+ "dakhmatipcb/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含电子原理图文件、对应的图像渲染、组件信息及元数据，主要用于电子设计自动化（EDA）领域的 AI 模型训练与测试。"
+ },
+ "daloibl/oscar-plus-galleries": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "OSCAR+ 项目预处理的 CAD 图库数据，包含渲染参考视图、部分点云、视图/描述/形状嵌入缓存以及 dGeDi 几何描述子，用于可复现的 CAD 检索与 6D 位姿等评估任务。",
+  "构造方式": "合成生成"
+ },
+ "danaaubakirova/patfig": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含超过18,000张欧洲专利图像及其相关的短/长标题、参考数字、术语和权利要求，主要用于专利图像分析、图像标注和视觉问答研究。",
+  "构造方式": "多源整理"
+ },
+ "danielrosehill/Modular-Storage-3D-Models": {
+  "是否有测试集": "否"
+ },
+ "daveferbear/3d-model-images-embeddings": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约100万个来自ABC数据集的3D CAD模型，配有渲染预览图、GPT-4o-mini生成的文本描述及其嵌入向量，主要用于CAD几何图形的大规模检索、表征学习及多模态研究。",
+  "是否有测试集": "否"
+ },
+ "dimitrismallis/CADTestBench": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "构造方式": "多源整理"
+ },
+ "dongxiaoyu/MUSE": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "MUSE是一个包含106个CAD设计案例的基准数据集，通过提供文本设计规范、多视图真实地标和评估准则，用于评估大语言模型和多模态模型在工程级3D设计任务中的表现。",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "drwahl/cadqueryeval": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含25个用自然语言描述的3D零件任务、对应的参考STL模型以及各模型生成的CadQuery代码尝试与评分结果，用于评测大模型根据文字描述编写CadQuery代码的能力。",
+  "是否有测试集": "是"
+ },
+ "earakely-scale/FreeCADComputerEnv-REA": {
+  "数据模态": "多模",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集提供了一个运行 FreeCAD 0.21 的 Ubuntu 24.04 计算机使用环境，智能体需通过截图、鼠标和键盘在 160×100×5 mm 板上切出 10 mm 通孔，并由验证器对保存文件评分。",
+  "构造方式": "合成生成"
+ },
+ "earakely-scale/LibreCADComputerEnv-REA": {
+  "数据模态": "多模",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含基于真实 LibreCAD 2.2 的计算机使用环境、CAD 种子文件、验证器、结果文件及智能体运行录屏，用于让智能体仅通过屏幕、鼠标和键盘完成添加安装孔的 DXF 绘图任务。"
+ },
+ "earakely-scale/QElectroTechFromRequestComputerEnv-REA": {
+  "数据模态": "视频",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含基于 QElectroTech 0.9 电气图编辑器构建的 agentenv 计算机使用环境、任务与验证器文件，以及代理运行和见证视频，用于 GUI 智能体通过截图、鼠标和键盘完成修改组件标签并保存的交互任务。"
+ },
+ "ecado/rfq-engineering-drawings": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含工程制图图像及对应的制造信息提取数据，用于训练多模态模型进行工程图纸的自动化解析与结构化信息提取。",
+  "是否有测试集": "是"
+ },
+ "eda-bench-neurips-2026/eda-bench-provenance": {
+  "数据模态": "文本-普通文本",
+  "是否benchmark": "否"
+ },
+ "eda-bench-neurips-2026/eda-bench-tasks": {
+  "是否benchmark": "否"
+ },
+ "egygi/access-corpus": {
+  "数据模态": "文本-普通文本",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "ACCESS 是一个大规模阿拉伯语新闻语料库，包含超过 1400 万篇从 23 个不同网站收集的新闻文章，主要用于自然语言处理任务的预训练。"
+ },
+ "electron-rare/kicad9plus-copyleft": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含209个KiCad 9+原理图样本，采用对话指令格式，主要用于微调代码类语言模型以进行电子原理图生成任务。",
+  "构造方式": "多源整理"
+ },
+ "electron-rare/kicad9plus-permissive": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含98个具有宽松许可证的KiCad 9+原理图（S-expression格式）样本，用于训练或微调代码大模型以完成KiCad原理图生成任务。"
+ },
+ "electron-rare/kicad9plus-sch-corpus": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集是一个用于微调大模型的KiCad原理图（.kicad_sch）语料库，采用对话式JSONL格式存储，主要用于EDA或原理图生成任务的指令微调。"
+ },
+ "electron-rare/mascarade-kicad-dataset": {
+  "数据模态": "文本-问答对",
+  "技术方向": "搜索问答",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "构造方式": "模型生成"
+ },
+ "enginuity2025/enginuity-bench": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "这是一个基于美国陆军技术手册的多模态基准数据集，包含工程图纸、零件列表及问答对，用于评估视觉语言模型在工程组件识别与专业知识问答任务上的表现。",
+  "构造方式": "模型生成"
+ },
+ "ericleyu/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含来自硬件项目的电子原理图文件、PNG渲染图、元件列表及JSON/YAML元数据，主要用于电路设计、元件识别和硬件工程相关的AI模型训练。"
+ },
+ "exanos/MMCAD": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "MMCAD 是一个用于评估中文多模态大语言模型综合能力的基准数据集，包含图像与文本问答对。"
+ },
+ "fahaddrrazzaq/RC_Columns_Dataset_V1": {
+  "数据模态": "图片",
+  "技术方向": "其他",
+  "语种": "混杂",
+  "是否benchmark": "否"
+ },
+ "filapro/cad-recode-v1.5": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集是一个用于CAD代码逆向工程的训练数据集，包含约100万条Python (CadQuery) 代码，旨在支持从点云数据到CAD代码的生成与逆向任务。"
+ },
+ "french-open-data/circonscritions-legislatives-74-2015": {
+  "语种": "多语言",
+  "是否benchmark": "否"
+ },
+ "french-open-data/espaces-naturels-sensibles-de-la-haute-savoie": {
+  "数据模态": "其他",
+  "语种": "多语言",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含法国上萨瓦省的敏感自然区域（Espaces Naturels Sensibles）的地理分布及相关属性信息。"
+ },
+ "ganibelavi/Zero-To-CAD-100k": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含从 Zero-to-CAD 1M 中筛选出的 10 万个几何多样 CAD 构造序列，提供 CadQuery 代码、8 个渲染视图、STL/STEP 文件和 CAD 操作字段，主要用于文本/图像到 3D 的 CAD 生成建模、评测与微调。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "gudo7208/CAD-Coder": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "harrrshall/cad-preserve": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "CAD-Preserve 包含 80 个 STEP 零件、每件四种参数用例、参考 Python 编辑程序、几何评分器、240 个受控错误训练对和托管模型评估轨迹，主要用于语言模型 CAD 工具使用与验证器研究。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "herbwood27/FORGE": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "FORGE 包含与机械工程装配图纸图像配对的视觉问答及多步推理标注，主要用于评估基于工程图纸的组成性视觉推理能力。",
+  "是否有测试集": "是"
+ },
+ "hexproj-collab/hexgen-share": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含代码生成任务的相关样本，主要用于代码生成模型的训练与微调。"
+ },
+ "hiwuxiyi/cad-1000-hours": {
+  "数据模态": "视频",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 CAD 设计相关的指令数据，主要用于 CAD 领域的大模型指令微调。",
+  "构造方式": "真实采集"
+ },
+ "hongxuan23/ArchP10k": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "ArchP10k 包含 11,534 个去重建筑平面图及其 SALI-FP 结构化输出，提供源图、语义预览、逆渲染预览、几何与关系等信息，主要用于图像分割和图像到图像任务。",
+  "是否有测试集": "是"
+ },
+ "hz6666/3d-wm-atomic-v2": {
+  "数据模态": "视频",
+  "技术方向": "感知与多模态理解｜媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 3D 模型或原子结构数据，主要用于 3D 生成、建模或相关的科学研究任务。",
+  "构造方式": "合成生成"
+ },
+ "hz6666/3d-wm-atomic-v23": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含用于三维模型水印研究的 3D 模型数据，主要用于三维水印算法的性能验证与评估。"
+ },
+ "imandel/boards-in-the-wild": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集将印刷电路板的电子CAD设计与实际制造板卡的照片通过单应性配准建立映射，包含元数据、映射、标注、评估数据及开放许可的CAD文件，主要用于电路板组件检测、图像分割与图像配准等计算机视觉任务。",
+  "是否有测试集": "是"
+ },
+ "inrange/Zero-To-CAD-1m": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "introvoyz041/Omni-CAD": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个专注于 CAD 几何理解与生成任务的数据集，包含大量的 CAD 模型及其对应的几何与语义信息，主要用于训练和评估 3D 生成与理解模型。"
+ },
+ "introvoyz041/Zero-To-CAD-1m": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 100 万个 CAD 设计序列样本，用于训练和评估生成式 CAD 建模模型。",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "introvoyz041/techmb": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "混杂",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集主要包含技术手册和技术规格说明文档，主要用于自然语言理解或领域知识预训练。",
+  "是否有测试集": "是"
+ },
+ "introvoyz042/cad-1000-hours": {
+  "数据模态": "视频",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "CAD 1000 Hours 是一个计算机使用数据集，包含 1,021.64 小时的 CAD、BIM、结构分析和可视化软件操作录屏，覆盖 597 个工作流和 10 款应用，并提供同步交互事件、任务说明、评分标准与交付物，用于计算机使用场景的数据构建与评估。",
+  "构造方式": "真实采集"
+ },
+ "jackluoluo/ArchCAD": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含栅格图像、SVG、JSON、点云和自动生成的问答对的多模态建筑CAD数据集，主要用于建筑工程图纸的识别、解析及相关大模型的评测与训练。"
+ },
+ "jacobjennings/cadquarry": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含用于参数化三维CAD建模的 Python 代码脚本集合。",
+  "构造方式": "合成生成"
+ },
+ "jajamken/DLTP_project": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含由 CadQuery 原始程序、自然语言指令、编辑后程序及统一差分补丁组成的 CAD 编辑三元组，用于代码编辑与文本生成任务。"
+ },
+ "jarvisemitra/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含电子原理图文件、可视化图像、元件列表及元数据的硬件工程数据集，旨在训练电子电路设计、元件识别及硬件辅助设计等AI模型。"
+ },
+ "jaybhagiya/FAST-assembly-meshes": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含来自FAST仿真标签的2132个装配体的零件网格与接触图，源自Fusion 360 Gallery Dataset并采用ASAP的预处理形式，用于装配序列规划等机器人任务。"
+ },
+ "jcrzd/engineering-drawings-as1100": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含带有AS1100（澳大利亚技术绘图标准）合规性问题的工程图纸图像及其标注数据，旨在训练和评估视觉语言模型在工程图纸分析、缺陷识别及合规性检查方面的能力。",
+  "是否有测试集": "是"
+ },
+ "jessicayjung75/text-to-cad-training-env": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含用于机械 CAD 的文本到 CAD 与绘图到 CAD 的强化学习/智能体训练环境，提供 60 个任务，要求智能体生成精确的 STEP 或水密 STL 实体，并由隐藏参数化参考和几何评分器判定通过与否。",
+  "构造方式": "合成生成"
+ },
+ "jhlee11/BRepGround": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集提供基于文本的B-Rep基元定位数据，每条样本包含一个STEP实体、文本查询以及面与边的二值标签，用于CAD生成中的文本-几何定位任务。",
+  "是否有测试集": "是"
+ },
+ "jhlee11/FutureCAD": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "疑似是",
+  "dataset_summary": "该数据集包含CAD模型建模历史、有序构造序列及整体与详细文本描述，并附有Claude-Sonnet-4.5重写的CadQuery程序，主要用于LLM驱动的CAD程序生成与文本到CAD的生成与评测。",
+  "是否有测试集": "是"
+ },
+ "jimmy-zhou/CNCGEN": {
+  "数据模态": "多模",
+  "技术方向": "机器人与具身智能",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集是CNCGEN的合成加工流程预览版，包含20个合成零件的B-rep CAD模型、加工操作与参考刀具路径记录，用于加工工艺规划与刀具路径生成的研究与数据格式检查。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "jingwei-xu-00/Omni-CAD": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集是一个多模态CAD数据集，包含约45万条实例，提供文本描述、多视图图像、点云和CAD命令序列，主要用于训练多模态条件下的CAD生成模型。"
+ },
+ "jingwei-xu-00/eccv2026-cad-challenge-data": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是 ECCV 2026 CAD Challenge 的官方公开数据包，包含 3D 渲染图与 TechDraw 工程图输入及对应归一化 STEP BRep 目标，用于图像到三维 CAD 模型的转换任务与评测。",
+  "是否有测试集": "是"
+ },
+ "julialovenary/lsmp-rural-cad": {
+  "数据模态": "文本-代码",
+  "技术方向": "媒体生成与编辑",
+  "语种": "混杂",
+  "是否benchmark": "否"
+ },
+ "kbali1297/MV-GEL": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含了用于多视图基因表达水平预测的结构化数据，主要用于生物信息学领域的基因表达分析与建模任务。",
+  "构造方式": "多源整理"
+ },
+ "kiokoio/kioko-discs": {
+  "数据模态": "其他",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含500个参数化生成的F1风格水密刹车盘三维几何模型，每个模型配有STL网格文件、PNG渲染图及记录设计参数的元数据表，用于三维几何建模与工程设计相关研究。",
+  "构造方式": "合成生成"
+ },
+ "kiokoio/kioko-motherboards": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含500个由同一参数化模型生成的笔记本电脑主板三维几何（STL）、正视图渲染（PNG）及对应26个设计参数的元数据，用于参数化设计、CAD几何建模与工程机器学习研究。",
+  "构造方式": "合成生成"
+ },
+ "kiokoio/kioko-propellers": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含500个由同一参数化CAD模型生成的封闭三角网格螺旋桨几何（.stl），并配有前后渲染图（.png）、42个设计参数及元数据表，用于工程几何机器学习研究。",
+  "构造方式": "合成生成"
+ },
+ "kohido/abc-curvature": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集提供来自 NYU ABC 数据集 751,407 个生产级 CAD 模型的顶点级离散高斯曲率及主曲率（k1、k2）预计算向量，主要用于几何深度学习、3D 形状分析、CAD 特征提取与神经隐式表面重建等任务。",
+  "是否有测试集": "是"
+ },
+ "kulibinai/cadena-bench": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是一个用于评估大语言模型在知识图谱上进行思维链（CoT）推理能力的基准测试数据集。",
+  "是否有测试集": "是"
+ },
+ "l2labs/Zero-To-CAD-1m": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约100万条无需真实数据合成、可执行且可解释的CadQuery CAD构造序列，并配有渲染视图和STL/STEP文件，面向文本到3D与图像到3D等任务。",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "l2labs/cad-1000-hours": {
+  "数据模态": "多模",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "CAD 1000 Hours 是一个计算机使用数据集，包含 597 个跨 10 款 CAD、BIM、结构分析和可视化应用的工作流，共 1,021.64 小时屏幕录制，并配套交互事件、任务说明、评分标准及输入输出文件。",
+  "构造方式": "真实采集"
+ },
+ "lance-format/benchcad-lance": {
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "lanlanguai/CADLLM": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 CAD 模型、对应的文本描述及 CAD 命令序列（CCS），主要用于研究如何根据自然语言描述自动生成 CAD 模型。",
+  "是否有测试集": "是",
+  "构造方式": "多源整理"
+ },
+ "lemon590/cad-1000": {
+  "数据模态": "视频",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含1000个CAD模型的数据集，主要用于3D对象分类和检测任务。",
+  "构造方式": "真实采集"
+ },
+ "lonestar155/aether-build-protocol-examples": {
+  "数据模态": "文本-交互轨迹",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 Aether Build Protocol 的请求与响应示例，主要用于微调或训练模型以理解及执行该协议相关的任务。"
+ },
+ "markov-ai/autocad-bench-tasks": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含AutoCAD-Bench的50个模型评估任务（21个带尺寸标注的2D制图任务和29个3D建模与展示任务），每个任务提供任务提示、参考PNG和评测侧gold DWG，用于AutoCAD操作能力的基准评测。"
+ },
+ "markov-ai/cad-environments": {
+  "数据模态": "多模",
+  "技术方向": "通用智能体与工具使用",
+  "是否benchmark": "疑似是",
+  "dataset_summary": "该数据集包含 51 个在桌面 CAD 软件中由人工完成的完整工作流（总计 99.03 小时），涵盖问题说明、输入/输出文件、评估标准、屏幕录制、交互事件、旁白以及计算机操作轨迹与步进图像等多模态数据。",
+  "是否有测试集": "否",
+  "构造方式": "真实采集"
+ },
+ "mc9901708/CadQuery-Bauteilbeschreibungen-DE": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "多语言",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含德语零件描述文本及对应的CadQuery代码行，用于文本到CAD代码生成任务，分为训练集与评测集。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "mcsnekkeh/scriptcad-carve": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含206个经ScriptCAD Carve工具进行三维拓扑优化生成的工程零件，提供CAD文档与Python代码、体素数组、自然语言规格以及有限元分析和可制造性标签，面向三维拓扑优化、生成式设计和文本到CAD等工程场景。",
+  "是否有测试集": "否"
+ },
+ "meatfly/shaft-process-dataset": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "是否有测试集": "是"
+ },
+ "microsoft/SchGen_dataset": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集主要用于 Text-to-SQL 任务中的模式生成（Schema Generation），包含自然语言问题、SQL 查询与数据库模式（schema）的对应关系，旨在提升大模型对数据库结构的理解能力。"
+ },
+ "mikbalarikan/recadbench-inputs": {
+  "是否有测试集": "是"
+ },
+ "moiaraya/i-badas": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是面向内部物流场景的工业容器多模态异常检测基准，包含3156张RGB-D图像、CAD模型与分割掩码，用于异常检测、分割与6D位姿估计任务。",
+  "是否有测试集": "是"
+ },
+ "moinmiami/FloorPlanCAD": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集是 FloorPlanCAD 的 FiftyOne 测试集，包含 5308 个建筑 CAD 平面图图像及 30 类目标检测/分割标注，主要用于 CAD 图纸中的全景符号检测、实例分割和语义分割等任务。",
+  "是否有测试集": "是"
+ },
+ "monish133/subsea-compute-open-artifacts": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含海底计算系统的相关技术工件、配置源代码与系统测量数据，用于研究海底环境下的计算基础设施与性能。"
+ },
+ "morgan/CADExpert_fixed": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "混杂",
+  "是否benchmark": "是",
+  "dataset_summary": "CADExpert_fixed 包含 14,935 个独特的 CAD 工程图纸问题（circle、rect、polygon 三类），每个问题配有 front/top/right 三视图、说明文字及三条专家回复和参考 CadQuery 代码，用于图像到文本（工程图纸到 CAD 程序）的生成与评测。",
+  "是否有测试集": "是"
+ },
+ "mrmikeymarks/Zero-To-CAD-1m": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含一百万个可执行的 CAD 构造序列（CadQuery Python 代码）及其渲染图像和元数据，主要用于 CAD 序列模型训练、图像到 CAD 重建及 CAD 程序理解研究。",
+  "是否有测试集": "是",
+  "构造方式": "模型生成"
+ },
+ "naderalfares/ModelNet40_Auto_aligned": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集是一个经过自动对齐处理的 ModelNet40 三维数据集，主要用于三维物体分类与识别等计算机视觉任务。",
+  "是否有测试集": "是"
+ },
+ "pakiino/sketch2stl-datasets": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含手绘草图笔画与 Fusion 360 衍生 CAD 数据，用于笔画识别（image-classification）及智能形状建议等 CAD 建模相关任务。",
+  "构造方式": "合成生成"
+ },
+ "perler/ppsurf": {
+  "数据模态": "其他",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含用于表面码（Surface Code）架构性能预测的模拟数据，主要用于量子计算领域的性能指标预测和算法评估。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "prasatee/pid_lines_dataset": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否"
+ },
+ "prithivMLmods/CodeCAD-HF-Samples": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约 9,999 条由技术自然语言指令、OpenSCAD 源代码和 2D 渲染图组成的 CAD 配对样本，主要用于文本或图像到 CAD 代码生成以及程序化 3D 模型生成相关任务。",
+  "是否有测试集": "否",
+  "构造方式": "多源整理"
+ },
+ "prithivMLmods/CodeCAD-HF-v2": {
+  "数据模态": "多模",
+  "技术方向": "编程与软件工程｜媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "CodeCAD-HF-v2 包含约 59,999 条从 CodeCAD v2 采样的自然语言设计说明、可执行 OpenSCAD 代码和渲染预览图像配对样本，主要用于文本到 CAD 代码生成及图像到 3D/CAD 建模等任务。",
+  "是否有测试集": "否",
+  "构造方式": "多源整理"
+ },
+ "prithivMLmods/OpenSCAD-Code-to-3D-50K-HF": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "是否有测试集": "否",
+  "构造方式": "多源整理"
+ },
+ "prithivMLmods/OpenSCAD-Code-to-3D-HF": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集将自然语言提示与对应的OpenSCAD参数化代码及渲染GLB三维模型文件路径配对，主要用于文本到3D模型生成任务。",
+  "是否有测试集": "否"
+ },
+ "prithivMLmods/OpenSCAD-Code-to-3D-ZIP": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集是一个 ZIP 压缩包，包含自然语言提示及对应的 OpenSCAD 参数化代码记录，以及由 OpenSCAD 代码渲染生成的 GLB 三维模型文件，用于代码到三维模型的生成与映射处理。",
+  "构造方式": "多源整理"
+ },
+ "prithivMLmods/OpenSCAD-Code-to-GLB": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集由自然语言提示、对应的 OpenSCAD 参数化代码以及渲染得到 GLB 三维模型文件配对组成，用于文本到三维模型生成任务。",
+  "是否有测试集": "否"
+ },
+ "qq456cvb/CanonicalVoting": {
+  "数据模态": "其他",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个用于大模型对齐的偏好优化数据集，包含提示词及其对应的优选和拒绝回答，主要用于强化学习或偏好微调任务。",
+  "构造方式": "多源整理"
+ },
+ "qq456cvb/img2cad-dataset": {
+  "数据模态": "多模",
+  "技术方向": "媒体生成与编辑",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含带语义部件信息的3D CAD模型、多视角渲染图像及其对应标注，主要用于图像到CAD的逆向工程和3D重建任务。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "r3lax/CADBench": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "CADBench 是一个用于评估大模型生成 CAD 脚本能力的基准数据集，包含 500 条模拟数据和 200 条来自论坛的数据。",
+  "构造方式": "真实采集"
+ },
+ "rafaelcabral96/PyGeoX": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "PyGeoX 是一个包含地球科学与勘探相关的 Python 代码脚本数据集，主要用于地学计算、模拟与编程实践参考。",
+  "构造方式": "合成生成"
+ },
+ "rblrbl/plm-orchestrator-evals": {
+  "数据模态": "文本-问答对",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含用于本地路由将工程任务分发给小型 Ollama 模型的可核查评测题集（电气、航空航天、物理、软件、SQL、CAD 等及答案键）和每个模型的答案与评分结果，主要用于基准评测与结果对比。"
+ },
+ "redcathode/thingiverse-openscad": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含从 Thingiverse 收集的 OpenSCAD 代码及其对应的合成用户设计请求，主要用于微调大语言模型以实现 3D 建模代码生成任务。",
+  "是否有测试集": "否"
+ },
+ "rifxyz/open-schematics": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含开源KiCad电路原理图文件的数据集，主要用于训练模型学习电子电路设计和结构。"
+ },
+ "saiashish29/FloorPlanCAD": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "面向 GAT-CADNet 风格全景符号识别模型的 FloorPlanCAD 矢量图元图结构训练数据，每个样本为绘图瓦片，节点为线、弧、圆、椭圆、曲线等矢量图元，边为 300mm 内及共线邻近关系。",
+  "是否有测试集": "是",
+  "构造方式": "多源整理"
+ },
+ "sangramrout/Dexterous-joint-collection-glove": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含通过穿戴式手套传感器采集的手部关节运动数据，主要用于机器人手部动作捕捉、运动学分析或相关控制算法研究。",
+  "构造方式": "真实采集"
+ },
+ "sanjuhs/cadforge-cadquery-agentic-traces": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含基于 CadQuery 的智能体修理轨迹数据，旨在支持 CAD 代码生成的 SFT 微调、强化学习及偏好优化实验。"
+ },
+ "scottyjb/Intent2CAD": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "Intent2CAD 主要包含自然语言描述与可执行 CadQuery 程序配对数据，以及用于保持意图的 CAD 编辑源-目标程序对，可用于文本到 CAD 生成与编辑任务。",
+  "是否有测试集": "是"
+ },
+ "senthurayyappan/robot-descriptions": {
+  "数据模态": "文本-普通文本",
+  "技术方向": "语言理解与内容生成",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约5.6万条 WebDataset 格式的记录，主要涉及机器人描述相关内容，但页面未提供详细的 README 或数据样本预览。"
+ },
+ "slkill/cad-1000-hours": {
+  "数据模态": "视频",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含约 1000 小时的 CAD 设计数据，主要用于 3D 建模、计算机辅助设计以及相关的 3D 领域研究或生成式任务。",
+  "构造方式": "真实采集"
+ },
+ "spacetime-ml/cad-cua": {
+  "数据模态": "多模",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含跨 SolidWorks、PTC Creo、FreeCAD、Autodesk Inventor、AutoCAD 和 Autodesk Fusion 的高分辨率人类 3D CAD 计算机操作轨迹、ISO-128 参考工程蓝图、机械 CAD 交付物（含 .STEP 文件与原生参数化文件）以及确定性 .STEP 校验器，用于计算机使用智能体与 CAD 相关强化学习任务。",
+  "是否有测试集": "是",
+  "构造方式": "真实采集"
+ },
+ "spaudwal/BlendNet": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集主要包含用于 BlendNet 扩散模型图像编辑与生成的图像-文本对样本，用于支撑图像处理任务。",
+  "构造方式": "人工标注"
+ },
+ "sriq-ai/sriq-spatial-sft-v1.8": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含415条ShareGPT格式的监督微调对话，每条要求生成单文件three.js程序化3D场景（含三个可切换动画），助手目标包含压缩简体中文空间与代码推理及完整HTML答案，用于程序化3D代码生成的有监督微调。"
+ },
+ "sriq-ai/sriq-spatial-sft-v1.9": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集为 SRIQ 提供的 ShareGPT 格式 SFT 对话数据，面向程序化 3D 代码任务，每行要求生成仅由程序化几何体构成、带可切换动画的 3D 对象，助手回复包含压缩的简体中文推理轨迹与最终答案。"
+ },
+ "summerAIO/spatial-code-hq": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "混杂",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含小型全合成的自然语言提示与 OpenSCAD/CadQuery CAD 代码配对，用于简单参数化实体的文本生成和代码生成。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "sunkaiwen/sketch2stl-part-requests-text": {
+  "数据模态": "文本-普通文本",
+  "技术方向": "信息分类",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含100条手写的3D打印零件自然语言请求及其1200条保持标签的合成变体，每条请求标注是否可由单次直挤出制造，主要用于短文本意图/二分类分类器的教学与原型开发。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "sunkaiwen/sketch2stl-parts-tabular": {
+  "数据模态": "其他",
+  "技术方向": "信息分类",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含34个桌面尺度物理物体的手工测量表格数据及400条保留标签的合成行，主要用于支持2D草图转3D打印系统中的直挤可行性分类/回归建模与教学原型。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "sunkaiwen/sketch2stl-sketches-image": {
+  "数据模态": "图片",
+  "技术方向": "感知与多模态理解",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含36张224×224的线稿原图及360张保持标签的增强图像，每张均标注其是可拉伸的平面轮廓还是三维物体描绘，主要用于二分类图像分类与草图转STL流程的教学和原型验证。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "thijmennijdam/mcb-textured-glb": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一组 Minecraft 基岩版带有纹理的 3D 模型文件，采用 GLB 格式存储。",
+  "构造方式": "多源整理"
+ },
+ "tonykoop/makerbench-hwe-tasks": {
+  "数据模态": "文本-普通文本",
+  "技术方向": "其他",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "MakerBench HWE 公开任务数据集包含147条参数化的工程设计与制造任务（49个任务族×3个公开开发种子），用于评测智能体依据文本简报生成可制造几何或工程分析清单的能力。",
+  "是否有测试集": "是"
+ },
+ "tryforge/cad-1000-dpo": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个用于 CAD (计算机辅助设计) 领域的大模型偏好优化 (DPO) 数据集，包含 Prompt 指令和成对的 Chosen/Rejected 响应，主要用于提升模型生成 CAD 代码的质量。",
+  "构造方式": "合成生成"
+ },
+ "tryforge/pni-3d-benchmark": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "PNI-3D 包含100个参数化CAD零件家族、2400个资产及其 STEP、网格、点云、体素和2D深度等多模态表示与显式真值，主要用于细粒度3D CAD匹配、跨模态嵌入对齐和几何检索鲁棒性评测。"
+ },
+ "tryforge/robocraftsman-inspection-100": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "语种": "不适用",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集包含100个合成钣金成形检查场景，提供结构化光3D点云、RGB/深度渲染、缺陷分割掩码以及运动学、光照和缺陷标注，主要用于训练和评估航空航天/国防钣金结构的3D视觉与缺陷检测模型。",
+  "构造方式": "合成生成"
+ },
+ "uhiguys/cad-bench-ed-2026-anonymous": {
+  "数据模态": "文本-代码",
+  "技术方向": "媒体生成与编辑",
+  "语种": "英文",
+  "是否benchmark": "是",
+  "dataset_summary": "这是一个CAD工程设计基准测试数据集，包含3D模型及相关的设计任务与评估信息，用于评估大模型在计算机辅助设计领域的综合能力。"
+ },
+ "ulanzo/cad-1000-hours_dup": {
+  "数据模态": "多模",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含 1,021.64 小时的计算机使用屏幕录制工作，覆盖 597 个 workflow 和 10 个 CAD、BIM、结构分析与可视化软件，并提供同步交互数据、任务说明与交付成果。",
+  "构造方式": "真实采集"
+ },
+ "wy891/physical_simulation_IR_BLP": {
+  "数据模态": "文本-代码",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "本数据集包含用于物理模拟任务的结构化数据，提供模拟参数、配置及对应的预测结果，主要用于科学计算与数值预测建模评估。"
+ },
+ "xpertsystems/hccar005-sample": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含中文汽车评论文本及其对应的情感极性标注，主要用于情感分析任务。",
+  "构造方式": "合成生成"
+ },
+ "xujimin/HierCAD": {
+  "数据模态": "文本-普通文本",
+  "技术方向": "媒体生成与编辑",
+  "是否benchmark": "否",
+  "dataset_summary": "HierCAD 是一个大规模层级化 CAD 装配数据集，包含 660k 个装配模型，用于研究 CAD 装配建模与生成任务。"
+ },
+ "yanhongliu/Industrial-Diagram-Benchmark": {
+  "数据模态": "多模",
+  "技术方向": "感知与多模态理解",
+  "是否benchmark": "是",
+  "dataset_summary": "该数据集是一个用于评估大模型在工业场景下多模态理解能力的基准测试集，包含各类工业图表图像及其对应的问答对。"
+ },
+ "yennik16/text-to-stl-parts": {
+  "数据模态": "文本-普通文本",
+  "技术方向": "信息抽取｜信息分类",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含简单机械零件的英文描述及其精确尺寸参数，以及为这些零件添加特征的请求，用于训练和评估文本到STL的参数提取与特征编辑流水线。",
+  "是否有测试集": "是",
+  "构造方式": "合成生成"
+ },
+ "yrevash/forge-d1": {
+  "数据模态": "文本-交互轨迹",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "不适用",
+  "是否benchmark": "疑似是",
+  "dataset_summary": "Forge-D1 包含在真实 FreeCAD 会话中由脚本教师逐步录制并故意注入错误命令的 CAD 执行训练与测试数据，用于训练按结构化计划选择下一步命令的 Forge-S1 小模型。"
+ },
+ "yyshi1/HR-Motion": {
+  "数据模态": "其他",
+  "技术方向": "其他",
+  "语种": "不适用",
+  "是否benchmark": "否",
+  "dataset_summary": "这是一个包含3D人体运动序列数据的数据集，主要用于支撑3D人体运动生成与分析的相关研究任务。",
+  "构造方式": "真实采集"
+ },
+ "zhanbailib/cad-1000-hours": {
+  "数据模态": "多模",
+  "技术方向": "通用智能体与工具使用",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "dataset_summary": "该数据集包含1,021.64小时、597个CAD/BIM/结构分析与可视化软件工作流的屏幕录制，以及同步的鼠标键盘事件、任务说明、评分标准和输入输出文件，主要用于计算机使用与智能体操作场景。",
+  "构造方式": "真实采集"
+ },
+ "ziaoliu/thingiverse-openscad": {
+  "数据模态": "文本-代码",
+  "技术方向": "编程与软件工程",
+  "语种": "英文",
+  "是否benchmark": "否",
+  "是否有测试集": "否"
+ }
+}

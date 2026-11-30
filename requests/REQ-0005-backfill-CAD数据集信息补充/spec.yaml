@@ -1,0 +1,140 @@
+# 需求 REQ-0005：CAD数据集信息补充
+#
+# 对方给的是一张 310 行、16 列的 CAD 数据集清单：只有 url 一列有值，其余 15 列
+# 全部空白。要的是「把这张表按约定口径补满」，所以形态是 backfill 而不是 query。
+# 受理时已把原件复制进 input/，此后本需求不再依赖 Downloads 里的原件，也绝不改动它。
+#
+# 改口径必须把 version 加一：交付档案会钉住当时的版本号。
+# 预演：hf-data-crawl request run REQ-0005 --dry-run
+# 正式交付：hf-data-crawl request run REQ-0005
+id: REQ-0005
+title: CAD数据集信息补充
+requester: 大帅
+purpose: "按约定口径补全 310 条 CAD 数据集清单的 15 列空字段，供 CAD 数据集选型与调研"
+version: 4
+cadence: manual
+kind: backfill
+
+# 护栏与标疑对所有形态同义：这里的 rows 是输入表的数据行数。
+guard:
+  # 对方给的就是这 310 行。少了说明输入被读漏或标识列解析失败。
+  min_rows: 310
+  max_rows: 500000
+alert:
+  row_delta_pct: 20
+  row_delta_abs: 100
+
+fill:
+  # 对方表的 A 列是 url（小写），表头在第 1 行，只此一张 Sheet1。
+  source:
+    path: "input/CAD数据信息补充.xlsx"
+    sheet: Sheet1
+    header_row: 1
+    key_column: url
+
+  output:
+    name: "CAD数据信息补充-已补全.xlsx"
+
+  # 逐库判读结果：三列「须读 README」的字段与论文链接的补充值写在这里；
+  # 引擎只合并、不生成。判据见 method/METHOD.md。
+  overrides: overrides.json
+  overwrite: false           # 只填空格；url 列一格不动
+
+  # 这张表里的枚举值都按 HF 页面写法译成中文；词表外取值原样保留，不硬猜。
+  lexicon:
+    multimodal: 多模态
+    document: 文档
+    pointcloud: 点云
+    depth: 深度
+    code: 代码
+    en: 英语
+    zh: 中文
+    de: 德语
+    fr: 法语
+    ru: 俄语
+    it: 意大利语
+    es: 西班牙语
+    tr: 土耳其语
+    ja: 日语
+    pt: 葡萄牙语
+    pl: 波兰语
+    ar: 阿拉伯语
+    hi: 印地语
+    uz: 乌兹别克语
+    text-generation: 文本生成
+    text-to-3d: 文生3D
+    image-to-3d: 图生3D
+    image-to-text: 图像到文本
+    text-to-image: 文生图像
+    visual-question-answering: 视觉问答
+    question-answering: 问答
+    image-segmentation: 图像分割
+    object-detection: 目标检测
+    image-classification: 图像分类
+    feature-extraction: 特征提取
+    reinforcement-learning: 强化学习
+    text-classification: 文本分类
+    tabular-classification: 表格分类
+    tabular-regression: 表格回归
+    image-to-image: 图像到图像
+    depth-estimation: 深度估计
+    video-classification: 视频分类
+    text2text-generation: 文本到文本生成
+    other: 其它
+
+  columns:
+    # —— 身份与时间 ——
+    "数据名称（机构名＋数据集名称）": {field: id, width: 36, wrap: true}
+    "简介": {field: description, format: prose, width: 46, wrap: true}
+    "发布时间": {field: created_at, format: date, width: 12}
+    "更新时间": {field: last_modified, format: date, width: 12}
+    # —— 规模 ——
+    # datasets-server 实测行数（多 config 时是各 config 之和）；上游 unavailable 的留空，
+    # 不拿卡片声明（本批只有 3 条）冒充。
+    "数据量级(条)": {field: server_num_rows, width: 14}
+    # 仓库字节按十进制折 GB，与 HF 仓库页同一口径；不是解压后大小、也不是数据本身体积。
+    "数据大小(GB)": {field: main_size, format: gb, width: 12}
+    # —— 热度 ——
+    # downloads 是页面上「近 30 天下载量」；历史累计值 downloads_all_time 未采用（普遍大一个量级）。
+    "下载量": {field: downloads, width: 10}
+    "点赞量": {field: likes, width: 8}
+    # —— 内容画像：v2 起四列改取 8label v8 标签（口径见 notes「8label 口径」）——
+    # 引擎不读 parquet：这四列由判读表提供，无标签的留空。
+    "数据模态": {manual: "取 8label v8 的模态标签（多模 / 文本-代码 / 图片 …）；无标签或「未知」的留空", width: 20, wrap: true}
+    "技术方向": {manual: "取 8label v8 的技术方向分类（媒体生成与编辑 / 感知与多模态理解 …）；无标签或「未知」的留空", width: 24, wrap: true}
+    "语种": {manual: "取 8label v8 的语言标签（英文 / 中文 / 不适用 / 混杂）；无标签或「未知」的留空", width: 14}
+    # —— 论文 ——
+    # 占位符取 arxiv_ids 首项；没登记 arXiv 号则整格留空，不拼半截链接。
+    # README 侧栏另有 10 条论文链接（readme_fields.paper_url），其中 9 条与 arxiv_ids
+    # 重叠；净增 1 条（PMLR 链接）由判读表补，不走模板。
+    "论文URL": {template: "https://arxiv.org/abs/{arxiv_ids}", width: 34, wrap: true}
+    # —— 判读列：底库没有现成字段，引擎不猜 ——
+    "是否有测试集": {manual: "README 未声明 test 划分、正文也没写 test set/split；判据见 METHOD.md"}
+    "构造方式": {manual: "须读 README 判定构造方式（合成生成 / 真实采集 / 人工标注 / 模型生成 / 多源整理），判不出的留空"}
+    "是否benchmark": {manual: "取 8label v8 的判定（明确是→是 / 疑似是→疑似是 / 未涉及→否）；无标签的留空"}
+    # —— v3 追加列：8label 的 12 类技术方向是粗粒度分类，HF 的任务码更细，另起一列保存，
+    #    不混进「技术方向」。append 会把新列加在原表最右侧，原 16 列一字不动。
+    "HF 任务类别": {field: task_categories, join: "、", translate: true, width: 26, wrap: true, append: true}
+    # —— v4 追加列：hf-update base_library 生成的中文摘要（dataset_summary），与 HF 的
+    #    description 是两个来源，并排放，不互相替代。
+    "dataset_summary": {manual: "取 hf-update base_library 的 dataset_summary（中文摘要）；「未知」与未收录的留空", width: 60, wrap: true, append: true}
+
+  notes:
+    "下载量口径": "近 30 天下载量（downloads），即 HuggingFace 数据集页面显示的那个数字；历史累计值（downloads_all_time）未采用，普遍大一个量级。"
+    "数据大小口径": "仓库实际字节数（main_size）按十进制折算 GB（1 GB = 10^9 字节），与 HF 仓库页同一口径；不是数据本身体积，也不是解压后大小。"
+    "数据量级口径": "datasets-server 实测行数（server_num_rows，多 config 时是各 config 之和）；本批 238/308 有值，其余上游返回 unavailable，留空而不拿卡片声明（本批仅 3 条）冒充。"
+    "简介口径": "description 是 HF 从卡片正文抓的摘要（会截断并附「见数据集页」），不是作者填的一句话简介；prose 只压平空白与 HTML 残片，不改写措辞。"
+    "8label 口径": "「数据模态 / 技术方向 / 语种 / 是否benchmark」四列取自 hf-update 的 8label v8 标签库 data/exports/hf_8label_v8_20261120.parquet（1,136,189 行，sha256 32d7a488…，2026-11-20 版本），命中 303/309 个库。标签是模型判读 + 人工复核的结论，不是平台原始字段；四列内部口径统一，未命中的库留空。"
+    "模态口径": "取 8label 的模态标签（多模 / 文本-代码 / 文本-问答对 / 图片 / 视频 / 文档 …）；「未知」留空。"
+    "技术方向口径": "取 8label 的技术方向_v8 分类（媒体生成与编辑 / 感知与多模态理解 / 编程与软件工程 …），多标签用「｜」连接；「未知」留空，「其他」保留。v3 起另加一列「HF 任务类别」（append）保存 HF 的细粒度任务码（文生3D / 视觉问答 …），两列并排、不混口径。"
+    "HF 任务类别口径": "取底库 task_categories（HF 平台归一的细粒度任务码）译中文，按「、」连接；一库多任务时全列。与「技术方向」（8label 12 类）并排，互不替代；平台未标注的留空。"
+    "dataset_summary 口径": "取 data/exports/base_library_20261118.parquet 的 dataset_summary：hf-update 按 README/描述生成的一句中中文摘要，一行一库。命中 262/309；标签为「未知」的 41 条与未收录的 6 条留空。它不是 HF 的 description，也不是作者自述，两列并排、不要互相替代。"
+    "语种口径": "取 8label 的语言标签：英文 / 中文 / 多语言 / 混杂 / 不适用（以代码、结构化或媒体为主、无自然语言）/ 未知（留空）。"
+    "是否benchmark口径": "取 8label 的判定：明确是→是、疑似是→疑似是、未涉及→否；不再用 README 关键词规则。"
+    "论文URL口径": "先取底库登记的 arXiv 号拼 abs 链接（59 条）；未登记的由判读表补 README 侧栏 paper_url（净增 1 条 PMLR 链接）或正文里的 arXiv 链接。三个来源都没有的留空，不去网上现搜（310 条逐条检索成本与误配风险都不可控）。"
+    "判读口径": "「是否有测试集 / 构造方式」两列底库没有对应字段（splits 只在 card_config 存了 110 个库且几乎全空），只能读 README 原文判；「数据模态 / 技术方向 / 语种 / 是否benchmark」四列取 8label v8 标签。判不出的留空并在产物「补全说明」页点名，不猜。"
+    "判读表": "overrides.json 由 method/scripts/judge.py 生成：README 判读两列 + 论文链接补充 + 8label 四列 + dataset_summary；输入表 url 列、底库 README 原文/侧栏字段、8label parquet、base_library parquet，输出逐库判读值。规则改动后重跑该脚本即可复现。"
+    "未命中原因": "310 行里有 2 行落不到底库：DongXintong/HistCAD（底库未收录）、papers/2602.16317（论文链接，不是数据集 id）；引擎把无法解析的那行同时记进 bad 与 missing，报告里会看到 3 条记录、实际 2 个库。两行整行留空。另有 6 个库不在 8label 标签库（lance-format/benchcad-lance、danielrosehill/Modular-Storage-3D-Models、mikbalarikan/recadbench-inputs、kulibinai/millbill、SBMLaserHelp/free-dxf-files-catalog、DongXintong/HistCAD），四列按本版口径留空；其中 5 个仍在底库，可从「HF 任务类别」列看到细任务码。"
+    "内部流程列": "对方表里暂无「处理人 / 质检结果 / 存储路径」这类内部流程列；将来若加，底库无权填，保持空白。"
+
+  stamp_note: "取自本地 HuggingFace 底库（对账后快照，见交付 manifest 的 source.current_md5）；四列取 hf-update 8label v8 标签库（sha256 32d7a488…），dataset_summary 取 hf-update base_library 20261118，两列判读与部分论文链接来自底库 README 原文与侧栏字段，未凭记忆或现场浏览填写。"

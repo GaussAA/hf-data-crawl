@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-23T13:57:12+08:00",
+  "scripts": [
+    {
+      "name": "judge.py",
+      "purpose": "按 METHOD.md 生成 overrides.json：8label v8 的模态/技术方向/语种/benchmark 四列 + README 判读的是否有测试集/构造方式两列 + 论文 URL 补充值 + base_library 的 dataset_summary。只写判读表，不改输入与产物。",
+      "run": "在仓库根目录：uv run python requests/REQ-0005-backfill-CAD数据集信息补充/method/scripts/judge.py；只读输入表、data/exports/ 的两个 parquet 与底库，覆盖写 overrides.json",
+      "inputs": [
+        "input/CAD数据信息补充.xlsx",
+        "data/exports/hf_8label_v8_20261120.parquet",
+        "data/exports/base_library_20261118.parquet",
+        "data/（底库 readme / readme_fields / datasets）",
+        "method/METHOD.md（判据口径）"
+      ],
+      "outputs": [
+        "overrides.json"
+      ],
+      "sha256": "ce346f523775b930183939d71f295d7050bf6d841830bdd62f3009e093a27f7f"
+    },
+    {
+      "name": "verify_overrides.py",
+      "purpose": "交付前自检判读表：键是否都在输入表里、列名是否都声明过、判读/标签列有没有空值、论文 URL 格式与 benchmark 取值是否合法。验的是结论表有没有错位，不是每条标签对不对。",
+      "run": "在仓库根目录：uv run python requests/REQ-0005-backfill-CAD数据集信息补充/method/scripts/verify_overrides.py；只读，有问题退出码 1",
+      "inputs": [
+        "spec.yaml",
+        "input/CAD数据信息补充.xlsx",
+        "overrides.json"
+      ],
+      "outputs": [],
+      "sha256": "13fb5b9000e630d31567efe6e39dd3fdd88ad6184dc3b8145601d0ea59fbe2ac"
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "request_id": "REQ-0005",
+  "title": "CAD数据集信息补充",
+  "requester": "大帅",
+  "kind": "backfill",
+  "spec_version": 1,
+  "spec_sha256": "3acbcb5f613ca7e79c06115f9a3decf243e630f69169cbdac6cb7506c1fbed17",
+  "delivered_at": "2026-11-23T10:41:53+08:00",
+  "source": {
+    "current_md5": "8b4732afe4cff6125e45e0e7e0d62aa7",
+    "current_rows": 1146505,
+    "newest_snapshot_date": "2026-11-23"
+  },
+  "result": {
+    "rows": 310,
+    "columns": [
+      "数据名称（机构名＋数据集名称）",
+      "简介",
+      "发布时间",
+      "更新时间",
+      "数据量级(条)",
+      "数据大小(GB)",
+      "下载量",
+      "点赞量",
+      "数据模态",
+      "技术方向",
+      "语种",
+      "论文URL",
+      "是否有测试集",
+      "构造方式",
+      "是否benchmark"
+    ],
+    "files": [
+      {
+        "name": "CAD数据信息补充-已补全.xlsx",
+        "bytes": 110732,
+        "sha256": "ec70808a1190f16828367b2a250310d9c522b5365f0b5dc43f951f800e2b28de"
+      }
+    ]
+  },
+  "health": {
+    "status": "first",
+    "baseline_rows": null,
+    "delta_pct": null,
+    "delta_abs": null,
+    "supersedes": null,
+    "note": "",
+    "header_note": ""
+  },
+  "previous": null,
+  "method": {
+    "doc": {
+      "path": "method/METHOD.md",
+      "sha256": "3483426982b008433f4cf35ba35ca42d52fa5ae2b4b6924402f4886f26ce50a1"
+    },
+    "index": {
+      "path": "method/method.json",
+      "sha256": "d0e165618ea334418021f27123b8a10419931c2193b08f484c84a7e8c2fef3d2"
+    },
+    "scripts": [
+      {
+        "name": "judge.py",
+        "purpose": "按 METHOD.md「判读规则」从底库 README 生成 overrides.json：是否有测试集 / 构造方式 / 是否benchmark 三列的规则判读，外加论文 URL 的补充值。只写判读表，不改输入与产物；规则改动后重跑即可复现同一套判读。",
+        "sha256": "dd04aaf335b2af50923904fabe929e56b7caececd1547648b6d72051049ba3ae"
+      },
+      {
+        "name": "verify_overrides.py",
+        "purpose": "交付前自检判读表：键是否都在输入表里、列名是否都声明过、三列判读有没有空值、论文 URL 格式是否合法。验的是结论表有没有错位，不是当时每条判断对不对。",
+        "sha256": "498b8cba33ebc133dfe55a23abd3954d3b746947f5674e6361bdbd611101c075"
+      }
+    ],
+    "inputs": {
+      "overrides.json": {
+        "bytes": 26327,
+        "sha256": "e2cc36309afa655f6f272188fb744cde1aa6a05c0a9e68830fa242a81fa34584"
+      }
+    },
+    "env": {
+      "package": "0.1.0",
+      "contract_version": 7,
+      "commit": "9b70553d5b757b6f6ac3e7718dade34f2168062b",
+      "code_sha256": "37c5790577e4aefadc8e80100696f207fe4cdcc13813a80686944c103b9f6d24"
+    }
+  },
+  "worktree": {
+    "checked": true,
+    "clean": true,
+    "paths": [],
+    "note": ""
+  },
+  "fill": {
+    "input": {
+      "path": "input/CAD数据信息补充.xlsx",
+      "bytes": 33501,
+      "sha256": "6a2f3ed6736b8c8ac12a4cb50d23be27fa3510c2ba9af47d471e9869f13c5b53",
+      "header": {
+        "sha256": "52bf9cbb71d20813e29010b1d9d8b75706e70f2fa998c040dc9307a2ee3f1529",
+        "columns": [
+          "url",
+          "数据名称（机构名＋数据集名称）",
+          "简介",
+          "发布时间",
+          "更新时间",
+          "数据量级(条)",
+          "数据大小(GB)",
+          "下载量",
+          "点赞量",
+          "数据模态",
+          "论文URL",
+          "是否有测试集",
+          "构造方式",
+          "是否benchmark",
+          "技术方向",
+          "语种"
+        ]
+      }
+    },
+    "source": {
+      "path": "input/CAD数据信息补充.xlsx",
+      "sheet": "Sheet1",
+      "header_row": 1,
+      "key_column": "url"
+    },
+    "output": "CAD数据信息补充-已补全.xlsx",
+    "appended": [],
+    "overrides": "overrides.json",
+    "overrides_unmatched": {
+      "ids": [],
+      "columns": []
+    },
+    "overwrite": false,
+    "stamp_note": "取自本地 HuggingFace 底库（对账后快照，见交付 manifest 的 source.current_md5）；判读三列与部分论文链接来自底库里的 README 原文与侧栏字段，未凭记忆或现场浏览填写。",
+    "columns": [
+      {
+        "name": "数据名称（机构名＋数据集名称）",
+        "kind": "field",
+        "field": "id",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": null
+      },
+      {
+        "name": "简介",
+        "kind": "field",
+        "field": "description",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": "prose"
+      },
+      {
+        "name": "发布时间",
+        "kind": "field",
+        "field": "created_at",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": "date"
+      },
+      {
+        "name": "更新时间",
+        "kind": "field",
+        "field": "last_modified",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": "date"
+      },
+      {
+        "name": "数据量级(条)",
+        "kind": "field",
+        "field": "server_num_rows",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": null
+      },
+      {
+        "name": "数据大小(GB)",
+        "kind": "field",
+        "field": "main_size",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": "gb"
+      },
+      {
+        "name": "下载量",
+        "kind": "field",
+        "field": "downloads",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": null
+      },
+      {
+        "name": "点赞量",
+        "kind": "field",
+        "field": "likes",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": null
+      },
+      {
+        "name": "数据模态",
+        "kind": "field",
+        "field": "modalities",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": null
+      },
+      {
+        "name": "技术方向",
+        "kind": "field",
+        "field": "task_categories",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": null
+      },
+      {
+        "name": "语种",
+        "kind": "field",
+        "field": "languages",
+        "template": null,
+        "const": null,
+        "reason": null,
+        "format": null
+      },
+      {
+        "name": "论文URL",
+        "kind": "template",
+        "field": null,
+        "template": "https://arxiv.org/abs/{arxiv_ids}",
+        "const": null,
+        "reason": null,
+        "format": null
+      },
+      {
+        "name": "是否有测试集",
+        "kind": "manual",
+        "field": null,
+        "template": null,
+        "const": null,
+        "reason": "README 未声明 test 划分、正文也没写 test set/split；判据见 METHOD.md",
+        "format": null
+      },
+      {
+        "name": "构造方式",
+        "kind": "manual",
+        "field": null,
+        "template": null,
+        "const": null,
+        "reason": "须读 README 判定构造方式（合成生成 / 真实采集 / 人工标注 / 模型生成 / 多源整理），判不出的留空",
+        "format": null
+      },
+      {
+        "name": "是否benchmark",
+        "kind": "manual",
+        "field": null,
+        "template": null,
+        "const": null,
+        "reason": "名称、标签与 README 首段均未自称 benchmark；不按「像评测集」推断",
+        "format": null
+      }
+    ],
+    "written": 3532,
+    "tallies": {
+      "数据名称（机构名＋数据集名称）": {
+        "written": 308,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 2
+      },
+      "简介": {
+        "written": 299,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 11
+      },
+      "发布时间": {
+        "written": 308,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 2
+      },
+      "更新时间": {
+        "written": 308,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 2
+      },
+      "数据量级(条)": {
+        "written": 238,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 72
+      },
+      "数据大小(GB)": {
+        "written": 308,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 2
+      },
+      "下载量": {
+        "written": 308,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 2
+      },
+      "点赞量": {
+        "written": 308,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 2
+      },
+      "数据模态": {
+        "written": 250,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 60
+      },
+      "技术方向": {
+        "written": 177,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 133
+      },
+      "语种": {
+        "written": 182,
+        "from_override": 0,
+        "kept": 0,
+        "empty": 128
+      },
+      "论文URL": {
+        "written": 60,
+        "from_override": 1,
+        "kept": 0,
+        "empty": 250
+      },
+      "是否有测试集": {
+        "written": 110,
+        "from_override": 110,
+        "kept": 0,
+        "empty": 200
+      },
+      "构造方式": {
+        "written": 119,
+        "from_override": 119,
+        "kept": 0,
+        "empty": 191
+      },
+      "是否benchmark": {
+        "written": 249,
+        "from_override": 249,
+        "kept": 0,
+        "empty": 61
+      }
+    },
+    "missing_ids": [
+      "https://huggingface.co/papers/2602.16317",
+      "https://huggingface.co/datasets/DongXintong/HistCAD",
+      "https://huggingface.co/papers/2602.16317"
+    ],
+    "undeclared": [
+      "url"
+    ],
+    "manual": [
+      {
+        "column": "是否有测试集",
+        "reason": "README 未声明 test 划分、正文也没写 test set/split；判据见 METHOD.md"
+      },
+      {
+        "column": "构造方式",
+        "reason": "须读 README 判定构造方式（合成生成 / 真实采集 / 人工标注 / 模型生成 / 多源整理），判不出的留空"
+      },
+      {
+        "column": "是否benchmark",
+        "reason": "名称、标签与 README 首段均未自称 benchmark；不按「像评测集」推断"
+      }
+    ],
+    "notes": [
+      {
+        "title": "下载量口径",
+        "text": "近 30 天下载量（downloads），即 HuggingFace 数据集页面显示的那个数字；历史累计值（downloads_all_time）未采用，普遍大一个量级。"
+      },
+      {
+        "title": "数据大小口径",
+        "text": "仓库实际字节数（main_size）按十进制折算 GB（1 GB = 10^9 字节），与 HF 仓库页同一口径；不是数据本身体积，也不是解压后大小。"
+      },
+      {
+        "title": "数据量级口径",
+        "text": "datasets-server 实测行数（server_num_rows，多 config 时是各 config 之和）；本批 238/308 有值，其余上游返回 unavailable，留空而不拿卡片声明（本批仅 3 条）冒充。"
+      },
+      {
+        "title": "简介口径",
+        "text": "description 是 HF 从卡片正文抓的摘要（会截断并附「见数据集页」），不是作者填的一句话简介；prose 只压平空白与 HTML 残片，不改写措辞。"
+      },
+      {
+        "title": "技术方向口径",
+        "text": "取平台归一后的 task_categories（页面 Tags 行那批任务的英文枚举）译成中文；作者未标注任务大类的库留空，不按名称猜。"
+      },
+      {
+        "title": "语种口径",
+        "text": "取 HF 的 language 标签译名；`code` 表示数据集以代码为主要内容，记为「代码」，不是自然语言。"
+      },
+      {
+        "title": "论文URL口径",
+        "text": "先取底库登记的 arXiv 号拼 abs 链接（59 条）；未登记的由判读表补 README 侧栏 paper_url（净增 1 条 PMLR 链接）或正文里的 arXiv 链接。三个来源都没有的留空，不去网上现搜（310 条逐条检索成本与误配风险都不可控）。"
+      },
+      {
+        "title": "判读口径",
+        "text": "「是否有测试集 / 构造方式 / 是否benchmark」三列底库没有对应字段：splits 底库只在 card_config 里存了 110 个库、且几乎全为空，只能读 README 原文判。判据与取值规则见 method/METHOD.md；判不出的留空并在产物「补全说明」页点名，不猜。"
+      },
+      {
+        "title": "判读表",
+        "text": "overrides.json 由 method/scripts/judge.py 生成：输入是输入表的 url 列 + 底库 README 原文/侧栏字段，输出逐库判读值；规则改动后重跑该脚本即可复现。"
+      },
+      {
+        "title": "未命中原因",
+        "text": "310 行里有 2 行落不到底库：DongXintong/HistCAD（底库未收录）、papers/2602.16317（论文链接，不是数据集 id）；引擎把无法解析的那行同时记进 bad 与 missing，报告里会看到 3 条记录、实际 2 个库。两行整行留空。"
+      },
+      {
+        "title": "内部流程列",
+        "text": "对方表里暂无「处理人 / 质检结果 / 存储路径」这类内部流程列；将来若加，底库无权填，保持空白。"
+      }
+    ]
+  }
+}
