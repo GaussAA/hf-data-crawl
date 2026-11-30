@@ -28,6 +28,7 @@ platform < pipeline < {acquire, query} < delivery < ops
 | 体检 / 告警 | DECISIONS #74、#76、#81–#84、#127、#154；`docs/operations/MONITORING.md` | 判据基准（快照日而非日历）、Finding 的身份、连续天数、富化资产怎么判新旧（活动 ≠ 到位） |
 | 调度 / 日志 | `ops/refresh.py`（刷新鲜编排器，ADR-0008）、`scripts/refresh.ps1`（计划任务入口）、`scripts/setup-schedule.ps1`、DECISIONS #67、#77、#92、#118、#132–#135、#153 | 为什么是一条链、串并怎么切、错过为何要补跑、重试边界、卡住了怎么看得出与怎么掐断 |
 | 交付 / 需求 | `.agents/skills/hf-request/SKILL.md`、DECISIONS #51–#58、#69–#71、#79、#85–#87 | 受理 → 口径 → 方法 → 预演 → 交付 → 变更 |
+| 标注口径 / 8label 复标 | `docs/labeling/README.md` | 五维标签定义、共用取证契约、五份原文互相打架处的裁决 |
 | 字段 / 数据形状 | `data/DATA.md`（生成物）、DECISIONS #62–#66、#128、`delivery/fields.py` | 表结构、字段含义、默认交付契约、同名列的两份事实与空值语义 |
 | 架构决策 / 术语 | `docs/adr/`、`DECISIONS.md`（编号条目）、`docs/agents/domain.md` | 当时的取舍与事故；术语怎么用 |
 | 提 issue / 写规格 | `docs/agents/issue-tracker.md` | `.scratch/<feature>/` 的目录与 Status 约定 |

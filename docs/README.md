@@ -16,6 +16,7 @@
 | [TODO.md](TODO.md) | 还没做的事 | 找活干 |
 | [agents/](agents/) | issue 追踪、领域词表的使用约定 | 提 issue、写规格、做领域建模 |
 | [.agents/skills/hf-request/SKILL.md](../.agents/skills/hf-request/SKILL.md) | 需求交付的规程（受理 → 方法 → 交付 → 变更） | 接需求、交付、改口径 |
+| [labeling/](labeling/) | 8label 五维标注规范：共用取证契约、各维标签与硬判据、原文打架处的裁决 | 跑或改 8label 复标、核对某一格标签是怎么来的 |
 
 ## 写文档的三条规则
 
