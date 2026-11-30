@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-23T13:57:12+08:00",
+  "updated_at": "2026-11-30T21:06:20+08:00",
   "scripts": [
     {
       "name": "judge.py",
@@ -16,7 +16,7 @@
       "outputs": [
         "overrides.json"
       ],
-      "sha256": "ce346f523775b930183939d71f295d7050bf6d841830bdd62f3009e093a27f7f"
+      "sha256": "f9e191044807865515f5dca8264dec3a0d093192648ca36fe0fec50398533584"
     },
     {
       "name": "verify_overrides.py",
@@ -28,7 +28,7 @@
         "overrides.json"
       ],
       "outputs": [],
-      "sha256": "13fb5b9000e630d31567efe6e39dd3fdd88ad6184dc3b8145601d0ea59fbe2ac"
+      "sha256": "68d5f8dc3338e4c0e7138a9d50774bb4af3536c13c3f2f0bbcea4b104aa52008"
     }
   ]
 }

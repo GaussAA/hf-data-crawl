@@ -161,6 +161,14 @@ README 原文判。剩下 4 列（模态 / 技术方向 / 语种 / benchmark）v
   `description`（「简介」列）并排，两个来源不互相替代。前 17 列与 v3 逐格相同。
   为什么加：对方要一句可读的中文摘要，HF 的 description 常是英文卡片的截断原文。
   口径 diff 见 `request diff REQ-0005 v3 v4`。
+- **v4 之后：仅指纹重记（2026-11-30）**：`judge.py` 与 `verify_overrides.py` 在 v4 定稿后
+  又有过改动，`method.json` 里的 `sha256` 没跟着更新，`doctor` 因此报「指纹与索引不符」。
+  本次只跑 `request method REQ-0005` 重记指纹，**未改判据、未重跑脚本、未动
+  `overrides.json` 与任何交付档案**。
+  为什么不能算「已核验」：判读依赖 `hf_8label_v8_20261120.parquet` 与
+  `base_library_20261118.parquet`，两者随底库忽略、只存在于做交付的那台机器上。重记指纹
+  只能证明「索引与当前脚本一致」，证明不了「脚本产出的判读没变」。**若那次改动动过规则，
+  须在持有这两个 parquet 的机器上重跑 `judge.py`，再用 `request diff` 比对 v4 产物。**
 
 ## 已知边界
 
