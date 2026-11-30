@@ -201,21 +201,26 @@ uv run python -c "from pathlib import Path; from hf_data_crawl.pipeline.raw impo
 ## 调度与依赖
 
 只有一个任务 `hf-refresh`（每日 00:30），由 `scripts/refresh.ps1` 调
-`hf-data-crawl refresh`，编排逻辑在 `ops/refresh.py`（ADR-0008）。三段式：
+`hf-data-crawl refresh`，编排逻辑在 `ops/refresh.py`（ADR-0008）。四段式：
 
 ```
 ① 串行   compact → collect --full-scan → build --stale        （current 定稿）
 ② 并行   reconcile ‖ fetch-sizes --changed-all
                     ‖ fetch-readme --changed-all
+                    ‖ fetch-files --top 0
 ③ 串行   parse-readme → export-wide（sizes 合并后即跑）→ report → request run-due → archive → prune → doctor
-④ 并行   fetch-files --top 0 ‖ fetch-preview --top 0          （两者都带 --until 00:20）
+④ 并行   fetch-preview --top 0                                 （带 --until 00:20）
 ```
 
-**第 ④ 段是兜底**（DECISIONS #177，2026-11-23）：`fetch-files` 与 `fetch-preview` 曾在
-2026-11-20 被移出链（DECISIONS #149），代价是它们永久停摆——没人会天天手动跑几十小时
-的任务。现在挂在链尾：`--top 0` 缺口全取，抓满后自然退化成只刷陈旧；`--until 00:20`
-钉死收工点，赶在次日 00:30 的 `collect` 之前让出同一个 `api` 桶。**这一段不套启动窗口**
-（链越忙它越晚开始，而那正是它的用途），也**不套预算**，只有自己的死线管它。
+**第 ④ 段是 preview 的兜底**（DECISIONS #177，2026-11-23）：`fetch-preview` 曾在
+2026-11-20 被移出链（DECISIONS #149），代价是它永久停摆。现在挂在链尾：
+`--top 0` 缺口全取；`--until 00:20` 钉死收工点，赶在次日 00:30 的 `collect` 之前
+让出 `datasets-server` 的窗口。**这一段不套启动窗口**（链越忙它越晚开始，而那正是
+它的用途），也**不套预算**，只有自己的死线管它。
+
+`fetch-files` 在 2026-11-30 覆盖达到 100% 后，日常只剩新库缺口，已从第 ④ 段移入
+第 ② 段，与 `sizes` / `readme` 一样按天增量；`--top 0` 不再配 `--until`，由并行段
+的启动窗口与预算约束。
 
 到点收工记**退出码 0**，摘要写「到点收工（--until）」；它只是没跑完，不是失败——记成
 失败会让下面那套 `blocked` / `failed` 判据失真。

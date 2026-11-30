@@ -629,29 +629,32 @@ def test_跳过原因按优先级只取第一条() -> None:
     assert decision.note == "上游被 --skip 跳过"
 
 
-def test_文件清单与样例挂在链尾并自己找死线() -> None:
-    """两者从「纯手工」改回「末段兜底」（2026-11-23）。
+def test_文件清单转入并行段_样例仍挂链尾() -> None:
+    """files 覆盖 100% 后转入并行段，preview 仍走末段兜底。
 
-    塞进并行段会挤掉采集——它们是全量几十小时的富化资产。挂在链尾就没这个问题：
-    该做完的都做完了，剩下的时间才归它们。要盯的是三条：名额不设、死线自带、
-    且不能跨过次日 00:30 的链起点。
+    files 的日常工作量只剩新库缺口，和 sizes/readme 同级；preview 仍是几十小时的
+    长跑，必须留在链尾并自带死线。
     """
-    assert "files" in refresh.STEP_NAMES
-    assert "preview" in refresh.STEP_NAMES
+    parallel = {step.name: step for step in refresh.PARALLEL}
+    assert "files" in parallel
+    files = parallel["files"]
+    assert files.args[:3] == ("fetch-files", "--top", "0")
+    assert files.args[files.args.index("--workers") + 1] == "12"
+    assert "--until" not in files.args, "并行段由 budget/launch 管，不该自带兜底死线"
+    assert files.needs == ("build",), "候选集来自 current，必须等 build"
+    assert files.ledger == "fetch-files"
 
-    by_name = {step.name: step for step in refresh.FILL}
-    for name in ("files", "preview"):
-        step = by_name[name]
-        assert step.args[step.args.index("--top") + 1] == "0", "--top 0 才是「不限名额」"
-        assert step.args[step.args.index("--until") + 1] == refresh.FILL_UNTIL
-        # 台账要对得上真跑的子命令，否则「今天跑过没有」永远失配，每天重跑一遍。
-        assert step.ledger == step.args[0]
-
+    by_fill = {step.name: step for step in refresh.FILL}
+    assert set(by_fill) == {"preview"}
+    preview = by_fill["preview"]
+    assert preview.args[preview.args.index("--top") + 1] == "0"
+    assert preview.args[preview.args.index("--until") + 1] == refresh.FILL_UNTIL
+    assert preview.ledger == "fetch-preview"
     assert refresh.FILL_UNTIL < "00:30", "必须赶在次日链起点之前收工"
 
-    # 不在前三段：位置本身就是「不挤采集」的保证。
     front = (*refresh.SERIAL_HEAD, *refresh.PARALLEL, *refresh.SERIAL_TAIL)
-    assert not {step.name for step in front} & {"files", "preview"}
+    assert "preview" not in {step.name for step in front}
+    assert "files" in {step.name for step in refresh.PARALLEL}
 
 
 def test_preview挂了长跑必须带节流等待() -> None:
@@ -662,7 +665,7 @@ def test_preview挂了长跑必须带节流等待() -> None:
 
 
 def test_only能点名文件清单(tmp_path: Path, monkeypatch) -> None:
-    """`--only files` 要能跑起来。它曾是被移出链的步骤，2026-11-23 挂回链尾。"""
+    """`--only files` 要能跑起来。它现在是并行段的日常步骤。"""
     store = DatasetStore(tmp_path / "data")
     calls = fake_steps(monkeypatch)
     args = Namespace(only="files", strict=False, budget_hours=8.5, launch_hours=8.0)
@@ -673,10 +676,10 @@ def test_only能点名文件清单(tmp_path: Path, monkeypatch) -> None:
 
 
 def test_兜底段不受启动窗口限制(tmp_path: Path, monkeypatch) -> None:
-    """链跑到第 9 小时，兜底段仍必须启动——它存在的理由就是吃掉这段时间。
+    """链跑到第 9 小时，preview 仍必须启动。
 
     套上 `launch_hours` 会得到反效果：越忙的那天越跳过兜底，正好在最需要它的时候
-    缺席。并行段仍该被拦住，作对照。
+    缺席。files 已转入并行段，仍该被窗口拦住，作对照。
     """
     store = DatasetStore(tmp_path / "data")
     calls = fake_steps(monkeypatch)
@@ -685,8 +688,8 @@ def test_兜底段不受启动窗口限制(tmp_path: Path, monkeypatch) -> None:
     # 不钉就会读 `HF_FILL_ENABLED`，在关了兜底段的机器上必红。
     refresh.execute(store, launch_hours=0.0, fill_on=True, log=lambda _: None)
 
-    assert "files" in calls, "启动窗口不该拦住兜底段"
-    assert "preview" in calls
+    assert "preview" in calls, "启动窗口不该拦住兜底段"
+    assert "files" not in calls, "并行段仍该被窗口拦住（files 已移入）"
     assert "sizes" not in calls, "并行段仍该被窗口拦住（对照组）"
 
 
@@ -710,8 +713,8 @@ def test_兜底段的死线跟着班次起点走(tmp_path: Path, monkeypatch) ->
 
     refresh.execute(store, log=lambda _: None, fill_deadline="03:50", fill_on=True)
 
-    files = next(step for step in seen if step.name == "files")
-    assert files.args[files.args.index("--until") + 1] == "03:50"
+    preview = next(step for step in seen if step.name == "preview")
+    assert preview.args[preview.args.index("--until") + 1] == "03:50"
 
 
 def test_兜底段可以整机关掉并留痕(tmp_path: Path, monkeypatch) -> None:
@@ -725,12 +728,12 @@ def test_兜底段可以整机关掉并留痕(tmp_path: Path, monkeypatch) -> No
 
     plan = refresh.execute(store, log=lambda _: None, fill_deadline="00:20", fill_on=False)
 
-    assert "files" not in calls
     assert "preview" not in calls
-    result = _result(plan, "files")
+    assert "files" in calls, "files 已转入并行段，不受兜底开关影响"
+    result = _result(plan, "preview")
     assert result is not None and result.code is None
     assert "HF_FILL_ENABLED" in result.note
-    assert "files" not in plan.blocked, "设计内跳过，不该算进未完成"
+    assert "preview" not in plan.blocked, "设计内跳过，不该算进未完成"
 
 
 def test_班次配置写错时拒绝启动(tmp_path: Path, monkeypatch) -> None:
@@ -746,21 +749,12 @@ def test_班次配置写错时拒绝启动(tmp_path: Path, monkeypatch) -> None:
 def test_没配让路窗口就不带quiet() -> None:
     """单机部署不该凭空多一个参数：多一个不生效的开关，日后没人敢删。"""
     assert "--quiet" not in refresh.fill_steps("00:20")[0].args
+    files = next(step for step in refresh.PARALLEL if step.name == "files")
+    assert "--quiet" not in files.args
 
 
-def test_让路窗口只给文件清单不给preview() -> None:
-    """preview 打 `datasets-server`，与 `api` 桶不是一处，实测也没有配额头。
-
-    给它加让路不会有任何收益，只会让兜底段白白少跑一段。
-    """
-    files, preview = refresh.fill_steps("03:50", "00:20-02:00")
-
-    assert files.args[files.args.index("--quiet") + 1] == "00:20-02:00"
-    assert "--quiet" not in preview.args
-
-
-def test_让路窗口从环境变量带到子命令(tmp_path: Path, monkeypatch) -> None:
-    """链上不把 `--quiet` 传下去，子进程就不知道要让路——这一段等于没做。"""
+def test_让路窗口从环境变量带到并行文件清单(tmp_path: Path, monkeypatch) -> None:
+    """files 移入并行段后仍要遵守 `HF_FILL_QUIET`，否则多机部署会互相抢配额。"""
     monkeypatch.setenv("HF_FILL_QUIET", "00:20-02:00")
     store = DatasetStore(tmp_path / "data")
     seen: dict[str, tuple[str, ...]] = {}

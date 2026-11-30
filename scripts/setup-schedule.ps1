@@ -6,10 +6,10 @@
 .DESCRIPTION
     hf-refresh  每日按**班次起点**起跑完全部例行，一条链，不分钟点：
                 compact → collect --full-scan → build --stale
-                → 〔reconcile ‖ fetch-sizes / fetch-readme〕
+                → 〔reconcile ‖ fetch-sizes / fetch-readme / fetch-files〕
                 → parse-readme → export-wide → request run-due
                 → archive → prune → doctor
-                → 〔fetch-files ‖ fetch-preview〕（`--top 0`；收工到次日起点前十分钟）
+                → fetch-preview（`--top 0`；收工到次日起点前十分钟）
                 顺序与并发由 `ops/refresh.py` 保证，不由钟点猜。09:00 是软边界：
                 到点不再启动新的抓取，已在跑的收尾，`doctor` 照常跑——它是唯一
                 能说明「今天哪里没跑完」的环节（ADR-0008）。

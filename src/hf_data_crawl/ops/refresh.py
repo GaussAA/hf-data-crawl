@@ -13,23 +13,23 @@
    跑完这一步，`current` 才叫「采集定稿」（DECISIONS #134）。锁外抓取的候选集
    取自 `current`，早于它启动就会漏掉当天新增的库。
 
-② 并行段：`reconcile`（持锁全站扫）‖ `fetch-sizes` / `fetch-readme`（锁外抓取）。
-   三段各走不同端点，限速互不干扰。
+② 并行段：`reconcile`（持锁全站扫）‖ `fetch-sizes` / `fetch-readme` / `fetch-files`
+   （锁外抓取）。四段各走不同端点，限速互不干扰。
 
 ③ 串行尾：`export-wide`（`sizes` 合并后即跑，契约里的 `server_*` 只依赖它）→
    `request run-due` → `archive` → `prune` → `doctor`。
 
-④ 兜底段：`fetch-files` ‖ `fetch-preview`，`--top 0` 不限名额，`--until 00:20` 收工。
+④ 兜底段：`fetch-preview`，`--top 0` 不限名额，`--until 00:20` 收工。
 
 `fetch-files` 与 `fetch-preview` 曾在 2026-11-20 被移出链：两者都是「按下载量取头部」
 的富化资产，全量一轮要几百 GB 下载与几十小时，塞进每日窗口只会挤掉采集本身。当时
 的处理是改成**纯手工**。2026-11-23 以**末段兜底**的方式挂回来——位置在整条链之后，
 所以永远不挤采集；`--top 0` 表达「有多少剩余时间就填多少」；`--until 00:20` 钉死
-收工点，赶在次日 00:30 的 `collect` 之前让出同一个 `api` 桶。抓满之后缺口为空，
-`--top 0` 自然退化成「只刷陈旧」，与 `sizes` / `readme` 的日常增量是同一个语义，
-不必再加开关。
+收工点，赶在次日 00:30 的 `collect` 之前让出同一个 `api` 桶。2026-11-30 文件清单
+覆盖达到 100% 后，`fetch-files` 的日常工作量只剩「新库的缺口」，于是从兜底段
+移入并行段，与 `sizes` / `readme` 一样按天增量；`fetch-preview` 仍留兜底段。
 
-这一段**不套启动窗口**（见 `execute` 里的说明）：链跑得越久它越晚开始，而那正是
+兜底段**不套启动窗口**（见 `execute` 里的说明）：链跑得越久它越晚开始，而那正是
 它存在的意义。
 
 续跑与边界
@@ -56,7 +56,7 @@ import sys
 import time
 from collections.abc import Callable, Iterable
 from concurrent.futures import Future, ThreadPoolExecutor, wait
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from pathlib import Path
 
@@ -117,9 +117,9 @@ SERIAL_HEAD: tuple[Step, ...] = (
     Step("build", ("build", "--stale"), needs=("collect",)),
 )
 
-#: ② 并行段：对账持锁，两个抓取在锁外。各自走不同端点，限速互不干扰。
+#: ② 并行段：对账持锁，三个抓取在锁外。各自走不同端点，限速互不干扰。
 #:
-#: 两个抓取都 `needs=("build",)`：它们的**候选集来自 `current`**（陈旧 = 内容变过的、
+#: 三个抓取都 `needs=("build",)`：它们的**候选集来自 `current`**（陈旧 = 内容变过的、
 #: 缺口 = 还没有记录的），而 `current` 由 `collect` + `build` 定稿。不写这条依赖，
 #: 它们就只是「今天跑过」——2026-11-20 实际发生：00:32 按前一天的底库刷了 163 个
 #: 规模 / 6,202 个 README，23:08 全站采集才定稿，摘要里这两步却写着「今天已完成」，
@@ -128,6 +128,14 @@ PARALLEL: tuple[Step, ...] = (
     Step("reconcile", ("reconcile",)),
     Step("sizes", ("fetch-sizes", "--changed-all"), needs=("build",), command="fetch-sizes"),
     Step("readme", ("fetch-readme", "--changed-all"), needs=("build",), command="fetch-readme"),
+    # 文件清单覆盖到 100% 后只剩新库缺口，工作量与 sizes/readme 同级，因此从
+    # 兜底段移回并行段；`--top 0` 表示缺口全取，不再设死线。
+    Step(
+        "files",
+        ("fetch-files", "--top", "0", "--workers", "12"),
+        needs=("build",),
+        command="fetch-files",
+    ),
 )
 
 #: ③ 收尾。导出紧邻的前置只有 sizes：契约里的 `server_*` 四列来自 `size` 表
@@ -163,43 +171,21 @@ SERIAL_TAIL: tuple[Step, ...] = (
 )
 
 
-#: ④ 兜底段：把链外的时间用来填 files 与 preview 的缺口。
+#: ④ 兜底段：把链外的时间用来填 preview 的缺口。
 #:
 #: 与前三段目的不同：前三段是「今天该做完的事」，做完就散；这一段是「还剩多少时间
-#: 就填多少」，所以三条约束都跟前面相反——
+#: 就填多少」，所以约束跟前面相反——
 #:
-#: - **不设名额**（`--top 0`）：缺口全取。抓满之后缺口为空，候选自然只剩下陈旧项，
-#:   行为就跟 `fetch-sizes --changed-all` 一样了，不需要另设开关。
-#: - **自己找死线**（`--until`）：它是唯一会跨过次日起点的步骤，必须自己停。
+#: - **不设名额**（`--top 0`）：缺口全取。
+#: - **自己找死线**（`--until`）：它会跨过次日起点，必须自己停。
 #:   死线 = 班次起点减 `FILL_LEAD`，见 `platform/schedule.py`。
 #: - **不套启动窗口**：链跑得越久它越晚开始，而这正是它的用途（把剩余时间用掉）。
-#:   套上 `launch_hours` 会得到反效果——最忙的那天直接跳过兜底。
 #:
-#: 两者**必须并行**：串行的话先跑的那个会吃满整个窗口，后一个一条都跑不到。
-#: 并行也不冲突：files 打 `api` 桶，preview 打 `datasets-server`（没有配额头）。
-def fill_steps(until: str, quiet: str = "") -> tuple[Step, ...]:
-    """兜底段的两个步骤，死线由调用方给。
-
-    做成函数而不是常量：班次起点每天可能不同（两台机器要错开），常量会在导入时
-    把某个值定死。`ALL_STEPS` 用的那一份只是给 `--only` 校验与 `--skip` 闭包看名字
-    与 `needs` 的，`--until` 不参与那些判断。
-
-    `quiet` 只在 files 上加：preview 打 `datasets-server`，与 `api` 桶不是一处，
-    实测也没有配额响应头——给它加让路只是白等。
-    """
-    files_args: tuple[str, ...] = ("fetch-files", "--top", "0", "--until", until, "--workers", "12")
-    if quiet:
-        files_args = (*files_args, "--quiet", quiet)
+#: `fetch-files` 已在 2026-11-30 移入并行段（覆盖到 100%，只剩新库缺口）；
+#: 这里只留 preview。
+def fill_steps(until: str) -> tuple[Step, ...]:
+    """兜底段的 preview 步骤，死线由调用方给。"""
     return (
-        Step(
-            "files",
-            files_args,
-            needs=("build",),
-            # 台账记的是真跑的子命令。不写这一行，`name` 会顶上去记成 `files`，
-            # 而 cli 落盘的是 `fetch-files`——续跑判「今天跑过没有」永远对不上，
-            # 表现是「每天都重跑一遍」，输出里一个字都看不出来。
-            command="fetch-files",
-        ),
         Step(
             "preview",
             # `--throttle-wait` 必须给：preview 默认「撞一次 429 就整轮中止」，手工跑
@@ -603,8 +589,21 @@ def execute(
     # ① 串行头：采集定稿。
     _advance(SERIAL_HEAD, store.root, plan, done, failed, decide_step, announce)
 
-    # ② 并行段：对账与两个锁外抓取同时跑。各走不同端点，互不干扰。
-    decisions = decide(PARALLEL, done, failed, only=only, dropped=dropped, requested=skip)
+    # ② 并行段：对账与三个锁外抓取同时跑。各走不同端点，互不干扰。
+    # `HF_FILL_QUIET` 仍然生效：files 从兜底段移到并行段后，换到每天的同一时段跑，
+    # 更需要给另一台机器的链让路。
+    quiet = fill_quiet()
+    parallel = (
+        tuple(
+            replace(step, args=(*step.args, "--quiet", quiet))
+            if step.name == "files" and quiet
+            else step
+            for step in PARALLEL
+        )
+        if quiet
+        else PARALLEL
+    )
+    decisions = decide(parallel, done, failed, only=only, dropped=dropped, requested=skip)
     for decision in decisions:
         if decision.run:
             continue
@@ -634,17 +633,14 @@ def execute(
         budget=lambda step: step.name in {"export", "deliver"} and over_budget(),
     )
 
-    # ④ 兜底段：files 与 preview 用剩余时间填缺口，跑到次日起点减 `FILL_LEAD` 为止。
+    # ④ 兜底段：preview 用剩余时间填缺口，跑到次日起点减 `FILL_LEAD` 为止。
     #
     # 刻意不判 `over_launch` / `over_budget`：`launch_hours` 的本意是「太晚了别再
     # 启动耗时步骤，免得挤掉次日的班次」，而这一段存在的理由恰好是把那些剩余时间
     # 用掉——套上它等于「链越忙越不填」，与设计正好相反。它自己有 `--until` 兜底。
-    #
-    # 依赖只挂 `build`：files 的候选来自 `current`，与导出物无关。`export` 万一
-    # 失败，不该连带把今晚的兜底也停掉——那正是唯一还能干点活的时候。
     deadline = fill_deadline if fill_deadline is not None else fill_until()
     run_fill = fill_on if fill_on is not None else fill_enabled()
-    fill = fill_steps(deadline, fill_quiet())
+    fill = fill_steps(deadline)
 
     if not run_fill and only is None:
         # 多机部署时只有一台该跑：这一段会吃掉链尾到次日起点之间的全部空窗，

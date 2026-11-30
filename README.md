@@ -27,7 +27,7 @@ uv run hf-data-crawl report                     # 生成 data/reports/dashboard.
 | `collect` | 日增量：按 `lastModified` 倒序扫到水位线；`--full-scan` 忽略水位线扫到末页、且不受页数上限约束（刷新链用，约 1,140 页）。不传 `--preset` 就是 `default` 预设（100 页 / 头部 5,000 / 水位线 5 页）——同一个词只有一种行为 | 是 |
 | `enrich` | 按下载量取头部补抓 `cardData`（标签、config/split 明细、行数列数）；`--ids a,b,c` 按需补（上限 200） | 是 |
 | `fetch-sizes` | 经 datasets-server 补规模与列数（`num_rows` / `num_columns_max`）；`--changed N` 是这一轮的总请求数（候选＝内容已变 ∪ 还没有结论，陈旧优先，余额补缺口），`--top 0` 表示全量（按 `current` 实际行数，不写死常量），`--ids a,b,c` 只补点名的库（上限 200，忽略 `--top`） | 是 |
-| `fetch-files` | 按下载量取候选，经单库详情一次拿全文件清单（`?blobs=true`，`siblings` 上限 10 万；tree 兜底分页）；`--top N` 是本轮请求数，链尾默认 `--top 0 --until 00:20`；`--ids a,b,c` 只补点名的库（上限 200，忽略 `--top`） | 是 |
+| `fetch-files` | 按下载量取候选，经单库详情一次拿全文件清单（`?blobs=true`，`siblings` 上限 10 万；tree 兜底分页）；`--top N` 是本轮请求数，日常并行步默认 `--top 0`；`--ids a,b,c` 只补点名的库（上限 200，忽略 `--top`） | 是 |
 | `fetch-readme` | 逐库抓 README 全文（`description` 只有约 600 字符摘要）；`--ids` 按需、`--top N` 取头部、`--top 0` 全量、`--changed N` 是这一轮的总请求数（判据同 `fetch-sizes`）、`--rate 10` 匀速（resolvers 桶 3000 次/5 分钟）；正文进默认导出（契约 v7，清洗后） | 是 |
 | `reconcile` | 全量对账：按 `createdAt` 稳定序扫全站，产出新增/删除/转私有/改名/sha 变更 | 是 |
 | `build` | 重建派生层：默认只重放近 7 天热区，`--stale` 只修派生滞后的日子及其后，`--full` 全量重放 | 否 |
@@ -100,9 +100,10 @@ DECISIONS #62–#66，版本号在 `delivery/fields.py` 的 `CONTRACT_VERSION`�
 
 **文件清单补采（试点）**：列表接口不返回 `siblings`（见 `data/DATA.md` 第九节）。
 `fetch-files` 默认走单库详情一次拿全（`?blobs=true`，`siblings` 上限 10 万；tree 降为
-兜底分页），并挂在刷新链第 ④ 段：`fetch-files --top 0 --until 00:20`，缺口全取、
-到点收工（DECISIONS #177）；截断行仍可手动 `fetch-files --refresh-truncated` 补
-（tree 模式须 `--max-pages>1`）。`truncated=true` 时 `file_count` / `total_bytes` /
+兜底分页）。文件清单覆盖达到 100% 后，它已从链尾兜底转入**并行段**，与 `sizes` /
+`readme` 一起按天增量：`--top 0` 只取新库缺口，不再设 `--until`。`fetch-preview`
+仍留在链尾 `--top 0 --until 00:20`。截断行仍可手动 `fetch-files --refresh-truncated`
+补（tree 模式须 `--max-pages>1`）。`truncated=true` 时 `file_count` / `total_bytes` /
 `file_formats` / `has_readme` 都只是**下限**；结果落 `enrich/files.parquet`
 （`Origin.NETWORK`，重建不清），自动进入宽视图。这是按下载量头部补的**子集**，
 别拿它算全站分布。凭据、配额与断点续跑的细节见 DECISIONS #34–#36、#171–#177。
