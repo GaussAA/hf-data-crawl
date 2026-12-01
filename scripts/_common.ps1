@@ -27,7 +27,8 @@ $script:LogKeep = 200
 #: 墙钟上限：跑兜底段 25 小时，只跑链 10 小时。
 #:
 #: 兜底段（preview）会从链尾一直跑到次日起点前十分钟，而 `--until` 的跨度封顶
-#: 23 小时（`platform/deadline.MAX_SPAN`），加上链头到它起跑的那一小时，最长 24 小时。
+#: 23 小时（`platform/deadline.MAX_SPAN`），加上链头到它起跑的那一小时，最长 24 小时；
+#: 再留一小时收尾余量，墙钟取 25 小时。`Invoke-HfTask` 的 ValidateRange 必须覆盖它。
 #: 10 小时是兜底段还没挂回链上时的口径；挂回之后它会在半路把兜底段斩掉（常开那台
 #: 04:40 起跑，14:00 被杀），而兜底段存在的理由正是把链外的整段时间用掉。
 $script:WallClockWithFill = 25 * 3600
@@ -206,7 +207,7 @@ function Invoke-HfTask {
         [Parameter(Mandatory)][string]$Name,
         [Parameter(Mandatory)][string[]]$Arguments,
         # 墙钟上限（秒）。默认一小时，各脚本按自己那步的正常耗时给值。
-        [ValidateRange(1, 86400)][int]$TimeoutSeconds = 3600
+        [ValidateRange(1, 90000)][int]$TimeoutSeconds = 3600
     )
 
     $root = Split-Path -Parent $PSScriptRoot

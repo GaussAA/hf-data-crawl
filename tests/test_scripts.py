@@ -207,13 +207,13 @@ def test_每一步都有墙钟上限且退出码可辨() -> None:
     source = text(COMMON)
     assert "$script:TimeoutExitCode = 124" in source
     assert re.search(
-        r"\[ValidateRange\(1,\s*86400\)\]\[int\]\$TimeoutSeconds\s*=\s*3600", source
-    ), "超时上限必须带 1..86400 的取值范围，且默认 1 小时"
+        r"\[ValidateRange\(1,\s*90000\)\]\[int\]\$TimeoutSeconds\s*=\s*3600", source
+    ), "超时上限必须带 1..90000 的取值范围（覆盖 25h 墙钟），且默认 1 小时"
 
     chain = text(SCRIPTS / "refresh.ps1")
     # 墙钟不再是字面值：它由 `HF_FILL_ENABLED` 派生（DECISIONS #182）。跑兜底段的那台
-    # 最长要 24 小时（`--until` 跨度封顶 23 小时 + 链头一小时），写死 10 小时会在半路
-    # 把兜底段斩掉——而兜底段存在的理由正是把链外的整段时间用掉。
+    # 最长要 25 小时（`--until` 跨度封顶 23 小时 + 链头与收尾余量），写死 10 小时会在
+    # 半路把兜底段斩掉——而兜底段存在的理由正是把链外的整段时间用掉。
     assert "Get-HfWallClockSeconds -Root $root" in chain, "刷新链的墙钟必须走派生函数"
     assert "36000" not in chain, "别退回写死的 10 小时"
 
@@ -244,6 +244,12 @@ def test_墙钟必须大于兜底段最长窗口() -> None:
 
     assert longest > MAX_SPAN.total_seconds() + 3600, "兜底段的墙钟必须盖住最长窗口"
     assert shortest < MAX_SPAN.total_seconds(), "不跑兜底段时不该给到 23 小时以上"
+
+    # 2026-12-01 的事故：墙钟 25h=90000s，ValidateRange 却只到 86400，任务启动即
+    # 参数校验失败，连日志都没写。两边必须逐字对得上。
+    upper = re.search(r"\[ValidateRange\(1,\s*(\d+)\)\]\[int\]\$TimeoutSeconds", source)
+    assert upper, "Invoke-HfTask 的 TimeoutSeconds 必须带 ValidateRange"
+    assert longest <= int(upper.group(1)), "墙钟不能超过 Invoke-HfTask 的允许上限"
 
 
 def test_任务时限与墙钟是同一份口径() -> None:
