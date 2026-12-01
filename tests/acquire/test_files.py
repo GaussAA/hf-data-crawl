@@ -886,6 +886,34 @@ def test_详情404记永久缺失且不再试tree() -> None:
     assert len(transport.calls) == 1, "库都不存在，tree 也是 404，不必再问一次"
 
 
+def test_详情传输超时后仍走tree() -> None:
+    """详情体太大拿不到，不等于这个库读不到：tree 一页往往还拿得到下限。
+
+    2026-12-01 实测：`ssam12345/OSWorld-NOCA-Traces` 六万个文件，详情体十几 MB，
+    120 秒超时后三次重试全废，整库被记成 transport 失败；而 tree 首页两秒就回来了。
+    """
+    timeout = TransportError("timed out")
+    transport = FakeFilesTransport({"acme/x": (timeout, timeout, timeout, tree())})
+
+    result = detail_api(transport).fetch("acme/x", DAY)
+
+    assert result.status == "ok"
+    assert result.row["file_count"] == 5
+    assert result.row["truncated"] is False
+    assert transport.urls[-1].endswith("/tree/main")
+
+
+def test_详情与tree都传输失败才算真失败() -> None:
+    """兜底不是免死金牌：两条路都超时，仍要如实记一条临时失败，下轮再试。"""
+    timeout = TransportError("timed out")
+    transport = FakeFilesTransport({"acme/x": (timeout,) * 6})
+
+    result = detail_api(transport).fetch("acme/x", DAY)
+
+    assert result.status == "error"
+    assert result.reason == "transport"
+
+
 def test_默认模式是详情() -> None:
     """默认值写错不会报错，只会让上千个库每次多花几十倍请求。"""
     transport = FakeFilesTransport({"acme/x": siblings(("a.csv", 1))})

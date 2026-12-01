@@ -358,7 +358,7 @@ class HfFilesApi:
         return None
 
     def _fetch_detail(self, dataset_id: str, snapshot_date: date) -> FileResult | None:
-        """`?blobs=true` 一次拿全；返回 None 表示形态不对、交给 tree 兜底。
+        """`?blobs=true` 一次拿全；返回 None 表示这条路没结论、交给 tree 兜底。
 
         与分页路径的差别不只是请求数：`siblings` 带 `size`，所以 `total_bytes` 是
         真值而不是「这一页的和」；上限也从一页 1,000 条变成 10 万条。
@@ -366,6 +366,11 @@ class HfFilesApi:
         **形态不对时不落失败结论**，而是让调用方继续走 tree。上游给个空对象、把
         字段改名，或代理返回半截 JSON，这里都会拿到 None——把它记成 `error` 会让
         整库白等一轮重试，而 tree 往往还拿得到。两条路都走不通才算真失败。
+
+        传输层耗尽（超时/连接断）也返回 None，同理：文件几十万的库，详情体能到
+        十几 MB，120 秒拿不到就三次重试都超时，而 tree 一页 1 KB 级别、两秒就有
+        结果（记 `truncated` 下限，比「读不到」更接近真相）。2026-12-01 实测：
+        `ssam12345/OSWorld-NOCA-Traces` 六万个文件就是这样被判成 transport 失败的。
         """
         for attempt in range(self._max_retries + 1):
             try:
@@ -376,7 +381,7 @@ class HfFilesApi:
                 )
             except TransportError:
                 if attempt >= self._max_retries:
-                    return _failure(dataset_id, "error", reason="transport")
+                    return None
                 self._sleeper(exponential_seconds(attempt, base=self._retry_base_delay))
                 continue
 
@@ -401,7 +406,7 @@ class HfFilesApi:
                 return None
             entries, truncated = parsed
             return _summarize(dataset_id, snapshot_date, entries, truncated, len(response.body))
-        return _failure(dataset_id, "error", reason="transport")
+        return None
 
 
 def _summarize(
