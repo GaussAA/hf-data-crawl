@@ -51,8 +51,8 @@
 - **36 个命令**：CLI 是组合根，不是通用接口；新项目只保留自己的命令。
 - **`DECISIONS.md` 全文**：读“为什么”有价值，但不要把 3,600+ 行历史一起搬走；
   只带走你实际需要的不变量。
-- **`ops/doctor.py` 的 35+ 项检查**：借 `ctx → Finding` 与 `problem/degraded` 结构，
-  不要照抄 HF 阈值。
+- **`ops/checks/` 的 30+ 项检查**（`doctor.py` 只是注册表与入口）：借
+  `ctx → Finding` 与 `problem/degraded` 结构，不要照抄 HF 阈值。
 - **`requests/` 与 `data/`**：需求档案、交付物、原始响应都是项目数据，不是骨架。
 - **`platform` 整包**：见下节。
 

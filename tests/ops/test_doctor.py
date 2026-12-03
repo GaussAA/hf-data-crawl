@@ -726,12 +726,12 @@ def test_skip_if_done只认同一快照日(tmp_path: Path) -> None:
 
 
 def test_Raw规模超阈值要报(tmp_path: Path, monkeypatch: Any) -> None:
-    import hf_data_crawl.ops.doctor as doctor
+    import hf_data_crawl.ops.checks.volume as checks_volume
 
     store = DatasetStore(tmp_path / "data")
     healthy(store)
-    monkeypatch.setattr(doctor, "RAW_MAX_FILES", 2)
-    monkeypatch.setattr(doctor, "RAW_MAX_BYTES", 10)
+    monkeypatch.setattr(checks_volume, "RAW_MAX_FILES", 2)
+    monkeypatch.setattr(checks_volume, "RAW_MAX_BYTES", 10)
 
     assert any("Raw 规模超阈值" in text for text in problems(store))
 
@@ -1981,3 +1981,44 @@ def test_读表清单写在上下文上而不是翻函数体(tmp_path: Path) -> 
 
     assert ctx.tables_read == frozenset({"files"})
     assert first is second, "第二次取到的该是同一份，不是重读"
+
+
+def test_体检注册表顺序与代码稳定() -> None:
+    """拆包不能让检查项的顺序或 code 漂移；输出顺序与历史告警都依赖它。"""
+    expected = (
+        "collect_freshness",
+        "reconcile_freshness",
+        "catalog_staleness",
+        "layer_reconcile",
+        "raw_gaps",
+        "raw_volume",
+        "derive_state",
+        "status_snapshot",
+        "artifact_freshness",
+        "contract_coverage",
+        "field_freshness",
+        "card_provenance",
+        "readme_freshness",
+        "enrich_lag",
+        "files_partial",
+        "raw_growth",
+        "cold_backlog",
+        "archive_backlog",
+        "storage",
+        "staging_backlog",
+        "backup_backlog",
+        "probe_quality",
+        "probe_degraded",
+        "doc_drift",
+        "recent_failures",
+        "observation_shrink",
+        "temp_files",
+        "request_self_contained",
+        "spec_version",
+        "delivery_index",
+        "delivery_anchors",
+        "delivery_products",
+    )
+    assert tuple(check.code for check in CHECKS) == expected
+    assert LOCK_STATE.code == "lock_state"
+    assert len({check.code for check in (*CHECKS, LOCK_STATE)}) == len(expected) + 1
