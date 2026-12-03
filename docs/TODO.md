@@ -41,6 +41,28 @@ CI 里不要动的地方：
 
 ---
 
+## 架构范本化（2026-12-02 评审）
+
+C2 已落地：[TEMPLATE.md](TEMPLATE.md)（模式与不变量清单，不是可安装套件）。
+以下先记账，**当前迭代不做**；达到触发条件再单独立项：
+
+- **C1 · 抽 `elt-kit` 独立包**：触发条件是出现第二个项目确实要复用同一套
+  atomic / lock / runs / retention，而不是“觉得它好看”。前置：先把
+  `platform/tables.py` 的 `DATASET_URL` / `url_for` 与 `platform/schedule.py` 的
+  `HF_*` 环境变量移出内核；否则抽出来的包仍带 HF 假设。
+- **C3 · `doctor.py` 拆包 + 阈值集中**：触发条件是下一次新增检查，或同一季度内
+  再改两次以上。目标是把 `freshness / lineage / volume / delivery / docs` 分文件、
+  阈值收进一个可配置对象；**不推翻**现有 `Finding(problem / degraded)` 与 registry 语义。
+- **C4 · `run_fetch_*` 收敛成 `FetchStage`**：触发条件是下一次改抓取壳（进度、断点、
+  合并任一）。先做一个只覆盖 sizes / files / readme / preview 共性的原型，验证
+  差异能被 policy 表达；`MergeSpec` 的“只放形状”原则保留。
+- **C5 · CLI 注册下沉到切片**：触发条件是子命令数稳定超过 50，或 `parsers.py`
+  在一个迭代内被多次修改。当前 36 个命令集中在一处仍有“一眼看全”的收益，不动。
+- **C6 · delivery 按档案 / 执行体 / 口径三分**：触发条件是确认 `delivery.py` 与
+  `commands.py` 的职责真的重叠，而不是仅因文件大。先做一次目视审计，再决定是否拆。
+
+---
+
 ## 需求与交付（2026-11-18）
 
 11-17 那轮审计的缺口与能力见 [ADR-0003](adr/0003-delivery-archive-hygiene.md)、
