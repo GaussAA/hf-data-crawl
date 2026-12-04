@@ -248,13 +248,24 @@ def share_text(ratio: float) -> str:
     原先 `ops.doctor`、`ops.datadoc`、`delivery.query_exec` 各写一份，同一个
     68.342% 在体检里印成「68%」、在字段说明里印成「68.3%」。数字不同不只难看：
     读者会以为其中一个错了，查完发现两个都对——从此不再信这两个数。
+
+    **差一点也是差**：`99.84%` 取整会印成 `100%`，于是「缺 1,948 个库」被读成
+    「齐了」。2026-12-04 就是这样被藏住的——体检报「文件清单覆盖 100%」，而实际
+    交集只有 1,182,602/1,184,550。不足 100% 的比值一律留一位小数，宁可显示
+    `99.8%`，也不许把 0.16% 抹成零。真到 100% 才印 `100%`。
     """
     percent = ratio * 100
     if percent == 0:
         return "0"
     if percent < 0.1:
         return "<0.1%"
-    return f"{percent:.1f}%" if percent < 10 else f"{percent:.0f}%"
+    if percent < 10:
+        return f"{percent:.1f}%"
+    if percent < 100 and round(percent) >= 100:
+        # 99.96% 保留一位会印成「100.0%」——仍是在撒谎，退到 99.9%。
+        shown = f"{percent:.1f}%"
+        return "99.9%" if shown.startswith("100") else shown
+    return f"{percent:.0f}%"
 
 
 #: datasets-server 用 int64 上限表示「行数溢出/未知」，那不是行数。

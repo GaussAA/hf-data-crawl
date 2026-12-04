@@ -26,6 +26,7 @@ from hf_data_crawl.query.gold import (
     column_coverage,
     fill_kind,
     filled_count,
+    share_text,
 )
 
 DAY1 = date(2026, 11, 1)
@@ -789,3 +790,27 @@ def test_跨度恰为上限的集仍在榜上(tmp_path: Path) -> None:
 def test_扫描窗口不小于最大区间() -> None:
     """两个数分开写就会不一致，而「窗口小于阈值」不会报错，只会静默丢库。"""
     assert GROWTH_SCAN_WINDOW_DAYS >= GROWTH_MAX_SPAN_DAYS
+
+
+def test_覆盖率不足100时不印成100() -> None:
+    """99.84% 取整印成 100%，会把「缺 1,948 个库」读成「齐了」。
+
+    2026-12-04 实测：体检报「文件清单覆盖 100%」，而交集只有
+    1,182,602/1,184,550 —— 差的 0.16% 被取整抹平，缺口因此没人看。
+    """
+    assert share_text(1182602 / 1184550) == "99.8%"
+    assert share_text(0.9996) == "99.9%", "保留一位仍会印成 100.0%，必须退到 99.9%"
+    assert share_text(0.99999) == "99.9%"
+
+
+def test_覆盖率满格才印100() -> None:
+    assert share_text(1.0) == "100%"
+
+
+def test_覆盖率写法的其余档位不变() -> None:
+    """改这一处不许动既有档位：整列空写 `0`、极小写 `<0.1%`、以下留一位。"""
+    assert share_text(0) == "0"
+    assert share_text(0.0005) == "<0.1%"
+    assert share_text(0.09) == "9.0%"
+    assert share_text(0.5) == "50%"
+    assert share_text(0.6834) == "68%"

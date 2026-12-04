@@ -151,6 +151,17 @@ PREVIEW_POLICY = EnrichPolicy(
     retry_states=frozenset({"unavailable"}),
 )
 
+#: 名额紧张时，缺口（从没拿到过结论的库）至少保留的份额。
+#:
+#: 三档候选里缺口排在最后，而缺口几乎全是新库——新库下载量为 0，混排后按下载量
+#: 降序永远排尾。2026-12-04 实测：files 缺的 1,948 个 **100% 是近 7 天新增、
+#: 下载量 0** 的库；那天只是因为 `--changed-all` 不设名额才全取，一旦有人用
+#: `--changed N` 或让某一轮带上时限，被砍掉的必然是它们。
+#:
+#: 陈旧与缺口的代价不对等：陈旧是「值旧了」，缺口是「这一列根本没有值」——下游
+#: 拿不到值会当成「没有」，比拿到旧值危险。故给缺口留四分之一名额。
+GAP_FLOOR_SHARE = 0.25
+
 
 @dataclass(frozen=True)
 class Candidates:
@@ -200,7 +211,15 @@ def refresh_candidates(
     # 「名额」是总请求数：点名的重试先吃，其次陈旧，最后才是缺口。
     picked_retried = retried if budget is None else retried.head(budget)
     room = None if budget is None else max(0, budget - picked_retried.height)
-    picked_stale = stale if room is None else stale.head(room)
+    # 缺口保底：名额紧张时，内容已变的库最多吃掉 `1 - GAP_FLOOR_SHARE`。
+    # 保底只约束「陈旧能吃多少」，不改变「陈旧先于缺口」的次序——`--changed N`
+    # 仍然是「先补陈旧」，只是不许把缺口饿到零（理由见 `GAP_FLOOR_SHARE`）。
+    floor = 0
+    if room is not None and gap.height:
+        # 用「剩余名额」而不是总名额：点名的重试已经先吃掉一部分，保底不该重复计算。
+        floor = min(gap.height, max(1, int(room * GAP_FLOOR_SHARE)))
+    stale_room = None if room is None else max(0, room - floor)
+    picked_stale = stale if stale_room is None else stale.head(stale_room)
     room = None if room is None else max(0, room - picked_stale.height)
     if gap_budget is None:
         limit = room

@@ -335,15 +335,50 @@ def test_名额是总数而不是陈旧的名额() -> None:
     """`--changed 8000` 曾经会发出最多 28,000 个请求（8000 陈旧 + 20,000 缺口）。
 
     用户看着 8000 做容量预算，实际跑了三倍半——名义额度与实际消耗必须是一个数。
+
+    名额 3 里仍留 1 个给缺口（`GAP_FLOOR_SHARE`）：陈旧先吃，但不许把缺口饿到零。
     """
     current, existing = _budget_frames()
 
     found = refresh_candidates(current, existing, README_POLICY, budget=3, gap_budget=GAP_BUDGET)
 
     assert found.picked.height == 3
-    assert set(found.picked["id"].to_list()) == {"acme/s0", "acme/s1", "acme/s2"}
+    assert set(found.picked["id"].to_list()) == {"acme/s0", "acme/s1", "acme/g0"}
     assert found.deferred == 7, "2 个陈旧 + 5 个缺口没排进来，要如实报"
     assert found.stale.height == 5 and found.gap.height == 5, "明细不受名额影响"
+
+
+def test_缺口在名额紧张时也留保底() -> None:
+    """陈旧足够多时，缺口不许被挤成零——新库下载量为 0，混排永远排尾。
+
+    2026-12-04 实测：files 缺的 1,948 个 100% 是近 7 天新增、下载量 0 的库。
+    那天靠 `--changed-all` 不设名额才全取；一旦有人用 `--changed N`，砍掉的就是它们。
+    """
+    current = pl.DataFrame(
+        {
+            "id": [f"acme/s{index}" for index in range(20)]
+            + [f"acme/g{index}" for index in range(20)],
+            "sha": ["new"] * 40,
+            "status": ["active"] * 40,
+            "downloads": list(range(40, 0, -1)),
+        }
+    )
+    existing = pl.DataFrame(
+        {
+            "id": [f"acme/s{index}" for index in range(20)],
+            "status": ["ok"] * 20,
+            "source_sha": ["old"] * 20,
+        }
+    )
+
+    found = refresh_candidates(current, existing, README_POLICY, budget=10)
+
+    picked = set(found.picked["id"].to_list())
+    assert found.picked.height == 10
+    assert len({item for item in picked if item.startswith("acme/g")}) == 2, (
+        "10 个名额里给缺口留 25%（2 个），其余 8 个仍是陈旧优先"
+    )
+    assert len({item for item in picked if item.startswith("acme/s")}) == 8
 
 
 def test_陈旧不足时余额给缺口() -> None:
