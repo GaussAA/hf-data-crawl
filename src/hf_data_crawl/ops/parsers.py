@@ -527,7 +527,7 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "每秒请求数上限的覆盖值。默认不传＝按实测配额放行（`resolvers` 桶 3000 次 / 300 秒"
             " = 10 req/s）；0 表示不限速（排障用）。"
-            "旧版默认 15 是按「5000 次 / 5 分钟」估的，实测比真配额高 50%，一直靠 429 退避兜着"
+            "旧版默认 15 是按「5000 次 / 5 分钟」估的，实测比真配额高 50%%，一直靠 429 退避兜着"
         ),
     )
     readme.add_argument(
@@ -541,7 +541,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help=(
             "重试上次 401/403 的库。只在你确实已获批访问那批库时才有意义："
-            "全库 denied 中 99.75% 是 gated（manual 需作者审批、auto 需账号接受条款），"
+            "全库 denied 中 99.75%% 是 gated（manual 需作者审批、auto 需账号接受条款），"
             "2026-11-18 带令牌抽 500 条重试零命中，不要指望它能把缺口补上"
         ),
     )
