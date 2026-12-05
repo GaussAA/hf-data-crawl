@@ -173,7 +173,7 @@ def _last_full_scan_records(store: DatasetStore) -> int | None:
 
 
 def _flag_short_scan(store: DatasetStore, summary: CollectSummary) -> CollectSummary:
-    """上游给了 `end`、条数却明显少于上轮时，把原因改记成 `short`。
+    """上游给了 `end`、当天累计却明显少于上轮时，把原因改记成 `short`。
 
     为什么要改：`end` 的意思是「扫到末页了」，下游据此才敢判「谁下架了」。而
     2026-11-25 那次，上游在第 740 页就不再给 `rel="next"`，条数只有底库的 64%；
@@ -185,17 +185,24 @@ def _flag_short_scan(store: DatasetStore, summary: CollectSummary) -> CollectSum
     - `COLLECT_COMPLETE_REASONS` 含它 → 仍算「今天采过了」，doctor 不会误报没采集。
 
     退出码仍是 0：数据真采到了，只是没采全，不该让整条链变红。
+
+    **比的是当天累计（`bronze_rows`），不是本轮条数（`records`）**：一轮被断网打断
+    之后续跑，本轮只覆盖后半段，拿单轮条数去比必然误判。2026-12-05 实测：上午扫
+    804 页时 SSL 断开，下午从断点续 362 页扫到末页，当天累计 1,165,804 条（100%），
+    而单轮只有 361,804 条（31%）——按旧判据会记成 `short`，于是对账又不判下架，
+    白扫一轮。断点续跑是常态，判据必须认「一天采了多少」，而不是「这一次采了多少」。
     """
     if summary.stopped_reason not in FULL_SCAN:
         return summary
     expected = _last_full_scan_records(store)
     if expected is None or expected <= 0:
         return summary
-    if summary.records >= expected * SHORT_SCAN_RATIO:
+    if summary.bronze_rows >= expected * SHORT_SCAN_RATIO:
         return summary
-    share = summary.records / expected
+    share = summary.bronze_rows / expected
     print(
-        f"⚠️  本轮只扫到 {summary.records:,} 条，上一轮完整扫描是 {expected:,} 条（{share:.0%}）。\n"
+        f"⚠️  当天只采到 {summary.bronze_rows:,} 条（本轮 {summary.records:,} 条），"
+        f"上一轮完整扫描是 {expected:,} 条（{share:.0%}）。\n"
         f'    上游提前收尾了游标链——第 {summary.pages} 页之后没有 `rel="next"`。\n'
         f"    这一轮记作 `short`：算采过（不再重采），但不算扫全，对账不会据此判下架。"
     )

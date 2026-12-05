@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from hf_data_crawl.acquire.hf.api import IDENTITY_EXPAND, Page
+from hf_data_crawl.acquire.hf.api import IDENTITY_EXPAND, Page, TransportError
 from hf_data_crawl.acquire.hf.scan import ScanRun, ScanSpec
 from hf_data_crawl.pipeline import raw
 from hf_data_crawl.platform.store import DatasetStore
@@ -45,6 +45,20 @@ class RecordingCheckpoint:
 
     def save(self, cursor: str | None) -> None:
         self.saved.append(cursor)
+
+
+class FailingScanApi:
+    """前 `ok_pages` 页正常，之后抛连接错误——模拟代理把连接切断。"""
+
+    def __init__(self, pages: list[Page], ok_pages: int) -> None:
+        self.pages = pages
+        self.ok_pages = ok_pages
+
+    def scan(self, **_kwargs: Any) -> Any:
+        for index, item in enumerate(self.pages):
+            if index >= self.ok_pages:
+                raise TransportError("ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING]")
+            yield item
 
 
 def page(*ids: str, cursor: str | None = "next", skipped: int = 0) -> Page:
@@ -337,3 +351,31 @@ def test_不传指纹集合时照旧整页落盘(store: DatasetStore) -> None:
 
     assert summary.deduped == 0
     assert len(stored(store)) == 1
+
+
+# ---------------------------------------------------------------- 连接中断
+
+
+def test_连接中途断开按没扫完收尾(store: DatasetStore) -> None:
+    """扫到一半断网不是「数据坏了」，是「这轮没扫完」。
+
+    2026-12-05 实测：collect 扫到第 804 页（共 1,165 页）时代理切断连接，
+    重试 8 次全废，异常抛到链上 → collect 判负 → 下游 9 步全跳过，
+    已落盘的 804 页也跟着作废。那 804 页并没有错：游标已存，续跑能接上。
+    """
+    api = FailingScanApi([page("a", "b"), page("c"), page("d")], ok_pages=2)
+
+    summary = ScanRun(api, store).run(DAY, spec())
+
+    assert summary.pages == 2, "断开之前的两页算采到了"
+    assert summary.records == 3
+    assert summary.stopped_reason == "transport", "要如实记「没扫完」，不能记 end"
+    assert len(list((store.raw_dir / f"dt={DAY.isoformat()}").glob(f"*{raw.SUFFIX}"))) == 2
+
+
+def test_第一页就断仍按失败上抛(store: DatasetStore) -> None:
+    """一页都没扫到就断，等于这轮什么也没干——收尾会伪造一个「采过了」。"""
+    api = FailingScanApi([page("a")], ok_pages=0)
+
+    with pytest.raises(TransportError):
+        ScanRun(api, store).run(DAY, spec())

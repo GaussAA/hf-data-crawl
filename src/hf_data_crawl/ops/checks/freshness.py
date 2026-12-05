@@ -18,7 +18,7 @@ from ...delivery.fields import (
     type_family,
 )
 from ...delivery.wide import export_path
-from ...platform.runs import COLLECT_COMPLETE_REASONS, FULL_SCAN, run_time
+from ...platform.runs import COLLECT_SETTLED_REASONS, FULL_SCAN, run_time
 from ...platform.tables import table
 from ..check_context import RunContext
 from ..check_thresholds import (
@@ -47,7 +47,7 @@ from .common import (
 
 def collect_freshness(ctx: RunContext) -> Finding:
     return freshness(
-        ctx.runs, ctx.now, "collect", COLLECT_COMPLETE_REASONS, COLLECT_MAX_AGE, "日增量采集"
+        ctx.runs, ctx.now, "collect", COLLECT_SETTLED_REASONS, COLLECT_MAX_AGE, "日增量采集"
     )
 
 

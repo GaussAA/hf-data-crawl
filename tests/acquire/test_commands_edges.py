@@ -637,7 +637,10 @@ def test_条数明显少于上轮就改记short(tmp_path: Path, monkeypatch, cap
     """
     store = DatasetStore(tmp_path / "data")
     _seed_full_scan(store, records=1_000_000)
-    _patch_collector(monkeypatch, replace(summary_on(date.today()), records=640_000, pages=740))
+    _patch_collector(
+        monkeypatch,
+        replace(summary_on(date.today()), records=640_000, bronze_rows=640_000, pages=740),
+    )
 
     outcome = commands.run_collect(collect_args(), store, None)
 
@@ -645,11 +648,32 @@ def test_条数明显少于上轮就改记short(tmp_path: Path, monkeypatch, cap
     assert "上游提前收尾" in capsys.readouterr().out
 
 
+def test_续跑轮只看当天累计不看本轮条数(tmp_path: Path, monkeypatch) -> None:
+    """断网打断后续跑，本轮只覆盖后半段——拿单轮条数比，必然误判成截断。
+
+    2026-12-05 实测：上午扫 804 页时 SSL 断开，下午从断点续 362 页扫到末页。
+    当天累计 1,165,804 条（100%），本轮只有 361,804 条（31%）。按旧判据会记
+    `short`，对账于是不判下架——一轮完整的扫描白扫。
+    """
+    store = DatasetStore(tmp_path / "data")
+    _seed_full_scan(store, records=1_000_000)
+    _patch_collector(
+        monkeypatch,
+        replace(summary_on(date.today()), records=361_804, bronze_rows=1_165_804, pages=362),
+    )
+
+    outcome = commands.run_collect(collect_args(), store, None)
+
+    assert outcome.payload.stopped_reason == "end", "当天累计够量，不该判成截断"
+
+
 def test_条数与上轮相当就不改(tmp_path: Path, monkeypatch) -> None:
     """底库每天有几千增删，正常波动不该被当成截断——那会让判据失效。"""
     store = DatasetStore(tmp_path / "data")
     _seed_full_scan(store, records=1_000_000)
-    _patch_collector(monkeypatch, replace(summary_on(date.today()), records=990_000))
+    _patch_collector(
+        monkeypatch, replace(summary_on(date.today()), records=990_000, bronze_rows=990_000)
+    )
 
     outcome = commands.run_collect(collect_args(), store, None)
 

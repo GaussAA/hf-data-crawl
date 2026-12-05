@@ -23,8 +23,9 @@ from datetime import date
 from typing import Protocol
 
 from ...pipeline import raw
+from ...platform.runs import TRANSPORT_BROKEN
 from ...platform.store import DatasetStore
-from .api import IDENTITY_EXPAND, MAX_LIMIT, Page
+from .api import IDENTITY_EXPAND, MAX_LIMIT, Page, TransportError
 from .checkpoint import Checkpoint
 
 #: 每页钩子。返回非 None 表示「到此为止」，返回值即停止原因。
@@ -127,69 +128,77 @@ class ScanRun:
         rate_remaining: int | None = None
         stopped_reason = "end"
 
-        for page in self.api.scan(
-            sort=spec.sort,
-            direction=spec.direction,
-            limit=spec.limit,
-            expand=spec.expand,
-            checkpoint=spec.checkpoint,
-        ):
-            pages += 1
-            records += len(page.records)
-            skipped += page.skipped
-            if page.rate_remaining is not None:
-                rate_remaining = page.rate_remaining
+        try:
+            for page in self.api.scan(
+                sort=spec.sort,
+                direction=spec.direction,
+                limit=spec.limit,
+                expand=spec.expand,
+                checkpoint=spec.checkpoint,
+            ):
+                pages += 1
+                records += len(page.records)
+                skipped += page.skipped
+                if page.rate_remaining is not None:
+                    rate_remaining = page.rate_remaining
 
-            if spec.write:
-                content = page.records
-                if spec.dedup is not None:
-                    content = spec.dedup.unseen(page.records)
-                fresh = len(page.records) - len(content)
-                deduped += fresh
-                # 整页都已在当天落过：一个文件都不写。写一个空分块只会让
-                # 「当天采了多少页」这个数虚高，而它本就没有新内容可存。
-                if content:
-                    meta: dict[str, object] = {
-                        "sort": spec.sort,
-                        "direction": spec.direction,
-                        "mode": spec.mode,
-                        "source": spec.source,
-                    }
-                    # 只有真正去重过才写这个键：给所有分块加一个新 meta 字段会改变
-                    # 内容摘要，让「同内容重写复用旧文件」失效，历史分块的幂等就断了。
+                if spec.write:
+                    content = page.records
                     if spec.dedup is not None:
-                        meta["deduped"] = fresh
-                    raw.write(
-                        self.store,
-                        snapshot_date=snapshot_date,
-                        page_index=pages,
-                        records=content,
-                        meta=meta,
-                        label=spec.label,
-                        source=spec.source,
-                    )
-                    if spec.dedup is not None:
-                        spec.dedup.remember(content)
+                        content = spec.dedup.unseen(page.records)
+                    fresh = len(page.records) - len(content)
+                    deduped += fresh
+                    # 整页都已在当天落过：一个文件都不写。写一个空分块只会让
+                    # 「当天采了多少页」这个数虚高，而它本就没有新内容可存。
+                    if content:
+                        meta: dict[str, object] = {
+                            "sort": spec.sort,
+                            "direction": spec.direction,
+                            "mode": spec.mode,
+                            "source": spec.source,
+                        }
+                        # 只有真正去重过才写这个键：给所有分块加一个新 meta 字段会改变
+                        # 内容摘要，让「同内容重写复用旧文件」失效，历史分块的幂等就断了。
+                        if spec.dedup is not None:
+                            meta["deduped"] = fresh
+                        raw.write(
+                            self.store,
+                            snapshot_date=snapshot_date,
+                            page_index=pages,
+                            records=content,
+                            meta=meta,
+                            label=spec.label,
+                            source=spec.source,
+                        )
+                        if spec.dedup is not None:
+                            spec.dedup.remember(content)
 
-            # 顺序：写盘 → 钩子 → 存游标 → 判停止。
-            # 钩子在存游标之前：钩子可能带副作用（如对账追加已见集合），若游标先存、
-            # 钩子后跑，两者之间被打断，续跑会从下一页开始而这一页的副作用丢了。
-            # 反过来最坏只是重做一页的副作用，要求钩子幂等即可。
-            hint = spec.on_page(page, pages) if spec.on_page is not None else None
+                # 顺序：写盘 → 钩子 → 存游标 → 判停止。
+                # 钩子在存游标之前：钩子可能带副作用（如对账追加已见集合），若游标先存、
+                # 钩子后跑，两者之间被打断，续跑会从下一页开始而这一页的副作用丢了。
+                # 反过来最坏只是重做一页的副作用，要求钩子幂等即可。
+                hint = spec.on_page(page, pages) if spec.on_page is not None else None
 
-            # 必须在任何 break 之前保存：调用方随时可能在下一页之前停下，
-            # 而生成器此刻已暂停，它内部那句 save 不会执行。
-            if spec.checkpoint is not None:
-                spec.checkpoint.save(page.next_cursor)
+                # 必须在任何 break 之前保存：调用方随时可能在下一页之前停下，
+                # 而生成器此刻已暂停，它内部那句 save 不会执行。
+                if spec.checkpoint is not None:
+                    spec.checkpoint.save(page.next_cursor)
 
-            if hint is not None:
-                stopped_reason = hint
-                break
+                if hint is not None:
+                    stopped_reason = hint
+                    break
 
-            # 0 = 不设上限（命令行惯例），见 `ScanSpec.max_pages` 的说明。
-            if spec.max_pages is not None and spec.max_pages > 0 and pages >= spec.max_pages:
-                stopped_reason = "max_pages"
-                break
+                # 0 = 不设上限（命令行惯例），见 `ScanSpec.max_pages` 的说明。
+                if spec.max_pages is not None and spec.max_pages > 0 and pages >= spec.max_pages:
+                    stopped_reason = "max_pages"
+                    break
+        except TransportError:
+            # 连接一直断（代理切断、TLS 握手失败）。已扫到的页都已落盘、游标已存，
+            # 断在中途不是「数据坏了」，只是这轮没扫完——按 `TRANSPORT_BROKEN` 收尾，
+            # 让下游照跑；第一页就断则没东西可留，仍按失败上抛。
+            if pages == 0:
+                raise
+            stopped_reason = TRANSPORT_BROKEN
 
         return ScanSummary(
             pages=pages,

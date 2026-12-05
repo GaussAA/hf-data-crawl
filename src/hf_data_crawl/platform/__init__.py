@@ -31,8 +31,10 @@ from .retention import (
 )
 from .runs import (
     COLLECT_COMPLETE_REASONS,
+    COLLECT_SETTLED_REASONS,
     FULL_SCAN,
     SHORT_SCAN,
+    TRANSPORT_BROKEN,
     Outcome,
     last_success,
     read_runs,
@@ -110,8 +112,10 @@ __all__ = [
     "write_run",
     "read_runs",
     "COLLECT_COMPLETE_REASONS",
+    "COLLECT_SETTLED_REASONS",
     "FULL_SCAN",
     "SHORT_SCAN",
+    "TRANSPORT_BROKEN",
     "last_success",
     # 保留窗口与冷区
     "REPLAY_WINDOW_DAYS",

@@ -21,6 +21,10 @@ RUNS_KEEP = 500
 
 #: collect 的完成态停止原因。`--skip-if-done` 与 doctor 的完成检查共用这一份枚举，
 #: 避免新增停止原因时两处各自维护、判定脱节。`watermark` 是历史 run 记录里的旧值。
+#:
+#: `transport`（见 `TRANSPORT_BROKEN`）**刻意不在这里**：它答的是「这轮采过了、
+#: 下游可以跑」，但没扫完、游标还有效——列进来就会让 `--skip-if-done` 把续跑挡掉，
+#: 剩下那截永远补不上。它只要不进这个集合，`finish()` 也就不会作废游标。
 COLLECT_COMPLETE_REASONS = frozenset(
     {"end", "short", "watermark", "watermark_timestamp", "watermark_no_new"}
 )
@@ -44,6 +48,25 @@ SHORT_SCAN = "short"
 #: `short` **刻意不在这里**：它采过了（所以在上面那一组），但没扫全（所以不在这一组）。
 #: 两者分开，下游才不会拿一轮被上游截断的数据去判「谁下架了」。
 FULL_SCAN = frozenset({"end"})
+
+#: 「连接一直断，扫到第 N 页就收工」——采过了，但没扫全。
+#:
+#: 2026-12-05 实测：`collect` 扫到第 804 页（共 1,165 页）时代理把连接切断
+#: （`SSL: UNEXPECTED_EOF_WHILE_READING`），重试 8 次共约 180 秒全废，异常一路
+#: 抛到链上——`collect` 判负，**下游 9 步全被跳过**，白扫的 804 页也跟着作废。
+#:
+#: 那 804 页并没有错：它们已逐页落盘、游标已存，续跑从第 805 页接着来。断网
+#: 不是「数据坏了」，只是「这轮没扫完」，与上游提前收尾（`short`）同类处置：
+#: 算采过（run 记成功、下游照跑、doctor 不报红）、不算扫全（不进 `FULL_SCAN`，
+#: 对账不据此判下架）、**允许续跑**（不进 `COLLECT_COMPLETE_REASONS`，游标不作废）。
+TRANSPORT_BROKEN = "transport"
+
+#: 「今天采过了」——体检与下游用它判「采集这一步算不算跑成了」。
+#:
+#: 比 `COLLECT_COMPLETE_REASONS` 宽一档，多一个 `transport`：断网收尾的那轮确实
+#: 采到了东西（804 页），报「今天没采集」是假警报。但它**不用于 `--skip-if-done`**
+#: ——那一处要的是「扫完了吗」，不是「采过了吗」。
+COLLECT_SETTLED_REASONS = COLLECT_COMPLETE_REASONS | {TRANSPORT_BROKEN}
 
 
 @dataclass(frozen=True)
