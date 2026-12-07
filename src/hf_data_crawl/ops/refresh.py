@@ -17,7 +17,7 @@
    （锁外抓取）。四段各走不同端点，限速互不干扰。
 
 ③ 串行尾：`export-wide`（`sizes` 合并后即跑，契约里的 `server_*` 只依赖它）→
-   `request run-due` → `archive` → `prune` → `doctor`。
+   `report` → `request run-due` → `archive` → `prune` → `docs` → `doctor`。
 
 ④ 兜底段：`fetch-preview`，`--top 0` 不限名额，`--until 00:20` 收工。
 
@@ -167,6 +167,14 @@ SERIAL_TAIL: tuple[Step, ...] = (
     # `build` 之后的派生状态判「归档前是否已滞后」，且改的是 Raw 而非 `current`。
     Step("archive", ("archive",), needs=("build",)),
     Step("prune", ("prune",)),
+    # `docs` 生成 `data/DATA.md`：表结构、行数、目录体积、字段含义都是**当天**的事实。
+    # 排在 `prune` 之后、`doctor` 之前有两层理由：
+    # ① 目录体积与文件数要等 prune 删完备份才准，否则文档天天报偏大的数；
+    # ② `doctor` 里有一条按「文档讲的概念是否已废弃」判的检查，先刷新再体检，
+    #    那一项才是在判文档本身而不是判昨天那份。
+    # 它要读多张表，故与写命令共用同一把锁（`SNAPSHOT_COMMANDS`），排在串行尾不会
+    # 与任何人抢；`doctor` 紧随其后，也是链上最后两个动作。
+    Step("docs", ("docs",), needs=("build",), command="docs"),
     Step("doctor", ("doctor",)),
 )
 

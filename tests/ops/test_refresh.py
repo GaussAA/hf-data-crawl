@@ -768,3 +768,25 @@ def test_让路窗口从环境变量带到并行文件清单(tmp_path: Path, mon
 
     args = seen["files"]
     assert args[args.index("--quiet") + 1] == "00:20-02:00"
+
+
+def test_文档在链尾且排在体检之前() -> None:
+    """`docs` 每日刷新，且必须在 `prune` 之后、`doctor` 之前。
+
+    位置不是随手放的：目录体积与文件数要等 prune 删完备份才准；`doctor` 里有一条
+    「文档还在讲已废弃概念」的检查，先刷新再体检，那一项才是在判文档本身。
+    这条钉的是顺序——把 docs 挪到 prune 前面，文档就会天天报偏大的体积。
+    """
+    names = [step.name for step in refresh.SERIAL_TAIL]
+
+    assert "docs" in names
+    assert names.index("prune") < names.index("docs") < names.index("doctor")
+
+
+def test_文档步骤的命令名与它实际跑的子命令一致() -> None:
+    """续跑按台账里的命令名认「今天完成过」；写错就退化成每天重跑。"""
+    step = next(step for step in refresh.ALL_STEPS if step.name == "docs")
+
+    assert step.args == ("docs",)
+    assert step.ledger == "docs"
+    assert step.needs == ("build",)

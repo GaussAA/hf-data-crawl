@@ -208,7 +208,7 @@ uv run python -c "from pathlib import Path; from hf_data_crawl.pipeline.raw impo
 ② 并行   reconcile ‖ fetch-sizes --changed-all
                     ‖ fetch-readme --changed-all
                     ‖ fetch-files --top 0
-③ 串行   parse-readme → export-wide（sizes 合并后即跑）→ report → request run-due → archive → prune → doctor
+③ 串行   parse-readme → export-wide（sizes 合并后即跑）→ report → request run-due → archive → prune → docs → doctor
 ④ 并行   fetch-preview --top 0                                 （带 --until 00:20）
 ```
 

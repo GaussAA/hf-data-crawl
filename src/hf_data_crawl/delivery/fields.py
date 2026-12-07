@@ -352,8 +352,8 @@ EXTENDED_FIELDS: tuple[tuple[str, str], ...] = (
     ("card_config_count", "卡片里列出的 config 个数"),
     ("server_num_bytes_original", "datasets-server 统计的原始文件体积"),
     ("server_configs", "datasets-server 返回的 config 明细（JSON 文本）"),
-    ("file_formats", "文件清单试点得到的扩展名计数（JSON 文本）"),
-    ("total_bytes", "文件清单试点得到的总字节数（下限）"),
+    ("file_formats", "文件清单的扩展名计数（JSON 文本）；清单截断时只是下限"),
+    ("total_bytes", "文件清单里这些文件的总字节数；清单截断时只是下限"),
 )
 
 #: 交付 README 与数据说明里对扩展字段的统一说明。

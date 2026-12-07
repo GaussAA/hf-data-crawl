@@ -323,18 +323,22 @@ def test_补齐矩阵把四种结局分开画(store: DatasetStore, tmp_path: Pat
 
 
 def test_补齐矩阵的余量按资产各自的语义算(store: DatasetStore, tmp_path: Path) -> None:
-    """卡片缺行是「没有卡片」，文件清单缺行是「还没抓」——同一个余量，两种事实。
+    """卡片缺行是「没有卡片」，预览缺行是「还没抓」——同一个余量，两种事实。
 
-    夹具里两个数据集、只有 alpha 有卡片；文件清单与预览一行都没有。若把余量一律
-    记成「没有」，读者会把「还没抓」当成「作者没写」。
+    夹具里两个数据集、只有 alpha 有卡片；文件清单与预览一行都没有。文件清单已按全库
+    请求过（详情一次拿全），所以它的余量是「问过、确实没有」；预览是抽样，余量才是
+    「未抓」。若一律记成「没有」，读者会把「还没抓」当成「作者没写」。
     """
     content = _page(store, tmp_path)
     card_row = content[content.index(">卡片</span>") : content.index(">规模</span>")]
     files_row = content[content.index(">文件清单</span>") : content.index(">预览</span>")]
+    preview_row = content[content.index(">预览</span>") :]
 
     assert "没有 1" in card_row
     assert "未抓" not in card_row
-    assert "未抓 2" in files_row
+    assert "没有 2" in files_row
+    assert "未抓" not in files_row
+    assert "未抓" in preview_row
 
 
 def test_报头交代这是哪一版(store: DatasetStore, tmp_path: Path) -> None:

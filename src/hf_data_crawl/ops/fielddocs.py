@@ -147,12 +147,12 @@ FIELD_DOCS: dict[str, dict[str, str]] = {
         ),
     },
     "files": {
-        "status": "`ok` 拿到文件树 / `unavailable` 仓库不可访问 / `error` 临时失败",
-        "file_count": "本页 tree 里 type=file 的条目数；truncated 时只是下限，不是全库真值",
-        "total_bytes": "本页文件 size 之和；全部缺失时留空，不拿 0 冒充",
-        "formats": "本页扩展名计数（JSON 文本）；无扩展名的归入 (none)",
-        "has_readme": "本页是否存在以 README 开头的文件",
-        "truncated": "是否还有未取的下一页；为 true 时上面四项都只是下限",
+        "status": "`ok` 拿到文件清单 / `unavailable` 仓库不可访问 / `error` 临时失败",
+        "file_count": "该库 type=file 的条目数（详情 `siblings` 一次拿全）；truncated 时只是下限",
+        "total_bytes": "这些文件的 size 之和；全部缺失时留空，不拿 0 冒充",
+        "formats": "扩展名计数（JSON 文本）；无扩展名的归入 (none)",
+        "has_readme": "清单里是否存在以 README 开头的文件；详情读不到时为空（这次没看见，不是作者没写）",
+        "truncated": "清单是否被截断（详情撞 10 万条目上限 / tree 分页未取完）；为 true 时上面四项只是下限",
         "snapshot_date": "最近一次补抓文件清单的日期",
     },
     "readme": {

@@ -67,10 +67,13 @@ _TABLE_GRAIN: dict[str, tuple[str, str]] = {
     ),
     "card_configs": ("一个 config/split 一行", "**展开**：卡片里的 config 逐条拆开"),
     "size": ("一个数据集一行", "**全量**：每库一条；有实测行数的是子集，覆盖率见 `doctor`"),
-    "files": ("一个数据集一行", "**子集**：按下载量取头部补文件树，长尾没有"),
+    "files": (
+        "一个数据集一行",
+        "**全量**：每库一条；标 `truncated` 的清单只是下限（大库撞条目上限）",
+    ),
     "readme": (
         "一个数据集一行",
-        "**子集**：按 id / top / 全量补齐；约 25% 的仓库本来没有 README",
+        "**全量**：每库一条；约 27% 的仓库本来没有 README",
     ),
     "preview": (
         "一个数据集一行",
@@ -136,16 +139,19 @@ _TABLE_STORY: dict[str, tuple[str, str, str]] = {
     ),
     "files": (
         "仓库的文件清单（`siblings`），回答「这个库到底有哪些文件」。",
-        "一个库可能几千个文件，逐库拉体积很大，所以只对头部补（`--top`，默认 1000 名）。"
-        "覆盖率由 `doctor` 照实报，别拿它当全站口径。",
-        "`enrich` 的另一个分支写；与 `carddata` 不同源，互不依赖。",
+        "走单库详情一次拿全（`?blobs=true`，`siblings` 上限 10 万条）；详情读不到时降级走"
+        "`/tree?recursive=true` 分页兜底，那时 `truncated=true` —— 四个汇总列只是下限。"
+        "全库约 **1.75%** 的行处于这个状态，拿它们算全站文件数会偏低。"
+        "已按全库补齐：此前「只补头部」的限制已取消。",
+        "`fetch-files` 写；`Origin.NETWORK` 表，重建保留、删了要重抓。"
+        "刷新链并行段按天增量补新库（`--top 0` 只取缺口），与 `carddata` 不同源、互不依赖。",
     ),
     "readme": (
         "README 全文，回答「这个数据集自己怎么描述自己」——列表接口的 `description` "
         "只有约 600 字符摘要，正文只能逐库取。",
         "一次一个库取 `raw/main/README.md`；它有独立的解析器配额（5000 次 / 5 分钟，"
         "约 16.7 req/s），撞上后 429 的 `retry-after` 约 58 秒——实测一撞线吞吐会掉到 "
-        "0.2 req/s，故按 15 req/s 主动匀速。约 25% 的库没有 README、5% 受限读不到，"
+        "0.2 req/s，故按 15 req/s 主动匀速。约 27% 的库没有 README、5% 受限读不到，"
         "`status` 把「没有」「读不到」「抓失败」分开记，别一律当成空描述。",
         "`fetch-readme` 写；是 `Origin.NETWORK` 表，重建保留、删了要重抓。"
         "全量 113 万条（每条都要问一次，404 也占配额）约 21 小时。**正文会进默认导出**"
@@ -636,7 +642,8 @@ def _pitfalls() -> list[str]:
         "    或直接用 `span_days` 覆盖多日的区间，别把单日相减当趋势。",
         "16. **宽表的 `has_readme` 与 `files_has_readme` 是两件事，别混读**。前者由 `readme.status`",
         "    派生（`ok`→true / `absent`→false / `denied`→NULL），覆盖全库 100%；后者是 `files`",
-        "    表那一页的原始事实，只覆盖下载量前 1000 名（0.08%）。`has_readme` 为 NULL 的读法是",
+        "    表里的原始事实（单库详情一次拿全），也覆盖全库，但**详情读不到的行会为空**——",
+        "    那时它是「这次没看见」，不是「作者没写」。`has_readme` 为 NULL 的读法是",
         "    「不知道」（受门禁读不到），不是「作者没写」——把它当 false 就是在替作者下结论。",
         "17. **已下架的库，富化记录一律保留**。`readme` / `size` / `carddata` 等按 id 覆盖的表",
         "    不会因为库消失而删行，例如 `readme` 比在架库多 84 行。判断在架与否一律 join",
@@ -781,20 +788,21 @@ def _probe(store_root: Path) -> list[str]:
         "",
         "带 `expand[]=siblings` 与 `full=true` 的列表响应都没有文件清单；轻量替代",
         "`/tree/main?recursive=true` 一次约 110-230 KB 且**上限 1000 条**，全量仍需数百 GB。",
-        "但只补**头部**完全可行：`fetch-files` 默认每库取一页，有后续页就标 `truncated`，",
-        "拿不到全库真值时如实承认是下限；单库详情头部实测 13-25 MB / 44-76 s，已弃用。",
-        "文件级元数据只在榜单头部按需补，不进日常扫描。边界由",
+        "现在走单库详情 `?blobs=true` 一次拿全（`siblings` 上限 10 万条，13-25 MB / 44-76 s），",
+        "只对「详情读不到」的库降级到 tree 分页，此时 `truncated=true` 并如实承认是下限。",
+        "文件级元数据已按全库补齐，并进入刷新链并行段按天增量补新库。边界由",
         "`acquire/hf/api.py` 的 `LIST_UNRETURNED_FIELDS` 与 `tests/pipeline/test_schema_contract.py` 钉死。",
         "",
         "`citation` 与 `paperswithcode_id` 进基座只为让各来源 Raw 留下可回溯副本：",
         "它们不对应 Bronze 列、也不进宽表；`carddata` 表仍只由 `card-*` 分块解析，",
         "覆盖多少取决于带卡片扫描的批次（每日 `collect --cards` 与按需 `enrich`），不是全站普查。",
         "",
-        "文件清单走 `fetch-files`（`/tree/main` 递归树）按下载量取头部补",
+        "文件清单走 `fetch-files`（详情 `?blobs=true` 一次拿全，tree 兜底）补",
         f"`enrich/files.parquet`（当前 {_total_rows(store_root, 'files'):,} 行）。",
-        "它是 `Origin.NETWORK` 表，重建不清；**只覆盖下载量前 1000 名**（`--top` 默认值），",
-        "既不是抽样也不是全站，拿它算任何全站比例或格式分布都是错的。",
-        "默认每库一页（1000 条），`truncated=true` 表示还有后续页未取，",
+        "它是 `Origin.NETWORK` 表，重建不清；已按全库请求过（`--top 0` 按天增量只补缺口），",
+        "不是抽样，可以直接算全站比例或格式分布——**但要把 `truncated=true` 的行剔掉**：",
+        "那批的清单只是下限，混进去会把全站文件数算低。",
+        "`truncated=true` 有三种来源：详情撞 10 万条目上限、tree 页数未取完、或目录排在前面",
         "此时 `file_count` / `total_bytes` / `formats` / `has_readme` 都只是下限；",
         "要完整清单用 `--max-pages`；已标截断的行默认被断点续跑跳过，补全须显式",
         "`--refresh-truncated`。目录条目不计入文件数，只统计 `type=file`。",
