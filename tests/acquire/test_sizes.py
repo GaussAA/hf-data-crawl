@@ -55,13 +55,14 @@ def _size_row(
     }
 
 
-def test_不可用不覆盖已拿到的数字() -> None:
-    """一次瞬时 500 不能把旧行的 num_rows 抹成 null。
+def test_终局不可用覆盖已拿到的数字() -> None:
+    """内容变了、上游又不再给规模时，旧 `ok` 行必须让位成 `unavailable`。
 
-    `unavailable` 是「这个数据集没有规模数据」的结论，但 `upsert` 的替换键是整行：
-    那条全 null 的 unavailable 行会把旧值一起抹掉，此后 `_resolved_ids` 把该 id
-    长期跳过（只认「有没有行」），只有周任务 `--retry-unavailable` 可能救回。
-    而一次瞬时 500 恰好落在 `UNAVAILABLE_STATUS` 里。
+    旧行为把 `unavailable` 当降级、旧 `ok` 行原样保留。可 `/size` 的 `unavailable`
+    是终局结论（401/403/404/500/501，见 `POLICY`），护住的后果是这行永远陈旧：
+    snapshot 旧、`last_modified` 又越过旧 `fetched_at`，于是每轮被判陈旧、被重问、
+    被挡回（2026-12-21 实测 1,016 个，富化滞后卡在千级）。与 README 的 `absent` /
+    `denied` 同一条道理：永久结论可以覆盖旧值。
     """
     previous = pl.DataFrame(
         [
@@ -73,22 +74,25 @@ def test_不可用不覆盖已拿到的数字() -> None:
     )
     fresh = pl.DataFrame(
         [
-            _size_row("a/ok", "unavailable", None),  # 瞬时失败
+            _size_row("a/ok", "unavailable", None),  # 终局：上游不再提供
             _size_row("b/was-bad", "ok", 200),  # 这次拿到了
             _size_row("c/never", "unavailable", None),  # 仍然没有
         ],
         schema=SIZE_SCHEMA,
     )
 
-    kept = keep_ok_rows(previous, fresh, degraded=SIZE_MERGE.degraded)
+    merged = keep_ok_rows(previous, fresh, degraded=SIZE_MERGE.degraded)
 
-    assert kept.filter(pl.col("id") == "a/ok").height == 0, "已拿到数字的 id 不该被降级行覆盖"
-    assert kept.filter(pl.col("id") == "b/was-bad")["num_rows"].item() == 200
-    assert kept.filter(pl.col("id") == "c/never").height == 1, "从未拿到过的照常写 unavailable"
+    a = merged.filter(pl.col("id") == "a/ok")
+    assert a["status"].item() == "unavailable" and a["num_rows"].item() is None, (
+        "终局不可用要覆盖旧数字；护住会让它永远算陈旧、每轮重问"
+    )
+    assert merged.filter(pl.col("id") == "b/was-bad")["num_rows"].item() == 200
+    assert merged.filter(pl.col("id") == "c/never").height == 1, "从未拿到过的照常写 unavailable"
 
 
-def test_重试不可用拿到数据时仍然覆盖() -> None:
-    """保护的是「ok 被降级」，不是「unavailable 不许变 ok」。"""
+def test_不可用拿到数据时仍然覆盖() -> None:
+    """从 unavailable 到 ok 的翻转不加阻拦。"""
     previous = pl.DataFrame([_size_row("a/x", "unavailable", None)], schema=SIZE_SCHEMA)
     fresh = pl.DataFrame([_size_row("a/x", "ok", 7)], schema=SIZE_SCHEMA)
 

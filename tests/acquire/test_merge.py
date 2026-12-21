@@ -65,8 +65,12 @@ def test_没有分片时不碰正式表(tmp_path: Path) -> None:
     assert (store.root / "enrich" / "size.parquet").stat().st_mtime_ns == before
 
 
-def test_合并时按声明保护已拿到的数字(tmp_path: Path) -> None:
-    """一次瞬时 500 不该把 `num_rows` 抹空——保护由 `MergeSpec.degraded` 声明。"""
+def test_终局不可用并入后不再护住旧数字(tmp_path: Path) -> None:
+    """`size` 不声明降级：内容已变、上游不再给规模时，`unavailable` 要覆盖旧 `ok`。
+
+    护住旧行会让它永远收支相抵地陈旧（旧 snapshot + 旧 fetched_at），每轮被
+    重问、每轮被挡回 —— 见 `test_sizes.test_终局不可用覆盖已拿到的数字`。
+    """
     store = DatasetStore(tmp_path / "data")
     store.upsert(
         "size",
@@ -81,7 +85,7 @@ def test_合并时按声明保护已拿到的数字(tmp_path: Path) -> None:
     merge_staged(store, SIZE_MERGE, 5.0)
 
     row = store.read("size").row(0, named=True)
-    assert row["status"] == "ok" and row["num_rows"] == 1200
+    assert row["status"] == "unavailable" and row["num_rows"] is None
 
 
 def test_没有旧值的行照常落盘(tmp_path: Path) -> None:

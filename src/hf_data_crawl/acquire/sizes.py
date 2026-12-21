@@ -302,19 +302,21 @@ def _resolved_ids(
 STAGING_DIR = ".staging/sizes"
 
 
-#: 收尾合并的声明：短锁内读残留分片、保护已拿到的数字、并入正式表、清分片。
+#: 收尾合并的声明：短锁内读残留分片、保护旧值、并入正式表、清分片。
 #:
-#: `degraded` 显式列出「这次没拿到结论」的状态，而不是写 `status != "ok"`：写反了
-#: 会有同样的效果，写漏了也有——新增状态时没人被提醒去想「它算不算降级」。
-#: 规模表的状态只有三种（`ok` / `unavailable` / `error`），后两种都算降级：
-#: 一次瞬时 500（`/size` 用它表示「不支持」）会把 `num_rows` / `configs` 一起抹掉，
-#: 此后该 id 被长期跳过——只认「有没有行」的那套判据不看状态。
+#: `degraded` 为空：`/size` 的 `unavailable` 是**终局结论**（401/403/404/500/501，
+#: 见 `POLICY`），而 `error` 是临时失败、`_failure` 不给它造行——没有任何「这次
+#: 没拿到结论」的状态需要护住。曾把 `unavailable` 也算降级、旧 `ok` 行原样保留，
+#: 结果一批「内容已变、上游又不再给规模」的库（2026-12-21 实测 1,016 个）永远停在
+#: 旧行：snapshot 旧、`last_modified` 又越过旧 `fetched_at`，于是天天判陈旧、天天
+#: 重问、天天被 `keep_ok_rows` 挡回。与 README 的 `absent` / `denied` 同一条道理：
+#: 永久结论可以覆盖旧值。
 SIZE_MERGE = MergeSpec(
     table="size",
     staging_dir=STAGING_DIR,
     schema=SIZE_SCHEMA,
     lock="fetch-sizes:merge",
-    degraded=frozenset({"unavailable", "error"}),
+    degraded=frozenset(),
 )
 
 
