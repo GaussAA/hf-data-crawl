@@ -238,5 +238,7 @@ def derive_state(ctx: RunContext) -> Finding:
 
 KNOWN_RAW_GAPS: dict[date, str] = {
     date(2026, 11, 6): "当天未开机、未采集；补造观测点等于伪造数据，故不补",
-    date(2026, 12, 23): "当天 collect 与 reconcile 均被 SSL EOF 打断，未采到；补造观测点等于伪造数据，故不补",
+    date(
+        2026, 12, 23
+    ): "当天 collect 与 reconcile 均被 SSL EOF 打断，未采到；补造观测点等于伪造数据，故不补",
 }
