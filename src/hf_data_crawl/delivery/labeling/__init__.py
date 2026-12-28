@@ -3,6 +3,7 @@
 入口（公开面）：
 
 - `label_new` —— 每日增量：给 `datasets.parquet` 里还没有标签的行打标，写 `labels` 表；
+- `summarize_missing` —— 给缺 `dataset_summary` 的行按证据生成中文摘要并写回；
 - `export_labeled` —— 由 `datasets.parquet` + `labels` 表重建伴随导出；
 - `import_v30` —— 一次性把 v30 打标结果导入 `labels` 表（并迁移 `dataset_summary`）。
 
@@ -26,6 +27,7 @@ from .pipeline import (
     pending_ids,
     resolve_deadline,
 )
+from .summary import SummaryRunSummary, summarize_missing
 
 __all__ = [
     "ChatClient",
@@ -36,6 +38,7 @@ __all__ = [
     "LabelRunSummary",
     "LabeledExportError",
     "LabeledExportSummary",
+    "SummaryRunSummary",
     "export_labeled",
     "import_v30",
     "label_new",
@@ -43,4 +46,5 @@ __all__ = [
     "parse_response",
     "pending_ids",
     "resolve_deadline",
+    "summarize_missing",
 ]

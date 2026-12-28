@@ -682,6 +682,17 @@ def build_parser() -> argparse.ArgumentParser:
     label_new.add_argument("--batch", type=int, default=8, help="每次请求带多少个 id")
     label_new.add_argument("--concurrency", type=int, default=96, help="同时在途的请求数")
 
+    label_summary = subparsers.add_parser(
+        "label-summary",
+        help="给 labels 表里缺 dataset_summary 的行按证据用 LLM 生成中文摘要（写回 dataset_summary）",
+    )
+    label_summary.add_argument(
+        "--until", default=None, help="收工钟点 HH:MM 或 ISO 时刻；到点不再发新批，没打完的留到次日"
+    )
+    label_summary.add_argument("--limit", type=int, default=0, help="本次最多处理多少行（0=不限）")
+    label_summary.add_argument("--batch", type=int, default=16, help="每次请求带多少个 id")
+    label_summary.add_argument("--concurrency", type=int, default=96, help="同时在途的请求数")
+
     subparsers.add_parser(
         "export-labeled",
         help="按 datasets.parquet 的行集导出伴随标签表 datasets_labeled.parquet（可重建）",

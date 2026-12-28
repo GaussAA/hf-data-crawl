@@ -191,8 +191,18 @@ SERIAL_TAIL: tuple[Step, ...] = (
         command="label-new",
         optional=True,
     ),
+    # 摘要补齐：给 labels 表里 dataset_summary 为空/「未知」的行按证据生成摘要。
+    # 也是软步骤与同一个 `--until`；排在 label 之后、export-labeled 之前，当天新的摘要
+    # 能进当天的伴随导出。label 失败时它仍可跑（只依赖 export），只处理能处理的。
+    Step(
+        "label-summary",
+        ("label-summary",),
+        needs=("export",),
+        command="label-summary",
+        optional=True,
+    ),
     # 伴随导出：与 datasets.parquet 逐行 1:1 的 datasets_labeled.parquet，可重建。
-    # 在 label 之后：当天新打出来的标签也要进这次导出。它只读 labels 表（几十秒）。
+    # 在 label / label-summary 之后：当天新打出来的标签和摘要也要进这次导出。它只读 labels 表（几十秒）。
     Step(
         "export-labeled",
         ("export-labeled",),
@@ -656,7 +666,9 @@ def execute(
     # 没打完的留到次日。`--until` 在 execute 里注入，不写死在静态的 SERIAL_TAIL。
     deadline = fill_deadline if fill_deadline is not None else fill_until()
     tail = tuple(
-        replace(step, args=(*step.args, "--until", deadline)) if step.name == "label" else step
+        replace(step, args=(*step.args, "--until", deadline))
+        if step.name in {"label", "label-summary"}
+        else step
         for step in SERIAL_TAIL
     )
 

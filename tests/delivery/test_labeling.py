@@ -272,3 +272,73 @@ def test_client_config_兼容通用与自部署两套环境变量(monkeypatch: p
     monkeypatch.setenv("AGENT_API_KEY_SELF_DEPLOYED", "oldk")
     monkeypatch.setenv("AGENT_MODEL_SELF_DEPLOYED", "oldm")
     assert _config() == ("http://old/v1", "oldk", "oldm")
+
+
+class FakeSummaryClient:
+    """给 summary 提示词的假客户端：每条 id 回一条摘要。"""
+
+    def __init__(self) -> None:
+        self.requests = 0
+        self.tokens = 0
+        self.throttles = 0
+
+    def complete(self, system: str, user: str) -> str:
+        assert "dataset_summary" in system
+        ids = re.findall(r"^### id=(.+)$", user, re.M)
+        self.requests += 1
+        return json.dumps(
+            [{"id": ident, "dataset_summary": f"生成摘要:{ident}"} for ident in ids],
+            ensure_ascii=False,
+        )
+
+
+def test_摘要只给缺摘要且有证据的行生成并写回(tmp_path: Path) -> None:
+    from hf_data_crawl.delivery.labeling import summarize_missing
+
+    store = DatasetStore(tmp_path / "data")
+    ids = ["acme/a", "acme/b", "acme/c", "acme/d", "acme/e"]
+    write_parquet(
+        pl.DataFrame(
+            {
+                "id": ids,
+                "url": [f"https://huggingface.co/datasets/{i}" for i in ids],
+                "pretty_name": [None, None, None, None, None],
+                "task_categories": [[], [], [], [], []],
+                "modalities": [[], [], [], [], ["text"]],
+                "languages": [[], [], [], [], []],
+                "size_categories": [[], [], [], [], []],
+            }
+        ),
+        store.root / "exports" / "datasets.parquet",
+    )
+    rows = [_label_row(i) for i in ids]
+    rows[0]["dataset_summary"] = "已有摘要"
+    rows[1]["dataset_summary"] = None
+    rows[2]["dataset_summary"] = None
+    rows[3]["dataset_summary"] = "未知"
+    rows[4]["dataset_summary"] = None
+    _labels(store, rows)
+    body = "这是一个很长的 README 正文，用来证明该数据集包含可供摘要的证据内容。"
+    write_parquet(
+        pl.DataFrame(
+            {
+                "id": ["acme/b", "acme/d"],
+                "status": ["ok", "ok"],
+                "text": [body, body],
+            }
+        ),
+        store.path("readme"),
+    )
+
+    client = FakeSummaryClient()
+    summary = summarize_missing(store, client, batch_size=2, concurrency=2)
+
+    # 目标 = b/c/d/e（a 有摘要）；有证据 = b（正文）、d（正文）、e（元数据）；c 没证据跳过
+    assert (summary.targets, summary.eligible, summary.attempted) == (4, 3, 3)
+    assert summary.summarized == 3 and summary.failed_batches == 0
+    lab = {r["id"]: r for r in store.read("labels", columns=["id", "dataset_summary"]).to_dicts()}
+    assert lab["acme/a"]["dataset_summary"] == "已有摘要"
+    assert lab["acme/b"]["dataset_summary"] == "生成摘要:acme/b"
+    assert lab["acme/c"]["dataset_summary"] is None
+    assert lab["acme/d"]["dataset_summary"] == "生成摘要:acme/d"
+    assert lab["acme/e"]["dataset_summary"] == "生成摘要:acme/e"

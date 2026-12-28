@@ -813,6 +813,7 @@ def test_打标步骤是软步骤且带班次收工点(tmp_path: Path, monkeypat
         order.index("export")
         < order.index("doctor")
         < order.index("label")
+        < order.index("label-summary")
         < order.index("export-labeled")
     )
     assert outcome.code == 0, "软步骤失败不算链条失败"

@@ -31,6 +31,7 @@ from ..delivery.commands import (
     run_export_wide,
     run_label_import,
     run_label_new,
+    run_label_summary,
     run_request,
     run_request_run,
     run_request_run_due,
@@ -62,6 +63,7 @@ WRITE_COMMANDS = frozenset(
         "prune",
         "export-wide",
         "label-new",
+        "label-summary",
         "export-labeled",
         "label-import",
     }
@@ -88,7 +90,15 @@ LOCKED_COMMANDS = WRITE_COMMANDS | SNAPSHOT_COMMANDS | REQUEST_COMMANDS
 #: 结果自锁死锁——`_execute` 持着锁，内部又调 `exclusive`，等了二十多分钟后
 #: 以 `LockBusy: ... 被另一个写命令占用：parse-readme（pid 自己）` 收场。
 SELF_LOCKED_COMMANDS = frozenset(
-    {"fetch-sizes", "fetch-files", "fetch-readme", "fetch-preview", "parse-readme", "label-new"}
+    {
+        "fetch-sizes",
+        "fetch-files",
+        "fetch-readme",
+        "fetch-preview",
+        "parse-readme",
+        "label-new",
+        "label-summary",
+    }
 )
 
 
@@ -200,6 +210,8 @@ def main(argv: list[str] | None = None, *, transport: Any = None) -> int:
         # 模型调用可以跑几十分钟，不能整段持锁（会把链上后续步骤全挡在锁外）；
         # 只在最后并入 labels 表的短段里拿锁，与 fetch-* 同一套路。
         return _execute(store, "label-new", lambda: run_label_new(args, store), lock_wait)
+    if args.command == "label-summary":
+        return _execute(store, "label-summary", lambda: run_label_summary(args, store), lock_wait)
     if args.command == "export-labeled":
         return _execute(store, "export-labeled", lambda: run_export_labeled(args, store), lock_wait)
     if args.command == "label-import":

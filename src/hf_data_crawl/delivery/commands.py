@@ -1145,6 +1145,66 @@ def run_label_new(args: argparse.Namespace, store: DatasetStore) -> Outcome:
     return Outcome(payload)
 
 
+def run_label_summary(args: argparse.Namespace, store: DatasetStore) -> Outcome:
+    """每日缺摘要补齐（`label-summary`）：给 `dataset_summary` 为空/「未知」的行按证据生成摘要。
+
+    与 `label-new` 共用 `labeling` 作业锁（两者都是模型调用，串行跑不抢端点）。
+    没有证据的行不送模型；本批失败只计数，次日重试。
+    """
+    from .labeling import (
+        ChatClient,
+        LabelClientError,
+        resolve_deadline,
+        summarize_missing,
+    )
+
+    try:
+        deadline = resolve_deadline(getattr(args, "until", None))
+    except ValueError as error:
+        print(f"label-summary：{error}")
+        return Outcome({"error": str(error)}, code=1, reason=str(error))
+    try:
+        client = ChatClient()
+    except LabelClientError as error:
+        print(f"label-summary：{error}")
+        return Outcome({"error": str(error)}, code=1, reason=str(error))
+    from ..platform import LockBusy, exclusive
+
+    try:
+        with exclusive(store.root, "label-summary", 0.0, lock_name="labeling"):
+            summary = summarize_missing(
+                store,
+                client,
+                limit=getattr(args, "limit", 0) or None,
+                batch_size=getattr(args, "batch", 16),
+                concurrency=getattr(args, "concurrency", 96),
+                deadline=deadline,
+                lock_wait=float(getattr(args, "lock_wait", None) or 0.0),
+            )
+    except LockBusy as error:
+        print(f"label-summary：另一个打标进程正在跑，本轮跳过（{error}）")
+        return Outcome({"skipped": "labeling-busy"}, code=1, reason=str(error))
+
+    payload: dict[str, object] = {
+        **summary.as_dict(),
+        "model": client.model,
+        "requests": client.requests,
+        "tokens": client.tokens,
+        "throttles": client.throttles,
+    }
+    print(
+        f"label-summary：缺摘要 {summary.targets:,} 行，其中有证据 {summary.eligible:,} 行，"
+        f"本次处理 {summary.attempted:,} 行，产出摘要 {summary.summarized:,} 条、"
+        f"未知 {summary.unknown:,} 条，失败批 {summary.failed_batches}；"
+        f"requests={client.requests} tokens={client.tokens}"
+    )
+    if summary.attempted and summary.summarized == 0 and summary.failed_batches:
+        return Outcome(
+            payload, code=1, reason="本次没有产出一条摘要（模型端点失败或不可用），次日重试"
+        )
+    return Outcome(payload)
+
+
 def run_export_labeled(args: argparse.Namespace, store: DatasetStore) -> Outcome:
     """写出 `data/exports/datasets_labeled.parquet`（与 datasets.parquet 逐行 1:1）。"""
     from .labeling import LabeledExportError, export_labeled

@@ -219,8 +219,9 @@ FIELD_DOCS: dict[str, dict[str, str]] = {
         "学科答题判断理由": "学科判定当时给出的理由（体裁初筛与学科/学段的依据）",
         "学科证据级": "学科判定的证据等级：A / B / B′ / C / D（v30 存量的留痕；每日新增由模型给出）",
         "学科判读来源": "该行学科判读的版本号或日期",
-        "dataset_summary": "从 `base_library_20261118.parquet` 的 `dataset_summary` 按 repo_id 迁移来的摘要；"
-        "字面「未知」原样保留（源表如此）；未覆盖的行 NULL。每天新增的行默认 NULL",
+        "dataset_summary": "数据集的一句话中文摘要：存量来自 `base_library_20261118.parquet` 的 `dataset_summary`"
+        "（按 repo_id 迁移，字面「未知」原样保留）；缺失或「未知」的行由 `label-summary` 按证据"
+        "（README 正文 / 字段 / 样例 / HF 元数据 / 已判标签）生成后写回。完全无证据的行仍是 NULL 或「未知」",
         "label_version": "这一行被打标时的版本：v30 存量 = `v30`，每日新增 = 打标日期 `YYYY-MM-DD`；未打标的行在导出里为 NULL",
         "labeled_at": "打标时刻（UTC）；v30 存量没有可信的打标时刻，为 NULL",
     },
