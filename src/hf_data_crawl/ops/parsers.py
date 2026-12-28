@@ -671,6 +671,30 @@ def build_parser() -> argparse.ArgumentParser:
         "--out", default=None, help="输出路径，默认 data/exports/datasets.parquet（须在数据目录内）"
     )
 
+    label_new = subparsers.add_parser(
+        "label-new",
+        help="每日增量打标：给 datasets.parquet 里还没有标签的库打 8label（写 labels 表）",
+    )
+    label_new.add_argument(
+        "--until", default=None, help="收工钟点 HH:MM 或 ISO 时刻；到点不再发新批，没打完的留到次日"
+    )
+    label_new.add_argument("--limit", type=int, default=0, help="本次最多处理多少行（0=不限）")
+    label_new.add_argument("--batch", type=int, default=8, help="每次请求带多少个 id")
+    label_new.add_argument("--concurrency", type=int, default=96, help="同时在途的请求数")
+
+    subparsers.add_parser(
+        "export-labeled",
+        help="按 datasets.parquet 的行集导出伴随标签表 datasets_labeled.parquet（可重建）",
+    )
+
+    label_import = subparsers.add_parser(
+        "label-import", help="一次性把 v30 打标文件导入 labels 表（覆盖写；迁移 dataset_summary）"
+    )
+    label_import.add_argument("--v30", required=True, help="v30 打标文件（parquet）")
+    label_import.add_argument(
+        "--base-library", required=True, help="带 dataset_summary 列的旧底库（parquet）"
+    )
+
     refresh = subparsers.add_parser(
         "refresh", help="刷新鲜：每日 00:30 起跑完全部例行（串并混合，参 ADR-0008）"
     )

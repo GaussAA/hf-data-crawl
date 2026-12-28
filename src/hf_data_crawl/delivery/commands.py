@@ -1073,3 +1073,110 @@ def run_request_run_due(args: argparse.Namespace, store: DatasetStore) -> Attemp
         return Attempt()
     first = "；".join(f"{request_id}：{reason}" for request_id, reason in report.failed)
     return Attempt(1, f"{len(report.failed)} 条失败 —— {first}")
+
+
+# ---------------------------------------------------------------- 8label 打标
+
+
+def run_label_new(args: argparse.Namespace, store: DatasetStore) -> Outcome:
+    """每日增量打标（`label-new`）：只给 `datasets.parquet` 里还没打标的行打标。
+
+    模型调用失败只计数、不让命令崩：没打出的行不在 `labels` 表里，次日自动重试。
+    全部失败（一个完整标签都没打出来）时退出码 1，让台账如实记「今天没打成」。
+    """
+    from .labeling import (
+        ChatClient,
+        LabelClientError,
+        LabelInputError,
+        label_new,
+        resolve_deadline,
+    )
+
+    try:
+        deadline = resolve_deadline(getattr(args, "until", None))
+    except ValueError as error:
+        print(f"label-new：{error}")
+        return Outcome({"error": str(error)}, code=1, reason=str(error))
+    try:
+        client = ChatClient()
+    except LabelClientError as error:
+        print(f"label-new：{error}")
+        return Outcome({"error": str(error)}, code=1, reason=str(error))
+    from ..platform import LockBusy, exclusive
+
+    try:
+        # 同一时间只允许一个打标进程：否则每日链与手工回填会对同一批未打标的 id
+        # 各打一遍（白花模型调用、后写覆盖先写）。锁只拦「有没有人在打标」，
+        # 与数据主锁分开——模型调用期间不持数据主锁，不能挡住链上其它步骤。
+        with exclusive(store.root, "label-new", 0.0, lock_name="labeling"):
+            summary = label_new(
+                store,
+                client,
+                limit=getattr(args, "limit", 0) or None,
+                batch_size=getattr(args, "batch", 8),
+                concurrency=getattr(args, "concurrency", 96),
+                deadline=deadline,
+                lock_wait=float(getattr(args, "lock_wait", None) or 0.0),
+            )
+    except LockBusy as error:
+        print(f"label-new：另一个打标进程正在跑，本轮跳过（{error}）")
+        return Outcome({"skipped": "labeling-busy"}, code=1, reason=str(error))
+    except LabelInputError as error:
+        print(f"label-new：{error}")
+        return Outcome({"error": str(error)}, code=1, reason=str(error))
+
+    payload: dict[str, object] = {
+        **summary.as_dict(),
+        "model": client.model,
+        "requests": client.requests,
+        "tokens": client.tokens,
+        "throttles": client.throttles,
+    }
+    print(
+        f"label-new：待打标 {summary.pending:,} 行，本次处理 {summary.attempted:,} 行，"
+        f"成功 {summary.labeled:,} 行，未完整 {summary.incomplete:,} 行，"
+        f"剩余 {summary.remaining:,} 行；requests={client.requests} tokens={client.tokens} "
+        f"throttles={client.throttles}"
+    )
+    if summary.attempted and summary.labeled == 0 and not summary.stopped_by_deadline:
+        return Outcome(
+            payload, code=1, reason="本次没有打出一个完整标签（模型端点失败或不可用），次日重试"
+        )
+    return Outcome(payload)
+
+
+def run_export_labeled(args: argparse.Namespace, store: DatasetStore) -> Outcome:
+    """写出 `data/exports/datasets_labeled.parquet`（与 datasets.parquet 逐行 1:1）。"""
+    from .labeling import LabeledExportError, export_labeled
+
+    try:
+        summary = export_labeled(store)
+    except LabeledExportError as error:
+        print(f"export-labeled：{error}")
+        return Outcome({"error": str(error)}, code=1, reason=str(error))
+    print(
+        f"伴随导出已写：{summary.path}（{summary.rows:,} 行 · 已打标 {summary.labeled:,} 行 · "
+        f"{summary.columns} 列 · {summary.bytes / 1e6:.1f}MB）"
+    )
+    return Outcome(summary.as_dict())
+
+
+def run_label_import(args: argparse.Namespace, store: DatasetStore) -> Outcome:
+    """一次性把 v30 打标文件导进 `labels` 表（覆盖写）。"""
+    from .labeling import import_v30
+
+    try:
+        summary = import_v30(store, Path(args.v30), Path(args.base_library))
+    except (OSError, ValueError) as error:
+        print(f"label-import：{error}")
+        return Outcome({"error": str(error)}, code=1, reason=str(error))
+    print(
+        f"labels 表已导入 v30：{summary.rows:,} 行，其中 {summary.summary_rows:,} 行带 dataset_summary"
+    )
+    return Outcome(
+        {
+            "rows": summary.rows,
+            "summary_rows": summary.summary_rows,
+            "label_version": summary.label_version,
+        }
+    )

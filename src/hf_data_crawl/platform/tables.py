@@ -375,6 +375,48 @@ README_FIELDS_SCHEMA: dict[str, PolarsType] = {
 }
 
 
+#: 8label 打标标签表：每个数据集一行（`id` 为主键）。
+#:
+#: 标签是模型按 `docs/labeling/` 规范判读的结论，不是能从 Raw 重算的派生值——
+#: 每次判读要花外部调用与时间，删了就得重新花钱。故 Origin 取 NETWORK，`rebuild`
+#: 不碰它。`label_version` 是这一行被打标时的版本：存量 v30、每日新增按打标日期；
+#: 该列为空仅出现在「尚未打标」的推断上——表里只放已打标的行，未打标行在导出
+#: 里是 NULL（`datasets_labeled.parquet` 左连而来）。
+#:
+#: `dataset_summary` 不是标签：它是从 `base_library_20261118.parquet` 的
+#: `dataset_summary` 一次性迁移来的摘要列，只为让伴随导出不再依赖那份旧底库。
+LABELS_SCHEMA: dict[str, PolarsType] = {
+    "id": pl.Utf8,
+    "url": pl.Utf8,
+    "模态": pl.Utf8,
+    "模态判断置信度": pl.Utf8,
+    "模态判读依据": pl.Utf8,
+    "模态判读来源": pl.Utf8,
+    "技术方向": pl.Utf8,
+    "技术方向判断置信度": pl.Utf8,
+    "技术方向判读依据": pl.Utf8,
+    "技术方向判读来源": pl.Utf8,
+    "语言": pl.Utf8,
+    "多语言备注": pl.Utf8,
+    "语言判断置信度": pl.Utf8,
+    "语言判读依据": pl.Utf8,
+    "语言判读来源": pl.Utf8,
+    "是否为benchmark": pl.Utf8,
+    "是否为benchmark判断置信度": pl.Utf8,
+    "身份依据": pl.Utf8,
+    "是否仅上游涉及benchmark": pl.Boolean,
+    "学科分类": pl.Utf8,
+    "学段分类": pl.Utf8,
+    "是否学科知识": pl.Utf8,
+    "学科答题判断理由": pl.Utf8,
+    "学科证据级": pl.Utf8,
+    "学科判读来源": pl.Utf8,
+    "dataset_summary": pl.Utf8,
+    "label_version": pl.Utf8,
+    "labeled_at": TIMESTAMP,
+}
+
+
 # ------------------------------------------------------------------ 登记
 
 TABLES: dict[str, TableSpec] = {
@@ -405,6 +447,9 @@ TABLES: dict[str, TableSpec] = {
         "readme_fields", "enrich/readme_fields.parquet", README_FIELDS_SCHEMA, Origin.RAW
     ),
     "preview": TableSpec("preview", "enrich/preview.parquet", PREVIEW_SCHEMA, Origin.NETWORK),
+    # 8label 标签表（增量打标追加，v30 为初始版本）。不在 Raw 派生里 → NETWORK：
+    # rebuild 保留它，删了要重新调模型。
+    "labels": TableSpec("labels", "labels/labels.parquet", LABELS_SCHEMA, Origin.NETWORK),
 }
 
 #: `derive_day` 按日产出的分区表。恢复与局部重建都按这张清单清层，

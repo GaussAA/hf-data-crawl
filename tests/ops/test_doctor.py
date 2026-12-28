@@ -1995,6 +1995,7 @@ def test_体检注册表顺序与代码稳定() -> None:
         "derive_state",
         "status_snapshot",
         "artifact_freshness",
+        "labeled_export_freshness",
         "contract_coverage",
         "field_freshness",
         "card_provenance",

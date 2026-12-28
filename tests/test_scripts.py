@@ -133,6 +133,8 @@ def test_链条按序且前置失败会跳过() -> None:
         "prune",
         "docs",
         "doctor",
+        "label",
+        "export-labeled",
     ]
     export = next(step for step in refresh.SERIAL_TAIL if step.name == "export")
     assert set(export.needs) == {"build", "reconcile", "sizes", "parse"}

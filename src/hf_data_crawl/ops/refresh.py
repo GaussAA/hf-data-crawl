@@ -91,6 +91,9 @@ class Step:
     needs: tuple[str, ...] = ()
     #: 台账里的 `command`。留空表示与 `name` 相同；不同时必须显式写出。
     command: str = ""
+    #: 软步骤：失败/超时**不算链条失败**（不挡主链、不把整条链拖成非零），只留 runs 台账。
+    #: 每日打标用：模型端点会 429/超时，今天没打出的行没有标签，次日自动重试（ADR-0010）。
+    optional: bool = False
 
     @property
     def ledger(self) -> str:
@@ -176,6 +179,26 @@ SERIAL_TAIL: tuple[Step, ...] = (
     # 与任何人抢；`doctor` 紧随其后，也是链上最后两个动作。
     Step("docs", ("docs",), needs=("build",), command="docs"),
     Step("doctor", ("doctor",)),
+    # 8label 每日增量打标（ADR-0010）：只给 datasets.parquet 里没有标签的行打标。
+    # 放在**最后**：模型调用会吃掉「剩余时间」（到次日收工点为止），不能让
+    # 排在它后面的 report/deliver/docs/doctor 被拖到次日。软步骤——失败/超时
+    # 只记台账、不把链条拖成非零；没打出的行没有标签，次日自动重扫到。
+    # `--until` 由 execute 按班次收工点注入（与兜底段的 preview 同一口径）。
+    Step(
+        "label",
+        ("label-new",),
+        needs=("export",),
+        command="label-new",
+        optional=True,
+    ),
+    # 伴随导出：与 datasets.parquet 逐行 1:1 的 datasets_labeled.parquet，可重建。
+    # 在 label 之后：当天新打出来的标签也要进这次导出。它只读 labels 表（几十秒）。
+    Step(
+        "export-labeled",
+        ("export-labeled",),
+        needs=("export",),
+        command="export-labeled",
+    ),
 )
 
 
@@ -629,9 +652,17 @@ def execute(
         else:
             _run_parallel(batch, store.root, plan, done, failed, announce)
 
+    # 打标与兜底段共用一个收工点（次日起点前 FILL_LEAD）：到点不再发新批，
+    # 没打完的留到次日。`--until` 在 execute 里注入，不写死在静态的 SERIAL_TAIL。
+    deadline = fill_deadline if fill_deadline is not None else fill_until()
+    tail = tuple(
+        replace(step, args=(*step.args, "--until", deadline)) if step.name == "label" else step
+        for step in SERIAL_TAIL
+    )
+
     # ③ 串行尾：导出、交付、清理、体检。到点的导出与交付留给次日。
     _advance(
-        SERIAL_TAIL,
+        tail,
         store.root,
         plan,
         done,
@@ -646,7 +677,6 @@ def execute(
     # 刻意不判 `over_launch` / `over_budget`：`launch_hours` 的本意是「太晚了别再
     # 启动耗时步骤，免得挤掉次日的班次」，而这一段存在的理由恰好是把那些剩余时间
     # 用掉——套上它等于「链越忙越不填」，与设计正好相反。它自己有 `--until` 兜底。
-    deadline = fill_deadline if fill_deadline is not None else fill_until()
     run_fill = fill_on if fill_on is not None else fill_enabled()
     fill = fill_steps(deadline)
 
@@ -703,6 +733,11 @@ def summary_payload(plan: Plan, budget_hours: float) -> dict[str, object]:
             for item in plan.results
         ],
         "failed": [item.name for item in plan.failed],
+        "optional_failed": [
+            item.name
+            for item in plan.failed
+            if item.name in STEP_BY_NAME and STEP_BY_NAME[item.name].optional
+        ],
         "blocked": sorted(plan.blocked),
     }
 
@@ -787,7 +822,12 @@ def run(args: argparse.Namespace, store: DatasetStore) -> Outcome:
     # 体检非零只代表**有告警**（导出落后、Raw 断日这类待办也计入非零），不让它
     # 拖垮整条链——告警与故障挤进同一个退出码，铃声很快就没人听。详情在
     # `data/ALERT.txt`。这条与旧 daily.ps1 的 `Report = $true` 是同一判断。
-    failures = [item for item in plan.failed if item.name != "doctor"]
+    failures = [
+        item
+        for item in plan.failed
+        if item.name != "doctor"
+        and not (item.name in STEP_BY_NAME and STEP_BY_NAME[item.name].optional)
+    ]
     # 被挡下或到点没跑的，单列一段：它们不是故障，但这一天该做的没做完。
     # 退出码仍非零——「全绿」与「跑完了」必须是两件事（#149）。
     blocked = sorted(plan.blocked)

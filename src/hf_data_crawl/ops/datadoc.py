@@ -79,6 +79,10 @@ _TABLE_GRAIN: dict[str, tuple[str, str]] = {
         "一个数据集一行",
         "**子集**：按 id / top 取样例，且只有 `size.status=ok` 的库才可能有 viewer",
     ),
+    "labels": (
+        "一个数据集一行（只收已打标的）",
+        "**子集**：v30 存量 + 每日新增；`datasets.parquet` 的行按 id 左连后未打标的为 NULL",
+    ),
 }
 
 #: 每张表的「为什么存在」。字段说明在 fielddocs，这里只讲设计动机——
@@ -167,6 +171,16 @@ _TABLE_STORY: dict[str, tuple[str, str, str]] = {
         "故记 `fetched_at`，且**不进可复现交付**。",
         "`fetch-preview` 写；只抓 `size` 表里 `status=ok` 的库——没有 viewer 的占一成多，"
         "发请求是白烧配额。`Origin.NETWORK` 表，重建保留。",
+    ),
+    "labels": (
+        "8label 打标结果——模态 / 技术方向 / 语言 / benchmark / 学科答题五维的标签、置信度、依据。",
+        "一行一个已打标的库，`id` 为主键；`label_version` 记这一行被打标时的版本（v30 存量 = `v30`，"
+        "每日新增 = 打标日期）。没有标签的行**不进这张表**——未打标在 `datasets_labeled.parquet` "
+        "导出里是 NULL，与标签值「未知」区分开。`dataset_summary` 是从 `base_library_20261118.parquet` "
+        "迁移来的摘要列，不是标签。`Origin.NETWORK`：标签不能从 Raw 重算，`rebuild` 保留。",
+        "`label-import` 导入 v30；`label-new` 每日给未打标的库增量打标（失败次日重试）；"
+        "`export-labeled` 把它左连到 `datasets.parquet` 的行集上写 `data/exports/datasets_labeled.parquet`。"
+        "取舍见 ADR-0010。",
     ),
 }
 
@@ -764,6 +778,15 @@ def _wide(store_root: Path, extended_coverage: dict[str, float]) -> list[str]:
         "",
         "写入先落同目录临时文件，校验视图列、导出列与行数后才原子替换；任一项",
         "不符就撤销，不会让半截文件顶替上一版。`--out` 只接受数据目录内的路径。",
+        "",
+        "### 伴随导出 `exports/datasets_labeled.parquet`（可重建）",
+        "",
+        "与 `datasets.parquet` **逐行 1:1** 的轻量标签表：`id` + `url` + 8label 的标签值、置信度、",
+        "依据/来源 + `dataset_summary` + `label_version` + `labeled_at`。行集与行序同当天的",
+        "`datasets.parquet`，列取自 `labels` 表左连；**未打标的行打标列是 NULL**（与标签值",
+        "「未知」区分），`label_version` 为 `v30`（存量）或打标日期（每日新增）。",
+        "`hf-data-crawl export-labeled` 从 `labels` 表重建；它是伴随导出、不进默认交付契约，",
+        "`datasets.parquet` 的 34 列不动。设计见 ADR-0010。",
         "",
     ]
     return lines

@@ -790,3 +790,45 @@ def test_文档步骤的命令名与它实际跑的子命令一致() -> None:
     assert step.args == ("docs",)
     assert step.ledger == "docs"
     assert step.needs == ("build",)
+
+
+def test_打标步骤是软步骤且带班次收工点(tmp_path: Path, monkeypatch) -> None:
+    """label 失败只记台账、不拖垮链条；`--until` 由 execute 按班次收工点注入。"""
+    store = DatasetStore(tmp_path / "data")
+    seen: dict[str, tuple[str, ...]] = {}
+    order: list[str] = []
+
+    def fake(step: Step, root: Path) -> StepResult:
+        order.append(step.name)
+        if step.name == "label":
+            seen["args"] = step.args
+        code = 1 if step.name == "label" else 0
+        return StepResult(step.name, code, 0.0)
+
+    monkeypatch.setattr(refresh, "run_step", fake)
+    outcome = refresh.run(Namespace(budget_hours=8.5, launch_hours=8.0), store)
+
+    assert seen["args"] == ("label-new", "--until", refresh.fill_until())
+    assert (
+        order.index("export")
+        < order.index("doctor")
+        < order.index("label")
+        < order.index("export-labeled")
+    )
+    assert outcome.code == 0, "软步骤失败不算链条失败"
+    assert outcome.payload["optional_failed"] == ["label"]
+    assert outcome.payload["failed"] == ["label"]
+
+
+def test_README里没有的打标步骤不会被待办台账当成已完成(tmp_path: Path, monkeypatch) -> None:
+    """软步骤失败没进 done：下一次跑还会再试（没打出的行本来就没标签）。"""
+    store = DatasetStore(tmp_path / "data")
+    calls: list[str] = []
+
+    def fake(step: Step, root: Path) -> StepResult:
+        calls.append(step.name)
+        return StepResult(step.name, 1 if step.name == "label" else 0, 0.0)
+
+    monkeypatch.setattr(refresh, "run_step", fake)
+    refresh.run(Namespace(budget_hours=8.5, launch_hours=8.0), store)
+    assert "label" in calls

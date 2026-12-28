@@ -94,6 +94,21 @@
 只能当待复核项，不能计入质量统计；严格要求时按 D 规则改否即可，其余行不受影响。
 细节见 [audit-v8.md](audit-v8.md) §10。
 
+## 每日维护（ADR-0010）
+
+标签落成受管表 `labels`（`data/labels/labels.parquet`），v30 存量（`label_version = "v30"`）
+与每日新增（按打标日期）都在里面。每日链在 `export` 之后追加两步：
+
+- `label-new`：只给 `datasets.parquet` 里还没有标签的行打标（五维各一次调用，提示词与 v30 同源）；
+  失败/超时只记台账、不阻塞主链，没打出的行次日自动再试；到班次收工点停。
+- `export-labeled`：重建伴随导出 `data/exports/datasets_labeled.parquet`——与 `datasets.parquet`
+  逐行 1:1，`id` + 标签/置信度/依据 + `dataset_summary` + `label_version`。未打标为 NULL。
+  它不改变 `datasets.parquet` 的契约（仍是 34 列 v7）。
+
+一次性入口：`hf-data-crawl label-import --v30 … --base-library …` 导入 v30；
+`hf-data-crawl label-new` 手动增量。取舍与边界见
+[ADR-0010](../adr/0010-labeling-daily-chain.md)。
+
 ## 变更纪律
 
 - 新维度不要复制整份契约：只写「标签 + 硬判据 + 边界 + 交付列」，取证与输出引用

@@ -492,3 +492,53 @@ def files_partial(ctx: RunContext) -> Finding:
     if partial:
         text += "；补全用 fetch-files --refresh-truncated（详情一次取到 10 万条）"
     return Finding(False, text)
+
+
+def labeled_export_freshness(ctx: RunContext) -> Finding:
+    """8label 伴随导出 `datasets_labeled.parquet` 有没有跟上底库与 `labels` 表。
+
+    只在 `labels` 表存在时检查（尚未导入打标结果的环境不告警）。三条勾稽：
+    列集等于 `LABELS_SCHEMA`；行集与 `datasets.parquet` 逐 id 一致；
+    已打标行数不少于「labels 表 ∩ 底库 id」——少了就是 `label-new` 之后没重跑
+    `export-labeled`。未打标行数只报数、不判红：补打是每日逐步做的。
+    """
+    from ...delivery.labeling import labeled_export_path
+    from ...platform.tables import LABELS_SCHEMA
+
+    store = ctx.store
+    if not store.has("labels"):
+        return Finding(False, "8label 伴随导出：尚未导入 labels 表（未启用）")
+    path = labeled_export_path(store)
+    if not path.exists():
+        return Finding(True, "8label 伴随导出不存在，跑 export-labeled 重建")
+    try:
+        schema = tuple(pl.scan_parquet(path.as_posix()).collect_schema().names())
+        frame = pl.read_parquet(path, columns=["id", "label_version"])
+    except Exception:  # noqa: BLE001 - 读不出来本身就是告警
+        return Finding(True, "8label 伴随导出读取失败，跑 export-labeled 重建")
+    problems: list[str] = []
+    if schema != tuple(LABELS_SCHEMA):
+        problems.append("8label 伴随导出列集与 labels 表 schema 不一致，跑 export-labeled 重建")
+    wide = export_path(store)
+    if wide.exists():
+        wide_ids = set(pl.read_parquet(wide, columns=["id"])["id"].to_list())
+        out_ids = set(frame["id"].to_list())
+        missing = len(wide_ids - out_ids)
+        surplus = len(out_ids - wide_ids)
+        if missing or surplus:
+            problems.append(
+                f"8label 伴随导出行集与 datasets.parquet 不一致（缺 {missing}、多 {surplus}），跑 export-labeled"
+            )
+    else:
+        wide_ids = set()
+    labeled = int(frame.filter(pl.col("label_version").is_not_null()).height)
+    labels_ids = set(store.read("labels", columns=["id"])["id"].to_list())
+    expected = len(labels_ids & wide_ids)
+    if labeled < expected:
+        problems.append(
+            f"8label 伴随导出落后：labels 表已打标 {expected:,} 行、导出只有 {labeled:,} 行（跑 export-labeled）"
+        )
+    text = f"8label 伴随导出：已打标 {labeled:,} / {frame.height:,} 行"
+    if problems:
+        return Finding(True, f"{text}；" + "；".join(problems))
+    return Finding(False, text)

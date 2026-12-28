@@ -59,6 +59,7 @@ from .checks.freshness import (
     enrich_lag,
     field_freshness,
     files_partial,
+    labeled_export_freshness,
     readme_freshness,
     reconcile_freshness,
 )
@@ -161,6 +162,7 @@ CHECKS: tuple[Check, ...] = (
     Check("derive_state", derive_state),
     Check("status_snapshot", status_snapshot),
     Check("artifact_freshness", artifact_freshness, snapshot_dependent=True),
+    Check("labeled_export_freshness", labeled_export_freshness, snapshot_dependent=True),
     Check("contract_coverage", contract_coverage, snapshot_dependent=True),
     Check("field_freshness", field_freshness, snapshot_dependent=True),
     Check("card_provenance", card_provenance, snapshot_dependent=True),

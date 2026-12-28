@@ -30,6 +30,9 @@
 | **未完成**（blocked） | 刷新链里**不是故障、但这一天没做完**的步骤：被上游挡下、超启动窗口、超时间预算。进 `payload.blocked`，链条以退出码 1 收场。与「今天已完成」「不在 `--only` 里」「`--skip`」区分——那三种是设计内的，只记一行 | 不是失败（`failed` 只装跑过且退出非零的），也不是正常跳过：当日该做的确实没做 |
 | **预设**（preset） | `collect` 的一组参数（页数上限 / 头部补扫量 / 水位线页数）。**不传 `--preset` 就是 `default`**，由 `platform.presets.DEFAULT_PRESET_NAME` 一处定义，命令层与命令行帮助都从它取数 | 不是「不传就用一套更宽松的隐含值」——那正是 3 与 5 两个答案的由来。`--full-scan` 例外：它说的就是扫到末页，不受预设的页数上限约束 |
 | **富化**（Enrich） | 底库之上按需补齐的资产：规模（`size`）、README 全文（`readme`）、卡片、文件清单。一律按 `id` 覆盖、都是 `Origin.NETWORK`——删掉就得重抓 | 不是采集的一部分；采集只读列表接口，富化逐库补 |
+| **8label（打标标签）** | 模态 / 技术方向 / 语言 / benchmark / 学科答题五维共 8 个标签列及其置信度、依据、来源（`docs/labeling/`） | 不是采集或富化得到的元数据——是模型按规范判读的结论 |
+| **labels 表** | 受管表：每个 repo 的 8label 标签 + 置信度 + 依据/来源 + `label_version`；每日增量打标追加，v30 为初始版本 | 不是导出物本身，也不是每次重算的派生表 |
+| **datasets_labeled 导出** | `data/exports/datasets_labeled.parquet`：与 `datasets.parquet` 行集 1:1 的轻量伴随表，`id` + 标签/留痕 + `dataset_summary` + `label_version`；未打标的行打标列为 NULL | 不是默认交付契约的一部分，不改 `DEFAULT_COLUMNS` 与 `CONTRACT_VERSION` |
 | **陈旧**（stale） | 富化行还在，但它记的版本已不是当前版本：README 的 `source_sha` 落后于 `current.sha`，规模的抓取时刻早于 `last_modified`。比什么由 `acquire.candidates.EnrichPolicy.evidence` 声明；`files` / `preview` 没有版本凭据（`evidence=NONE`），只判缺口 | 不是「抓得早」——抓得早但内容没变不算陈旧，重抓等于白烧配额 |
 | **缺口**（gap） | 没有可用结论：从没抓过，或上次是 `error`。`denied`（门禁）与 `unavailable`（上游没做 parquet 转换）是结论，不算缺口 | 不是「表里没有行」——`error` 行占了一行，但它不是结论 |
 | **候选集**（Candidates） | 一轮该重取的对象：点名重试 ∪ 陈旧 ∪ 缺口，按下载量降序，再按名额截断。产出是 `acquire.candidates.Candidates`（`picked` / `retried` / `stale` / `gap` / `deferred`） | 不是「表里过期的行」——还要并上缺口；更不是抓取端与体检各算一遍 |
