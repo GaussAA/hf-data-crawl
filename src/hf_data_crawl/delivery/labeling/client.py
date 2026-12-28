@@ -1,8 +1,9 @@
-"""模型端点客户端：OpenAI 兼容的 `/chat/completions`，只发给 `.env` 配的自部署端点。
+"""模型端点客户端：OpenAI 兼容的 `/chat/completions`，只发给 `.env` 配的 LLM 端点。
 
-配置键与 `scripts/tools/llm_batch_label.py` 同一套（那份脚本是这次产出 v30 时用的）：
-`AGENT_BASE_URL_SELF_DEPLOYED` / `AGENT_API_KEY_SELF_DEPLOYED` / `AGENT_MODEL_SELF_DEPLOYED`。
-缺了就抛 `LabelConfigError`——**不**回落到别的模型，免得打标悄悄换成另一套口径。
+配置键有两套写法（`_pick` 先取旧的自部署专用键，再取通用键）：
+- `AGENT_BASE_URL_SELF_DEPLOYED` / `AGENT_API_KEY_SELF_DEPLOYED` / `AGENT_MODEL_SELF_DEPLOYED`；
+- `AGENT_BASE_URL` / `AGENT_API_KEY` / `AGENT_MODEL`（2026-12-28 起 `.env` 用这三个，模型换成了新名字）。
+缺了就抛 `LabelClientError`——**不**回落到别的模型，免得打标悄悄换成另一套口径。
 """
 
 from __future__ import annotations
@@ -27,16 +28,25 @@ class LabelClientError(RuntimeError):
     """模型端点调用失败（重试耗尽、返回空内容、配置缺失）。"""
 
 
+def _pick(*names: str) -> str:
+    """按顺序取第一个非空的环境变量；都没配返回空串。"""
+    for name in names:
+        value = os.environ.get(name, "").strip()
+        if value:
+            return value
+    return ""
+
+
 def _config() -> tuple[str, str, str]:
-    base = os.environ.get("AGENT_BASE_URL_SELF_DEPLOYED", "").strip().rstrip("/")
-    key = os.environ.get("AGENT_API_KEY_SELF_DEPLOYED", "").strip()
-    model = os.environ.get("AGENT_MODEL_SELF_DEPLOYED", "").strip()
+    base = _pick("AGENT_BASE_URL_SELF_DEPLOYED", "AGENT_BASE_URL").rstrip("/")
+    key = _pick("AGENT_API_KEY_SELF_DEPLOYED", "AGENT_API_KEY")
+    model = _pick("AGENT_MODEL_SELF_DEPLOYED", "AGENT_MODEL")
     missing = [
-        name
-        for name, value in (
-            ("AGENT_BASE_URL_SELF_DEPLOYED", base),
-            ("AGENT_API_KEY_SELF_DEPLOYED", key),
-            ("AGENT_MODEL_SELF_DEPLOYED", model),
+        label
+        for label, value in (
+            ("AGENT_BASE_URL_SELF_DEPLOYED / AGENT_BASE_URL", base),
+            ("AGENT_API_KEY_SELF_DEPLOYED / AGENT_API_KEY", key),
+            ("AGENT_MODEL_SELF_DEPLOYED / AGENT_MODEL", model),
         )
         if not value
     ]

@@ -248,3 +248,27 @@ def test_import_v30按URL取键并迁摘要(tmp_path: Path) -> None:
     assert labels["dataset_summary"].to_list() == ["摘要A", None]
     assert set(labels["label_version"].to_list()) == {"v30"}
     assert labels.schema["labeled_at"] == TIMESTAMP
+
+
+def test_client_config_兼容通用与自部署两套环境变量(monkeypatch: pytest.MonkeyPatch) -> None:
+    """`.env` 从 AGENT_*_SELF_DEPLOYED 换成通用的 AGENT_* 时客户端照样能读到。"""
+    from hf_data_crawl.delivery.labeling.client import _config
+
+    for name in (
+        "AGENT_BASE_URL",
+        "AGENT_API_KEY",
+        "AGENT_MODEL",
+        "AGENT_BASE_URL_SELF_DEPLOYED",
+        "AGENT_API_KEY_SELF_DEPLOYED",
+        "AGENT_MODEL_SELF_DEPLOYED",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("AGENT_BASE_URL", "http://x/v1/")
+    monkeypatch.setenv("AGENT_API_KEY", "k")
+    monkeypatch.setenv("AGENT_MODEL", "m")
+    assert _config() == ("http://x/v1", "k", "m")
+
+    monkeypatch.setenv("AGENT_BASE_URL_SELF_DEPLOYED", "http://old/v1/")
+    monkeypatch.setenv("AGENT_API_KEY_SELF_DEPLOYED", "oldk")
+    monkeypatch.setenv("AGENT_MODEL_SELF_DEPLOYED", "oldm")
+    assert _config() == ("http://old/v1", "oldk", "oldm")
